@@ -1,0 +1,245 @@
+import { render, screen, act, fireEvent } from '@testing-library/react';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { cleanup } from '@testing-library/react';
+import { createCellStore } from '@/cell-store';
+import { DataGrid, type DataGridColumn } from '@/data-grid';
+
+type Row = { name: string; value: number };
+
+const columns: DataGridColumn<Row>[] = [
+  { id: 'name', header: 'Name', sortable: true },
+  { id: 'value', header: 'Value', align: 'right' },
+];
+
+beforeAll(() => {
+  if (typeof window.PointerEvent === 'undefined') {
+    class PointerEventPolyfill extends MouseEvent {
+      pointerId: number;
+      constructor(type: string, init: PointerEventInit = {}) {
+        super(type, init);
+        this.pointerId = init.pointerId ?? 0;
+      }
+    }
+    Object.defineProperty(window, 'PointerEvent', { configurable: true, value: PointerEventPolyfill });
+  }
+  Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, value: 140 });
+  Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: 400 });
+});
+
+afterEach(cleanup);
+
+const pageOf = (page: number, size: number) =>
+  Array.from({ length: size }, (_, i) => ({
+    id: `r${page * size + i}`,
+    name: `row-${page * size + i}`,
+    value: page * size + i,
+  }));
+
+describe('DataGrid', () => {
+  it('renders skeleton rows then hydrates them when the page arrives', async () => {
+    const store = createCellStore<Row>();
+    let resolvePage: (rows: ReturnType<typeof pageOf>) => void = () => {};
+    const fetchPage = vi.fn(
+      () => new Promise<ReturnType<typeof pageOf>>((resolve) => { resolvePage = resolve; })
+    );
+
+    render(
+      <DataGrid
+        totalCount={100}
+        columns={columns}
+        store={store}
+        fetchPage={fetchPage}
+        pageSize={20}
+        height={140}
+        initialRect={{ width: 400, height: 140 }}
+      />
+    );
+
+    await act(async () => {});
+    expect(screen.getByRole('grid').getAttribute('aria-rowcount')).toBe('101');
+    expect(screen.getAllByRole('row').length).toBeGreaterThan(1);
+    expect(screen.queryByText('row-0')).toBeNull();
+
+    await act(async () => {
+      resolvePage(pageOf(0, 20));
+    });
+
+    expect(screen.getByText('row-0')).toBeTruthy();
+  });
+
+  it('shows the empty state when totalCount is zero', () => {
+    const store = createCellStore<Row>();
+    render(
+      <DataGrid
+        totalCount={0}
+        columns={columns}
+        store={store}
+        fetchPage={async () => []}
+        emptyState={<span>Nothing here</span>}
+      />
+    );
+    expect(screen.getByText('Nothing here')).toBeTruthy();
+  });
+
+  it('resets scrollTop and clears the store when sorting changes', async () => {
+    const store = createCellStore<Row>();
+    const clearAll = vi.spyOn(store, 'clearAll');
+    const onSortingChange = vi.fn();
+
+    render(
+      <DataGrid
+        totalCount={100}
+        columns={columns}
+        store={store}
+        fetchPage={async (page) => pageOf(page, 20)}
+        pageSize={20}
+        height={140}
+        initialRect={{ width: 400, height: 140 }}
+        onSortingChange={onSortingChange}
+      />
+    );
+
+    const grid = screen.getByRole('grid');
+    grid.scrollTop = 200;
+    fireEvent.click(screen.getByRole('button', { name: /name/i }));
+
+    expect(clearAll).toHaveBeenCalled();
+    expect(grid.scrollTop).toBe(0);
+    expect(onSortingChange).toHaveBeenCalledWith([{ id: 'name', desc: false }]);
+    expect(screen.getByRole('columnheader', { name: /name/i }).getAttribute('aria-sort')).toBe(
+      'ascending'
+    );
+  });
+
+  it('toggles selection with the keyboard on the active row', async () => {
+    const store = createCellStore<Row>();
+    const onSelectedIdsChange = vi.fn();
+
+    render(
+      <DataGrid
+        totalCount={100}
+        columns={columns}
+        store={store}
+        fetchPage={async (page) => pageOf(page, 20)}
+        pageSize={20}
+        height={140}
+        initialRect={{ width: 400, height: 140 }}
+        onSelectedIdsChange={onSelectedIdsChange}
+      />
+    );
+
+    await act(async () => {});
+    const grid = screen.getByRole('grid');
+    fireEvent.keyDown(grid, { key: 'ArrowDown' });
+    fireEvent.keyDown(grid, { key: ' ' });
+
+    expect(onSelectedIdsChange).toHaveBeenCalledWith(new Set(['r1']));
+  });
+
+  describe('cell interactions', () => {
+    type Cell = { name: string; value: number };
+    const cellColumns: DataGridColumn<Cell>[] = [
+      { id: 'name', header: 'Name', editable: true },
+      { id: 'value', header: 'Value', align: 'right' },
+    ];
+
+    const loadedStore = () => {
+      const store = createCellStore<Cell>();
+      store.hydratePage(0, 20, pageOf(0, 20));
+      return store;
+    };
+
+    const renderGrid = (props: Partial<React.ComponentProps<typeof DataGrid<Cell>>> = {}) => {
+      const store = loadedStore();
+      render(
+        <DataGrid
+          totalCount={20}
+          columns={cellColumns}
+          store={store}
+          fetchPage={async (page) => pageOf(page, 20)}
+          pageSize={20}
+          height={140}
+          initialRect={{ width: 400, height: 140 }}
+          {...props}
+        />
+      );
+      return screen.getByRole('grid');
+    };
+
+    const activeCell = () => document.querySelector('[data-active]');
+
+    it('moves the focused cell in two dimensions with arrow keys', async () => {
+      const grid = renderGrid();
+      await act(async () => {});
+      fireEvent.keyDown(grid, { key: 'ArrowDown' });
+      fireEvent.keyDown(grid, { key: 'ArrowRight' });
+      expect(activeCell()?.getAttribute('aria-colindex')).toBe('2');
+      expect(activeCell()?.parentElement?.getAttribute('aria-rowindex')).toBe('3');
+      fireEvent.keyDown(grid, { key: 'Home' });
+      expect(activeCell()?.getAttribute('aria-colindex')).toBe('1');
+    });
+
+    it('extends a rectangular region with shift plus arrow keys', async () => {
+      const onSelection = vi.fn();
+      const grid = renderGrid({ onSelection });
+      await act(async () => {});
+      fireEvent.keyDown(grid, { key: 'ArrowDown', shiftKey: true });
+      fireEvent.keyDown(grid, { key: 'ArrowRight', shiftKey: true });
+      expect(onSelection).toHaveBeenLastCalledWith([{ rows: [0, 1], cols: [0, 1] }]);
+      expect(document.querySelector('[data-slot="data-grid-region"]')).not.toBeNull();
+    });
+
+    it('copies the active region as tab separated values', async () => {
+      const writeText = vi.fn().mockResolvedValue(undefined);
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+      const grid = renderGrid();
+      await act(async () => {});
+      fireEvent.keyDown(grid, { key: 'ArrowDown', shiftKey: true });
+      fireEvent.keyDown(grid, { key: 'ArrowRight', shiftKey: true });
+      fireEvent.keyDown(grid, { key: 'c', ctrlKey: true });
+      expect(writeText).toHaveBeenCalledWith('row-0\t0\nrow-1\t1');
+    });
+
+    it('calls onCellEdit when Enter commits an edit', async () => {
+      const onCellEdit = vi.fn();
+      const grid = renderGrid({ onCellEdit });
+      await act(async () => {});
+      fireEvent.keyDown(grid, { key: 'F2' });
+      const input = screen.getByLabelText('Edit cell');
+      fireEvent.change(input, { target: { value: 'changed' } });
+      fireEvent.keyDown(input, { key: 'Enter' });
+      expect(onCellEdit).toHaveBeenCalledWith('r0', 'name', 'changed');
+    });
+
+    it('does not call onCellEdit when Escape cancels an edit', async () => {
+      const onCellEdit = vi.fn();
+      const grid = renderGrid({ onCellEdit });
+      await act(async () => {});
+      fireEvent.keyDown(grid, { key: 'x' });
+      const input = screen.getByLabelText('Edit cell') as HTMLInputElement;
+      expect(input.value).toBe('x');
+      fireEvent.keyDown(input, { key: 'Escape' });
+      expect(onCellEdit).not.toHaveBeenCalled();
+      expect(screen.queryByLabelText('Edit cell')).toBeNull();
+    });
+
+    it('applies sticky positioning to frozen column cells', async () => {
+      renderGrid({ numFrozenColumns: 1 });
+      await act(async () => {});
+      const cells = document.querySelectorAll<HTMLElement>('[data-slot="data-grid-cell"]');
+      expect(cells[0]!.style.position).toBe('sticky');
+      expect(cells[0]!.style.left).toBe('0px');
+      expect(cells[1]!.style.position).toBe('');
+    });
+
+    it('reports the new width through onColumnWidthChanged while resizing', async () => {
+      const onColumnWidthChanged = vi.fn();
+      renderGrid({ onColumnWidthChanged });
+      await act(async () => {});
+      const handle = document.querySelector('[data-slot="data-grid-resize-handle"]') as HTMLElement;
+      fireEvent.pointerDown(handle, { clientX: 100, pointerId: 1 });
+      fireEvent.pointerMove(handle, { clientX: 130, pointerId: 1 });
+      expect(onColumnWidthChanged).toHaveBeenLastCalledWith('name', 180);
+    });
+  });
+});

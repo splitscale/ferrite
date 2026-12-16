@@ -1,0 +1,21 @@
+{
+  "name": "@splitscale/ferrite-tokens",
+  "version": "0.1.0",
+  "type": "module",
+  "files": [
+    "src"
+  ],
+  "exports": {
+    ".": "./src/ferrite.css",
+    "./ferrite.css": "./src/ferrite.css"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
+}
