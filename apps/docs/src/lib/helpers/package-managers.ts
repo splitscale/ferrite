@@ -1,5 +1,7 @@
 export const PACKAGE_MANAGERS = ['pnpm', 'npm', 'yarn', 'bun'] as const;
 
+export const PACKAGE_MANAGER_GROUP = 'package-manager';
+
 export type PackageManager = (typeof PACKAGE_MANAGERS)[number];
 
 export type PackageManagerCommands = Readonly<Record<PackageManager, string>>;
