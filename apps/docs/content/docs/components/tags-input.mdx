@@ -29,9 +29,21 @@ import { TagsInput, TagsInputList, TagsInputItem, TagsInputInput } from '@splits
 </TagsInput>
 ```
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| Enter or comma | Adds the typed tag |
+| Backspace in an empty field | Selects the last tag. Press it again to remove the tag |
+| Left and Right arrow | Move between the tags and the text |
+| Backspace or Delete on a selected tag | Removes it |
+| Escape | Returns to the text |
+
+Pasted lists are split into tags, and unfinished text is added when the field loses focus. Duplicates are skipped and the existing tag flashes; set `allowDuplicates` to keep them.
+
 ## Examples
 
-### Intent and disabled
+### Validation and disabled
 
 <ComponentPreview name="tags-input-states">
   <TagsInputStates />
