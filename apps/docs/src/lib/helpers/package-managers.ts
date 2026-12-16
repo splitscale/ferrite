@@ -22,3 +22,19 @@ export function packageInstallCommands(packages: readonly string[]): PackageMana
     bun: `${ADD_VERBS.bun} ${packageList}`,
   };
 }
+
+const SHADCN_RUNNERS: PackageManagerCommands = {
+  pnpm: 'pnpm dlx shadcn@latest',
+  npm: 'npx shadcn@latest',
+  yarn: 'yarn shadcn@latest',
+  bun: 'bunx --bun shadcn@latest',
+};
+
+export function shadcnAddCommands(target: string): PackageManagerCommands {
+  return {
+    pnpm: `${SHADCN_RUNNERS.pnpm} add ${target}`,
+    npm: `${SHADCN_RUNNERS.npm} add ${target}`,
+    yarn: `${SHADCN_RUNNERS.yarn} add ${target}`,
+    bun: `${SHADCN_RUNNERS.bun} add ${target}`,
+  };
+}

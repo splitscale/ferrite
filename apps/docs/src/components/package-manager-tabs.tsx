@@ -1,5 +1,5 @@
+import { CodeBlockTab, CodeBlockTabs, CodeBlockTabsList, CodeBlockTabsTrigger } from 'fumadocs-ui/components/codeblock';
 import { ServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
-import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import { PACKAGE_MANAGER_GROUP, PACKAGE_MANAGERS, type PackageManagerCommands } from '@/lib/helpers/package-managers';
 
 export interface PackageManagerTabsProps {
@@ -8,12 +8,19 @@ export interface PackageManagerTabsProps {
 
 export function PackageManagerTabs({ commands }: PackageManagerTabsProps) {
   return (
-    <Tabs items={[...PACKAGE_MANAGERS]} groupId={PACKAGE_MANAGER_GROUP} persist className="not-prose">
+    <CodeBlockTabs defaultValue={PACKAGE_MANAGERS[0]} groupId={PACKAGE_MANAGER_GROUP} persist className="not-prose my-0">
+      <CodeBlockTabsList>
+        {PACKAGE_MANAGERS.map((manager) => (
+          <CodeBlockTabsTrigger key={manager} value={manager}>
+            {manager}
+          </CodeBlockTabsTrigger>
+        ))}
+      </CodeBlockTabsList>
       {PACKAGE_MANAGERS.map((manager) => (
-        <Tab key={manager} value={manager}>
+        <CodeBlockTab key={manager} value={manager}>
           <ServerCodeBlock lang="bash" code={commands[manager]} />
-        </Tab>
+        </CodeBlockTab>
       ))}
-    </Tabs>
+    </CodeBlockTabs>
   );
 }
