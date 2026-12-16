@@ -1,0 +1,63 @@
+---
+title: Flow Toolbar
+description: Floating tool bars for the canvas, and a toolbar on the selected node.
+---
+
+import { FlowToolbarDemo } from '@/demos/flow-toolbar';
+
+<ComponentPreview name="flow-toolbar" className="p-0">
+  <FlowToolbarDemo />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="flow-toolbar" />
+
+## Usage
+
+Place a toolbar in React Flow's `Panel` to pin it to a corner of the canvas:
+
+```tsx
+import { Panel } from '@xyflow/react';
+import { FlowToolbar, FlowToolbarButton, FlowToolbarGroup, FlowToolbarSeparator } from '@/components/flow-toolbar';
+
+<FlowCanvas nodes={nodes} edges={edges}>
+  <Panel position="top-left">
+    <FlowToolbar aria-label="Canvas tools">
+      <FlowToolbarGroup>
+        <FlowToolbarButton label="Move" active>
+          <Move />
+        </FlowToolbarButton>
+      </FlowToolbarGroup>
+      <FlowToolbarSeparator />
+      <FlowToolbarGroup>
+        <FlowToolbarButton label="Undo">
+          <Undo2 />
+        </FlowToolbarButton>
+      </FlowToolbarGroup>
+    </FlowToolbar>
+  </Panel>
+</FlowCanvas>
+```
+
+Put `FlowNodeToolbar` inside a node. It shows while the node is selected:
+
+```tsx
+<FlowNode selected={selected}>
+  <FlowNodeToolbar position={Position.Top}>
+    <Button variant="ghost" size="icon-sm" aria-label="Delete">
+      <Trash2 />
+    </Button>
+  </FlowNodeToolbar>
+</FlowNode>
+```
+
+## Parts
+
+| Part | Description |
+| --- | --- |
+| `FlowToolbar` | The bar. Set `orientation="vertical"` for a column |
+| `FlowToolbarGroup` | Buttons that belong together |
+| `FlowToolbarSeparator` | A divider between groups |
+| `FlowToolbarButton` | An icon with an optional `label` under it. Set `active` for the current tool |
+| `FlowNodeToolbar` | A bar attached to a node. Takes the props of React Flow's `NodeToolbar`, such as `position`, `align` and `isVisible` |

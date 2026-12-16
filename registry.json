@@ -2920,6 +2920,43 @@
           "type": "registry:lib"
         }
       ]
+    },
+    {
+      "name": "flow-toolbar",
+      "type": "registry:component",
+      "title": "Flow Toolbar",
+      "dependencies": [
+        "@xyflow/react@^13.1.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/components/flow-toolbar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flow-legend",
+      "type": "registry:component",
+      "title": "Flow Legend",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/components/flow-legend.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
