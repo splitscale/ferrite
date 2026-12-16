@@ -7,8 +7,10 @@ export const NPM_PACKAGES = {
 
 export type InstallPackage = keyof typeof NPM_PACKAGES;
 
-export function npmInstallCommand(pkg: InstallPackage): string {
-  return `bun add ${NPM_PACKAGES[pkg]} @splitscale/ferrite-tokens`;
+export const TOKENS_PACKAGE = '@splitscale/ferrite-tokens';
+
+export function packagesFor(pkg: InstallPackage): readonly string[] {
+  return [NPM_PACKAGES[pkg], TOKENS_PACKAGE];
 }
 
 export function registryInstallCommand(item: string): string {
