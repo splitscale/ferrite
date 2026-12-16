@@ -1,18 +1,26 @@
 ---
 title: Data Grid
-description: A virtualized grid for very large tables, with lazy paging, cell selection, editing and per-cell live updates.
+description: Virtualized grids for very large tables. DataGrid handles editing and React cells, CanvasGrid streams hundreds of thousands of rows to a canvas.
 ---
 
-import { DataGridSensors } from '@/demos/data-grid-sensors';
+import { FleetOps } from '@/demos/fleet-ops';
 import { DataGridSelection } from '@/demos/data-grid-selection';
 import { DataGridEditable } from '@/demos/data-grid-editable';
 import { DataGridFrozen } from '@/demos/data-grid-frozen';
 
-<ComponentPreview name="data-grid-sensors">
-  <DataGridSensors />
+<ComponentPreview name="fleet-ops" align="start" className="p-2">
+  <FleetOps />
 </ComponentPreview>
 
-This grid holds 100,000 sensor and actuator rows. Pages load on demand through `fetchPage`, which here waits 25 ms and honors the abort signal and the sort direction. A timer writes to about 10 random rows every 50 ms with `store.setCell`. Only the changed cells re-render, because each cell subscribes to its own value in the store. The grid, the other rows and the page do not.
+[Open the full-screen version](/showcase/fleet/).
+
+This demo streams updates into 500,000 drones and 500 base stations. Both grids draw on canvas, so scrolling and streaming add no DOM nodes. The metrics bar shows it: DOM mutations stay at 0 and React renders of the grid host stay constant while cells change.
+
+## Which grid to use
+
+Use `CanvasGrid` when the table is very large, changes fast and is mostly read. It paints cells with small drawing functions, so a cell cannot hold arbitrary React content or be edited in place. Rows live in a store that you change in place, and you report changed cells with `store.touch`.
+
+Use `DataGrid` when cells must be editable or must show any React content, such as buttons, menus or charts. It renders real DOM cells for the visible rows, which suits tables of thousands to hundreds of thousands of rows that change less often.
 
 ## Installation
 
@@ -34,6 +42,58 @@ const store = createCellStore<Row>();
 ```
 
 ## Examples
+
+### Streaming with CanvasGrid
+
+Create a store with a row count and a lazy `createRow`. Change row objects in place inside `onBeforePaint`, then call `store.touch` with the row id and the ids of the changed columns. The grid redraws those cells with a short glow.
+
+```tsx
+import {
+  CanvasGrid,
+  createCanvasGridStore,
+  paintDelta,
+  paintText,
+  type CanvasGridColumn,
+  type CanvasGridFrame,
+} from '@splitscale/ferrite-grid';
+
+interface Meter {
+  name: string;
+  kw: number;
+  change: number;
+}
+
+const store = createCanvasGridStore<Meter>({
+  rowCount: 250_000,
+  createRow: (rowId) => ({ name: `MTR-${rowId}`, kw: 40, change: 0 }),
+});
+
+const columns: readonly CanvasGridColumn<Meter>[] = [
+  { id: 'name', header: 'Meter', width: 140, paint: (c) => paintText(c, { text: c.row.name, mono: true }) },
+  {
+    id: 'kw',
+    header: 'Draw',
+    width: 120,
+    align: 'right',
+    paint: (c) => paintDelta(c, { value: c.row.kw, delta: c.row.change, unit: 'kW', digits: 1 }),
+    getText: (row) => row.kw.toFixed(1),
+  },
+];
+
+function handleBeforePaint(frame: CanvasGridFrame) {
+  const rowId = store.getRowIdAt(frame.firstVisibleRow);
+  const row = store.getRow(rowId);
+  row.change = Math.random() - 0.5;
+  row.kw += row.change;
+  store.touch(rowId, ['kw']);
+}
+
+export function Meters() {
+  return <CanvasGrid store={store} columns={columns} ariaLabel="Meters" height={360} onBeforePaint={handleBeforePaint} />;
+}
+```
+
+Keep `columns` and every handler stable, as module constants or memoized values. Never put ticking data in React state.
 
 ### Selection and copy
 
@@ -103,3 +163,66 @@ Mark a column `editable`, then press Enter or start typing on a cell. `onCellEdi
 | `editable` | `boolean` | `false` |
 | `formatCopy` | `(value: T[keyof T]) => string` | string conversion |
 | `renderCell` | `(value: T[keyof T], rowId: string, store: CellStore<T>) => ReactNode` | plain text |
+
+### CanvasGrid
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `store` | `CanvasGridStore<Row>` | required |
+| `columns` | `readonly CanvasGridColumn<Row>[]` | required |
+| `ariaLabel` | `string` | required |
+| `height` | `number \| string` | fills the parent |
+| `rowHeight` | `number` | from theme density |
+| `numFrozenColumns` | `number` | `0` |
+| `enableRowSelection` | `boolean` | `false` |
+| `onBeforePaint` | `(frame: CanvasGridFrame) => void` | none |
+| `onCellClick` | `(info: CanvasGridCellInfo<Row>, event: MouseEvent<HTMLElement>) => void` | none |
+| `onCellContextMenu` | `(info: CanvasGridCellInfo<Row> \| null, event: MouseEvent<HTMLElement>) => void` | none |
+| `handleRef` | `Ref<CanvasGridHandle>` | none |
+
+`onBeforePaint` runs once per frame with `now`, `firstVisibleRow` and `lastVisibleRow`. The handle gives `getStats()`, `scrollToRow(rowIndex)` and `copySelection()`.
+
+### CanvasGridColumn
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `id` | `string` | required |
+| `header` | `string` | required |
+| `width` | `number` | required |
+| `align` | `'left' \| 'right'` | `'left'` |
+| `paint` | `(context: CanvasGridPaintContext<Row>) => void` | required |
+| `getText` | `(row: Row) => string` | not copied |
+
+### createCanvasGridStore
+
+Call `createCanvasGridStore({ rowCount, createRow })`. `createRow` builds each row the first time it is needed.
+
+| Method | Purpose |
+| --- | --- |
+| `getRow(rowId)` | Returns the row object. Change it in place. |
+| `getRowIdAt(index)` | Maps a visible row index to a row id. |
+| `touch(rowId, columnIds)` | Marks cells as changed so they redraw and glow. |
+| `getRowCount()` / `getTotalRowCount()` | Rows after the filter, and all rows. |
+| `getHydratedRowCount()` | Rows created so far. |
+| `getUpdateCount()` | Total cells touched. |
+| `prependRow()` | Adds a row at the top and returns its id. |
+| `appendRows(count)` / `removeLastRows(count)` | Adds or removes rows at the end. |
+| `removeRows(rowIds)` | Removes the given rows. |
+| `setFilter(predicate, scanLimit?)` | Shows only matching rows, or all rows with `null`. |
+| `getSelectedIds()` / `setSelectedIds(rowIds)` | Reads or sets the selected rows. |
+| `subscribeSelection(listener)` / `subscribeRowCount(listener)` | Subscribe to changes, for `useSyncExternalStore`. |
+
+### Painters
+
+Each painter takes the paint context from `paint` and an options object.
+
+| Painter | Options |
+| --- | --- |
+| `paintText` | `text`, `muted?`, `mono?`, `intent?`, `weight?`, `align?` |
+| `paintBars` | `values`, `min?`, `max?`, `intent?`, `highlightLast?` |
+| `paintArea` | `values`, `min?`, `max?`, `intent?` |
+| `paintProgress` | `value`, `max?`, `intent?`, `label?` |
+| `paintBadge` | `label`, `intent` |
+| `paintDelta` | `value`, `delta`, `unit?`, `digits?` |
+| `paintStatusText` | `text`, `secondary?`, `intent` |
+| `paintIconButton` | `glyph` |

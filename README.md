@@ -10,7 +10,7 @@ Base UI behavior · Tailwind CSS v4 tokens · shadcn-style APIs · install from 
 
 </div>
 
-![The Ferrite docs site showing the DataGrid with 100,000 live sensor rows, sparklines, intent badges, and toggle buttons](docs/assets/ferrite-data-grid.png)
+![The Ferrite fleet demo: a canvas grid with 500,000 live drone rows, speed and altitude charts, coordinates, and status badges](docs/assets/ferrite-data-grid.png)
 
 ---
 
@@ -40,7 +40,7 @@ To work on this repository, you need [Bun](https://bun.sh) 1.3 or later.
 | Package | Contents |
 | --- | --- |
 | [`@splitscale/ferrite`](packages/react) | Components, hooks, and the `cn` utility |
-| [`@splitscale/ferrite-grid`](packages/grid) | `DataGrid`, a virtualized grid with per-cell updates |
+| [`@splitscale/ferrite-grid`](packages/grid) | `DataGrid`, a virtualized grid with per-cell updates, and `CanvasGrid` for very large streaming tables |
 | [`@splitscale/ferrite-tokens`](packages/tokens) | `ferrite.css`: palette, semantic tokens, density, and dark mode |
 
 ## Installation
