@@ -1,0 +1,31 @@
+---
+title: Time Picker
+description: Edits the hours, minutes and optional seconds of a time with segmented fields.
+---
+
+import { TimePickerBasic } from '@/demos/time-picker-basic';
+import { TimePickerPrecision } from '@/demos/time-picker-precision';
+
+<ComponentPreview name="time-picker-basic">
+  <TimePickerBasic />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="time-picker" />
+
+## Usage
+
+```tsx
+import { TimePicker } from '@splitscale/ferrite';
+
+<TimePicker value={time} onValueChange={setTime} />
+```
+
+## Examples
+
+### Precision, meridiem and arrows
+
+<ComponentPreview name="time-picker-precision">
+  <TimePickerPrecision />
+</ComponentPreview>

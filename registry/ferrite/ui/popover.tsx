@@ -1,3 +1,5 @@
+"use client";
+
 import { Popover as BasePopover } from "@base-ui-components/react/popover";
 import type * as React from "react";
 import { cn } from "@/registry/ferrite/lib/utils";

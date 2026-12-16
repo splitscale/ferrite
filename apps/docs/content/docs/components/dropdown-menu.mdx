@@ -1,0 +1,42 @@
+---
+title: Dropdown Menu
+description: A menu of actions that opens from a trigger button.
+---
+
+import { DropdownMenuDefault } from '@/demos/dropdown-menu-default';
+import { DropdownMenuSelection } from '@/demos/dropdown-menu-selection';
+
+<ComponentPreview name="dropdown-menu-default">
+  <DropdownMenuDefault />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="dropdown-menu" />
+
+## Usage
+
+```tsx
+import {
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@splitscale/ferrite';
+
+<DropdownMenu>
+  <DropdownMenuTrigger render={<Button />}>Menu</DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem>Item</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+## Examples
+
+### Checkbox and radio items
+
+<ComponentPreview name="dropdown-menu-selection">
+  <DropdownMenuSelection />
+</ComponentPreview>

@@ -1,3 +1,5 @@
+"use client";
+
 import { Autocomplete as BaseAutocomplete } from "@base-ui-components/react/autocomplete";
 import { Dialog as BaseDialog } from "@base-ui-components/react/dialog";
 import { Search } from "lucide-react";

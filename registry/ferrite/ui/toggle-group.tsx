@@ -1,3 +1,5 @@
+"use client";
+
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui-components/react/toggle-group";
 import type { VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";

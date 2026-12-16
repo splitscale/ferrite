@@ -1,3 +1,5 @@
+"use client";
+
 import { ChevronLeft } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { usePanelStack } from "@/hooks/use-panel-stack";

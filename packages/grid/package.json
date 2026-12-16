@@ -7,7 +7,8 @@
   ],
   "files": [
     "dist",
-    "styles.css"
+    "styles.css",
+    "LICENSE"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -21,7 +22,8 @@
   "scripts": {
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "dev": "tsdown --watch"
   },
   "dependencies": {
     "@tanstack/react-table": "^8.21.0",
@@ -45,5 +47,11 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/splitscale/ferrite.git",
+    "directory": "packages/grid"
   }
 }

@@ -1,0 +1,41 @@
+---
+title: Combobox
+description: Filters a long list as the user types, with single or multiple selection.
+---
+
+import { ComboboxSingle } from '@/demos/combobox-single';
+import { ComboboxMultiple } from '@/demos/combobox-multiple';
+
+<ComponentPreview name="combobox-single">
+  <ComboboxSingle />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="combobox" />
+
+## Usage
+
+```tsx
+import {
+  Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList,
+} from '@splitscale/ferrite';
+
+<Combobox items={items}>
+  <ComboboxInput placeholder="Search" />
+  <ComboboxContent>
+    <ComboboxEmpty>No results</ComboboxEmpty>
+    <ComboboxList>
+      {(item: string) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>
+```
+
+## Examples
+
+### Multiple
+
+<ComponentPreview name="combobox-multiple">
+  <ComboboxMultiple />
+</ComponentPreview>

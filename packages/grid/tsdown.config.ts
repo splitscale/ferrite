@@ -5,6 +5,6 @@ export default defineConfig({
   format: 'esm',
   dts: true,
   clean: true,
-  outputOptions: { banner: '"use client";' },
+  unbundle: true,
   external: ['react', 'react-dom', 'react/jsx-runtime', /^@tanstack\//],
 });

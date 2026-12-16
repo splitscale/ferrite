@@ -1,0 +1,31 @@
+---
+title: Timezone Select
+description: A searchable list of IANA timezones with their UTC offsets.
+---
+
+import { TimezoneSelectBasic } from '@/demos/timezone-select-basic';
+import { TimezoneSelectLocal } from '@/demos/timezone-select-local';
+
+<ComponentPreview name="timezone-select-basic">
+  <TimezoneSelectBasic />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="timezone-select" />
+
+## Usage
+
+```tsx
+import { TimezoneSelect } from '@splitscale/ferrite';
+
+<TimezoneSelect value={zone} onValueChange={setZone} />
+```
+
+## Examples
+
+### Local timezone
+
+<ComponentPreview name="timezone-select-local">
+  <TimezoneSelectLocal />
+</ComponentPreview>

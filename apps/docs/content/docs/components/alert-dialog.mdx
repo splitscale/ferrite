@@ -1,0 +1,49 @@
+---
+title: Alert Dialog
+description: A modal that interrupts the user to confirm a destructive or important action.
+---
+
+import { AlertDialogDefault } from '@/demos/alert-dialog-default';
+import { AlertDialogMediaExample } from '@/demos/alert-dialog-media';
+
+<ComponentPreview name="alert-dialog-default">
+  <AlertDialogDefault />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="alert-dialog" />
+
+## Usage
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
+} from '@splitscale/ferrite';
+
+<AlertDialog>
+  <AlertDialogTrigger render={<Button />}>Delete</AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction intent="danger">Delete</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+## Examples
+
+### With media
+
+<ComponentPreview name="alert-dialog-media">
+  <AlertDialogMediaExample />
+</ComponentPreview>

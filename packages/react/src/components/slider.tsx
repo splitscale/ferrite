@@ -1,3 +1,5 @@
+"use client";
+
 import { Slider as SliderPrimitive } from "@base-ui-components/react/slider";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";

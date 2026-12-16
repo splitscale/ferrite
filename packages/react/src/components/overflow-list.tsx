@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { countFittingItems, listAncestors } from "@/lib/helpers/overflow-list";
 import { cn } from "@/lib/utils";

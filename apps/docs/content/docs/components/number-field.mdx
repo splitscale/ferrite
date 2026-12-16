@@ -1,0 +1,37 @@
+---
+title: Number Field
+description: A numeric input with step buttons and range limits.
+---
+
+import { NumberFieldBasic } from '@/demos/number-field-basic';
+import { NumberFieldStep } from '@/demos/number-field-step';
+
+<ComponentPreview name="number-field-basic">
+  <NumberFieldBasic />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="number-field" />
+
+## Usage
+
+```tsx
+import { NumberField, NumberFieldGroup, NumberFieldDecrement, NumberFieldInput, NumberFieldIncrement } from '@splitscale/ferrite';
+
+<NumberField defaultValue={8} min={1} max={64}>
+  <NumberFieldGroup>
+    <NumberFieldDecrement />
+    <NumberFieldInput />
+    <NumberFieldIncrement />
+  </NumberFieldGroup>
+</NumberField>
+```
+
+## Examples
+
+### Custom step
+
+<ComponentPreview name="number-field-step">
+  <NumberFieldStep />
+</ComponentPreview>

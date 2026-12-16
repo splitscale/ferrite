@@ -1,0 +1,34 @@
+---
+title: Popover
+description: A floating panel of rich content anchored to a trigger.
+---
+
+import { PopoverDefault } from '@/demos/popover-default';
+import { PopoverSides } from '@/demos/popover-sides';
+
+<ComponentPreview name="popover-default">
+  <PopoverDefault />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="popover" />
+
+## Usage
+
+```tsx
+import { Button, Popover, PopoverContent, PopoverTrigger } from '@splitscale/ferrite';
+
+<Popover>
+  <PopoverTrigger render={<Button />}>Open</PopoverTrigger>
+  <PopoverContent side="bottom">Content</PopoverContent>
+</Popover>
+```
+
+## Examples
+
+### Sides
+
+<ComponentPreview name="popover-sides">
+  <PopoverSides />
+</ComponentPreview>

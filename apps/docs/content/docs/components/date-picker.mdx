@@ -1,0 +1,39 @@
+---
+title: Date Picker
+description: A text field with a calendar popover for entering a date or a date range.
+---
+
+import { DatePickerSingle } from '@/demos/date-picker-single';
+import { DatePickerRange } from '@/demos/date-picker-range';
+import { DatePickerBounds } from '@/demos/date-picker-bounds';
+
+<ComponentPreview name="date-picker-single">
+  <DatePickerSingle />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="date-picker" />
+
+## Usage
+
+```tsx
+import { DatePicker, DateRangePicker } from '@splitscale/ferrite';
+
+<DatePicker value={date} onValueChange={setDate} />
+<DateRangePicker value={range} onValueChange={setRange} />
+```
+
+## Examples
+
+### Date range
+
+<ComponentPreview name="date-picker-range">
+  <DatePickerRange />
+</ComponentPreview>
+
+### Bounds, format and disabled
+
+<ComponentPreview name="date-picker-bounds">
+  <DatePickerBounds />
+</ComponentPreview>

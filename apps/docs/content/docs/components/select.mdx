@@ -1,0 +1,43 @@
+---
+title: Select
+description: Lets a user pick one value from a short list of options.
+---
+
+import { SelectBasic } from '@/demos/select-basic';
+import { SelectGroups } from '@/demos/select-groups';
+import { SelectSizes } from '@/demos/select-sizes';
+
+<ComponentPreview name="select-basic">
+  <SelectBasic />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="select" />
+
+## Usage
+
+```tsx
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@splitscale/ferrite';
+
+<Select defaultValue="us-east-1">
+  <SelectTrigger><SelectValue /></SelectTrigger>
+  <SelectContent>
+    <SelectItem value="us-east-1">us-east-1</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+## Examples
+
+### Groups
+
+<ComponentPreview name="select-groups">
+  <SelectGroups />
+</ComponentPreview>
+
+### Sizes
+
+<ComponentPreview name="select-sizes">
+  <SelectSizes />
+</ComponentPreview>

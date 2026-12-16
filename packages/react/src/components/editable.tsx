@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { useEditable } from "@/hooks/use-editable";
 import { EditableContext } from "@/lib/contexts/editable";

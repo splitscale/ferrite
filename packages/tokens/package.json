@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "type": "module",
   "files": [
-    "src"
+    "src",
+    "LICENSE"
   ],
   "exports": {
     ".": "./src/ferrite.css",
@@ -17,5 +18,11 @@
   },
   "sideEffects": [
     "*.css"
-  ]
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/splitscale/ferrite.git",
+    "directory": "packages/tokens"
+  }
 }

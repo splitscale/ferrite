@@ -1,0 +1,44 @@
+---
+title: Table
+description: Displays rows and columns of tabular data.
+---
+
+import { TableNumeric } from '@/demos/table-numeric';
+import { TableBasic } from '@/demos/table-basic';
+
+<ComponentPreview name="table-numeric">
+  <TableNumeric />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="table" />
+
+## Usage
+
+```tsx
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@splitscale/ferrite';
+
+<Table>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Pipeline</TableHead>
+      <TableHead className="text-right">Rows</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>ingest-orders</TableCell>
+      <TableCell className="text-right">48,213</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+```
+
+## Examples
+
+### With badges
+
+<ComponentPreview name="table-basic">
+  <TableBasic />
+</ComponentPreview>

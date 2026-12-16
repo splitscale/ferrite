@@ -1,3 +1,5 @@
+"use client";
+
 import { Separator } from "@base-ui-components/react/separator";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";

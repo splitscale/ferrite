@@ -1,3 +1,5 @@
+"use client";
+
 import { resolveTimeout, toastManager } from "@/registry/ferrite/lib/helpers/toast";
 import type { ToastOptions } from "@/registry/ferrite/lib/types/toast";
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { isAbortError } from '@/lib/helpers/error';
 import type { FetchPage, InFlightPage, UseLazyWindowOptions } from '@/lib/types/lazy-window';

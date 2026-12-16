@@ -1,0 +1,31 @@
+---
+title: Calendar
+description: A month grid for picking a single day or a range of days.
+---
+
+import { CalendarSingle } from '@/demos/calendar-single';
+import { CalendarRange } from '@/demos/calendar-range';
+
+<ComponentPreview name="calendar-single">
+  <CalendarSingle />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="calendar" />
+
+## Usage
+
+```tsx
+import { Calendar } from '@splitscale/ferrite';
+
+<Calendar mode="single" selected={day} onSelect={setDay} />
+```
+
+## Examples
+
+### Range
+
+<ComponentPreview name="calendar-range">
+  <CalendarRange />
+</ComponentPreview>

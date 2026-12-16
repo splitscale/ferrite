@@ -1,0 +1,43 @@
+---
+title: Item
+description: A flexible row for media, text and actions.
+---
+
+import { ItemVariants } from '@/demos/item-variants';
+import { ItemSizes } from '@/demos/item-sizes';
+import { ItemGroupList } from '@/demos/item-group';
+
+<ComponentPreview name="item-variants">
+  <ItemVariants />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="item" />
+
+## Usage
+
+```tsx
+import { Item, ItemContent, ItemDescription, ItemTitle } from '@splitscale/ferrite';
+
+<Item variant="outline">
+  <ItemContent>
+    <ItemTitle>warehouse-prod</ItemTitle>
+    <ItemDescription>Primary data warehouse</ItemDescription>
+  </ItemContent>
+</Item>
+```
+
+## Examples
+
+### Sizes
+
+<ComponentPreview name="item-sizes">
+  <ItemSizes />
+</ComponentPreview>
+
+### Group with separator
+
+<ComponentPreview name="item-group">
+  <ItemGroupList />
+</ComponentPreview>

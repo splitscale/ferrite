@@ -1,0 +1,36 @@
+---
+title: Card
+description: Groups related content and actions in a bordered surface.
+---
+
+import { CardBasic } from '@/demos/card-basic';
+import { CardSimple } from '@/demos/card-simple';
+
+<ComponentPreview name="card-basic">
+  <CardBasic />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="card" />
+
+## Usage
+
+```tsx
+import { Card, CardContent, CardHeader, CardTitle } from '@splitscale/ferrite';
+
+<Card>
+  <CardHeader>
+    <CardTitle>ingest-orders</CardTitle>
+  </CardHeader>
+  <CardContent>48,213 rows</CardContent>
+</Card>
+```
+
+## Examples
+
+### Without action or footer
+
+<ComponentPreview name="card-simple">
+  <CardSimple />
+</ComponentPreview>

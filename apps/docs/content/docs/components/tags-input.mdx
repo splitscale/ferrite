@@ -1,0 +1,38 @@
+---
+title: Tags Input
+description: Collects a list of short values as removable tags.
+---
+
+import { TagsInputBasic } from '@/demos/tags-input-basic';
+import { TagsInputStates } from '@/demos/tags-input-states';
+
+<ComponentPreview name="tags-input-basic">
+  <TagsInputBasic />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="tags-input" />
+
+## Usage
+
+```tsx
+import { TagsInput, TagsInputList, TagsInputItem, TagsInputInput } from '@splitscale/ferrite';
+
+<TagsInput values={labels} onValuesChange={setLabels}>
+  <TagsInputList>
+    {labels.map((label, index) => (
+      <TagsInputItem key={label} value={label} index={index} />
+    ))}
+  </TagsInputList>
+  <TagsInputInput placeholder="Add label" />
+</TagsInput>
+```
+
+## Examples
+
+### Intent and disabled
+
+<ComponentPreview name="tags-input-states">
+  <TagsInputStates />
+</ComponentPreview>

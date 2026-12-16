@@ -1,0 +1,42 @@
+---
+title: Field
+description: Lays out a label, control, description and error as one form field.
+---
+
+import { FieldChoiceCards } from '@/demos/field-choice-cards';
+import { FieldBasic } from '@/demos/field-basic';
+import { FieldHorizontal } from '@/demos/field-horizontal';
+
+<ComponentPreview name="field-choice-cards">
+  <FieldChoiceCards />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="field" />
+
+## Usage
+
+```tsx
+import { Field, FieldLabel, FieldDescription, Input } from '@splitscale/ferrite';
+
+<Field>
+  <FieldLabel htmlFor="name">Pipeline name</FieldLabel>
+  <Input id="name" />
+  <FieldDescription>Shown in run history.</FieldDescription>
+</Field>
+```
+
+## Examples
+
+### Description and error
+
+<ComponentPreview name="field-basic">
+  <FieldBasic />
+</ComponentPreview>
+
+### Horizontal fields in a set
+
+<ComponentPreview name="field-horizontal">
+  <FieldHorizontal />
+</ComponentPreview>

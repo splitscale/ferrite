@@ -1,3 +1,5 @@
+"use client";
+
 import { Input as InputPrimitive } from "@base-ui-components/react/input";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";

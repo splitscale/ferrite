@@ -1,0 +1,34 @@
+---
+title: Editable
+description: Shows text that turns into an input when clicked.
+---
+
+import { EditableBasic } from '@/demos/editable-basic';
+import { EditableStates } from '@/demos/editable-states';
+
+<ComponentPreview name="editable-basic">
+  <EditableBasic />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="editable" />
+
+## Usage
+
+```tsx
+import { Editable, EditablePreview, EditableInput } from '@splitscale/ferrite';
+
+<Editable defaultValue="Q3 churn analysis">
+  <EditablePreview />
+  <EditableInput />
+</Editable>
+```
+
+## Examples
+
+### Placeholder and disabled
+
+<ComponentPreview name="editable-states">
+  <EditableStates />
+</ComponentPreview>

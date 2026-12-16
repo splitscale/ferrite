@@ -1,0 +1,38 @@
+---
+title: Tabs
+description: Switches between related panels of content.
+---
+
+import { TabsBasic } from '@/demos/tabs-basic';
+import { TabsVertical } from '@/demos/tabs-vertical';
+
+<ComponentPreview name="tabs-basic">
+  <TabsBasic />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="tabs" />
+
+## Usage
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@splitscale/ferrite';
+
+<Tabs defaultValue="runs">
+  <TabsList>
+    <TabsTrigger value="runs">Runs</TabsTrigger>
+    <TabsTrigger value="logs">Logs</TabsTrigger>
+  </TabsList>
+  <TabsContent value="runs">Runs</TabsContent>
+  <TabsContent value="logs">Logs</TabsContent>
+</Tabs>
+```
+
+## Examples
+
+### Vertical
+
+<ComponentPreview name="tabs-vertical">
+  <TabsVertical />
+</ComponentPreview>

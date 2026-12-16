@@ -1,3 +1,5 @@
+"use client";
+
 import { prettify } from '@/registry/ferrite/lib/helpers/format';
 import { useIsTruncated } from '@/registry/ferrite/hooks/use-is-truncated';
 

@@ -1,0 +1,25 @@
+---
+title: Radio Group
+description: Selects exactly one option from a short list.
+---
+
+import { RadioGroupBasic } from '@/demos/radio-group-basic';
+
+<ComponentPreview name="radio-group-basic">
+  <RadioGroupBasic />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="radio-group" />
+
+## Usage
+
+```tsx
+import { RadioGroup, RadioGroupItem } from '@splitscale/ferrite';
+
+<RadioGroup defaultValue="info">
+  <RadioGroupItem value="info" />
+  <RadioGroupItem value="warn" />
+</RadioGroup>
+```

@@ -1,0 +1,37 @@
+---
+title: Command
+description: A searchable list of actions, inline or inside a dialog as an omnibar.
+---
+
+import { CommandInline } from '@/demos/command-inline';
+import { CommandOmnibar } from '@/demos/command-omnibar';
+
+<ComponentPreview name="command-inline">
+  <CommandInline />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="command" />
+
+## Usage
+
+```tsx
+import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from '@splitscale/ferrite';
+
+<Command items={actions}>
+  <CommandInput placeholder="Search" />
+  <CommandList>
+    {(action: string) => <CommandItem key={action} value={action}>{action}</CommandItem>}
+  </CommandList>
+  <CommandEmpty>No actions found</CommandEmpty>
+</Command>
+```
+
+## Examples
+
+### Omnibar
+
+<ComponentPreview name="command-omnibar">
+  <CommandOmnibar />
+</ComponentPreview>

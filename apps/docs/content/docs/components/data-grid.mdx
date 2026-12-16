@@ -1,0 +1,105 @@
+---
+title: Data Grid
+description: A virtualized grid for very large tables, with lazy paging, cell selection, editing and per-cell live updates.
+---
+
+import { DataGridSensors } from '@/demos/data-grid-sensors';
+import { DataGridSelection } from '@/demos/data-grid-selection';
+import { DataGridEditable } from '@/demos/data-grid-editable';
+import { DataGridFrozen } from '@/demos/data-grid-frozen';
+
+<ComponentPreview name="data-grid-sensors">
+  <DataGridSensors />
+</ComponentPreview>
+
+This grid holds 100,000 sensor and actuator rows. Pages load on demand through `fetchPage`, which here waits 25 ms and honors the abort signal and the sort direction. A timer writes to about 10 random rows every 50 ms with `store.setCell`. Only the changed cells re-render, because each cell subscribes to its own value in the store. The grid, the other rows and the page do not.
+
+## Installation
+
+<InstallTabs item="data-grid" pkg="grid" />
+
+## Usage
+
+```tsx
+import { DataGrid, createCellStore } from '@splitscale/ferrite-grid';
+
+const store = createCellStore<Row>();
+
+<DataGrid
+  totalCount={100_000}
+  columns={columns}
+  store={store}
+  fetchPage={fetchPage}
+/>
+```
+
+## Examples
+
+### Selection and copy
+
+Drag across cells to select a range, then press Ctrl or Cmd+C to copy it as tab-separated text. `onSelection` reports the selected regions.
+
+<ComponentPreview name="data-grid-selection">
+  <DataGridSelection />
+</ComponentPreview>
+
+### Editable cells
+
+Mark a column `editable`, then press Enter or start typing on a cell. `onCellEdit` receives the new text, and the demo writes it to the store with `setCell`.
+
+<ComponentPreview name="data-grid-editable">
+  <DataGridEditable />
+</ComponentPreview>
+
+### Frozen columns and resizing
+
+`numFrozenColumns` pins the first columns while the rest scroll. Drag a header edge to resize, bounded by `minColumnWidth`.
+
+<ComponentPreview name="data-grid-frozen">
+  <DataGridFrozen />
+</ComponentPreview>
+
+## API
+
+### DataGrid
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `totalCount` | `number` | required |
+| `columns` | `DataGridColumn<T>[]` | required |
+| `store` | `CellStore<T>` | required |
+| `fetchPage` | `(pageIndex: number, pageSize: number, signal: AbortSignal) => Promise<Array<{ id: string } & T>>` | required |
+| `rowHeight` | `number` | from `density` |
+| `density` | `'compact' \| 'comfortable'` | `'compact'` |
+| `height` | `number` | `480` |
+| `pageSize` | `number` | `100` |
+| `keepRadiusPages` | `number` | `5` |
+| `sorting` | `SortingState` | internal state |
+| `onSortingChange` | `(sorting: SortingState) => void` | none |
+| `selectedIds` | `ReadonlySet<string>` | internal state |
+| `onSelectedIdsChange` | `(selectedIds: Set<string>) => void` | none |
+| `emptyState` | `ReactNode` | none |
+| `errorState` | `(error: unknown, retry: () => void) => ReactNode` | none |
+| `initialRect` | `{ width: number; height: number }` | measured |
+| `ariaLabel` | `string` | none |
+| `numFrozenColumns` | `number` | `0` |
+| `enableColumnResizing` | `boolean` | `true` |
+| `onColumnWidthChanged` | `(columnId: string, width: number) => void` | none |
+| `minColumnWidth` | `number` | `40` |
+| `selectionRegions` | `SelectionRegion[]` | internal state |
+| `onSelection` | `(regions: SelectionRegion[]) => void` | none |
+| `onCellEdit` | `(rowId: string, columnId: string, nextValue: string) => void` | none |
+| `onCellContextMenu` | `(event: MouseEvent<HTMLElement>, info: CellContextMenuInfo) => void` | none |
+
+### DataGridColumn
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `id` | `keyof T & string` | required |
+| `header` | `string` | required |
+| `align` | `'left' \| 'right'` | `'left'` |
+| `width` | `number` | `150` |
+| `sortable` | `boolean` | `false` |
+| `editable` | `boolean` | `false` |
+| `formatCopy` | `(value: T[keyof T]) => string` | string conversion |
+| `renderCell` | `(value: T[keyof T], rowId: string, store: CellStore<T>) => ReactNode` | plain text |

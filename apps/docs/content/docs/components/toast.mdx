@@ -1,0 +1,42 @@
+---
+title: Toast
+description: Transient notifications triggered with the useToast hook and shown by a Toaster.
+---
+
+import { ToastDefault } from '@/demos/toast-default';
+import { ToastIntents } from '@/demos/toast-intents';
+import { ToastAction } from '@/demos/toast-action';
+
+<ComponentPreview name="toast-default">
+  <ToastDefault />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="toast" />
+
+## Usage
+
+```tsx
+import { Toaster, useToast } from '@splitscale/ferrite';
+
+const { toast } = useToast();
+
+toast({ title: 'Saved', description: 'Pipeline updated.', intent: 'success' });
+
+<Toaster position="bottom-right" />
+```
+
+## Examples
+
+### Intents
+
+<ComponentPreview name="toast-intents">
+  <ToastIntents />
+</ComponentPreview>
+
+### With action
+
+<ComponentPreview name="toast-action">
+  <ToastAction />
+</ComponentPreview>

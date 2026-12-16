@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { resolveOrigin } from "@/registry/ferrite/lib/helpers/panel-stack";
 import type { Panel } from "@/registry/ferrite/lib/types/panel-stack";

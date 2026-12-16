@@ -1,3 +1,5 @@
+"use client";
+
 import { Tooltip as BaseTooltip } from "@base-ui-components/react/tooltip";
 import { cva, type VariantProps } from "class-variance-authority";
 import type * as React from "react";

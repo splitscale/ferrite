@@ -1,3 +1,5 @@
+"use client";
+
 import { Checkbox as CheckboxPrimitive } from "@base-ui-components/react/checkbox";
 import { Check, Minus } from "lucide-react";
 import type { ComponentProps } from "react";

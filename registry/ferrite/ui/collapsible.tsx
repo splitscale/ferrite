@@ -1,3 +1,5 @@
+"use client";
+
 import { Collapsible as CollapsiblePrimitive } from "@base-ui-components/react/collapsible";
 import type { ComponentProps } from "react";
 import { cn } from "@/registry/ferrite/lib/utils";

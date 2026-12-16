@@ -1,0 +1,38 @@
+---
+title: Sheet
+description: A panel that slides in from a screen edge to hold secondary content.
+---
+
+import { SheetDefault } from '@/demos/sheet-default';
+import { SheetSides } from '@/demos/sheet-sides';
+
+<ComponentPreview name="sheet-default">
+  <SheetDefault />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="sheet" />
+
+## Usage
+
+```tsx
+import { Button, Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@splitscale/ferrite';
+
+<Sheet>
+  <SheetTrigger render={<Button />}>Open</SheetTrigger>
+  <SheetContent side="right">
+    <SheetHeader>
+      <SheetTitle>Title</SheetTitle>
+    </SheetHeader>
+  </SheetContent>
+</Sheet>
+```
+
+## Examples
+
+### Sides
+
+<ComponentPreview name="sheet-sides">
+  <SheetSides />
+</ComponentPreview>

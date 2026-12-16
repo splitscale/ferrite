@@ -1,3 +1,5 @@
+"use client";
+
 import { use } from "react";
 import { TagsInputContext } from "@/lib/contexts/tags-input";
 

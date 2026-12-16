@@ -1,0 +1,80 @@
+---
+title: Installation
+description: Add Ferrite to a React app from npm or with the shadcn CLI.
+---
+
+Ferrite requires React 18.3 or 19 and Tailwind CSS 4.1 or later.
+
+<Tabs items={['npm', 'shadcn registry']}>
+<Tab value="npm">
+
+Use the npm packages to receive updates as versioned releases.
+
+1. Add the packages:
+
+   ```bash
+   bun add @splitscale/ferrite @splitscale/ferrite-grid @splitscale/ferrite-tokens
+   ```
+
+2. Import the styles after Tailwind in your global CSS file:
+
+   ```css
+   @import "tailwindcss";
+   @import "@splitscale/ferrite/styles.css";
+   @import "@splitscale/ferrite-grid/styles.css";
+   ```
+
+3. Import components:
+
+   ```tsx
+   import { Button } from '@splitscale/ferrite';
+   ```
+
+</Tab>
+<Tab value="shadcn registry">
+
+Use the registry to copy component source into your app and own it.
+
+1. Add the Ferrite registry to `components.json`. This step is optional; it lets you use short `@ferrite/...` names:
+
+   ```json
+   {
+     "registries": {
+       "@ferrite": "https://splitscale.github.io/ferrite/r/{name}.json"
+     }
+   }
+   ```
+
+2. Add components. The CLI also installs their hooks, helpers, and npm dependencies:
+
+   ```bash
+   bun x shadcn@latest add @ferrite/button
+   ```
+
+   Without step 1, use full URLs instead: `bun x shadcn@latest add https://splitscale.github.io/ferrite/r/button.json`.
+
+3. Import `styles/ferrite.css` in your global CSS file, after `@import "tailwindcss";`.
+
+4. Import components from your components folder:
+
+   ```tsx
+   import { Button } from '@/components/ui/button';
+   ```
+
+</Tab>
+</Tabs>
+
+## Fonts
+
+Ferrite uses Roboto Flex for the interface and JetBrains Mono for code and identifiers. Load both, for example from Google Fonts:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+```
+
+## Verify the setup
+
+Render `<Button intent="primary">Save</Button>`. It shows a filled blue button that darkens one step on hover and two steps when pressed.

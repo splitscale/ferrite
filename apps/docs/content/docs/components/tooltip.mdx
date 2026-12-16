@@ -1,0 +1,36 @@
+---
+title: Tooltip
+description: A short hint shown when an element is hovered or focused.
+---
+
+import { TooltipDefault } from '@/demos/tooltip-default';
+import { TooltipIntents } from '@/demos/tooltip-intents';
+
+<ComponentPreview name="tooltip-default">
+  <TooltipDefault />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="tooltip" />
+
+## Usage
+
+```tsx
+import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@splitscale/ferrite';
+
+<TooltipProvider>
+  <Tooltip>
+    <TooltipTrigger render={<Button />}>Hover</TooltipTrigger>
+    <TooltipContent>Hint</TooltipContent>
+  </Tooltip>
+</TooltipProvider>
+```
+
+## Examples
+
+### Intents
+
+<ComponentPreview name="tooltip-intents">
+  <TooltipIntents />
+</ComponentPreview>

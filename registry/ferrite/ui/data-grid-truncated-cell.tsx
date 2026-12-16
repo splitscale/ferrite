@@ -1,3 +1,5 @@
+"use client";
+
 import { useIsTruncated } from '@/registry/ferrite/hooks/use-is-truncated';
 import { toText } from '@/registry/ferrite/lib/helpers/format';
 

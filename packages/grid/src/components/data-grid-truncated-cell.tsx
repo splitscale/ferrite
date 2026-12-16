@@ -1,3 +1,5 @@
+"use client";
+
 import { useIsTruncated } from '@/hooks/use-is-truncated';
 import { toText } from '@/lib/helpers/format';
 

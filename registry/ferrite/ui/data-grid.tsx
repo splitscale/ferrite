@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, MouseEvent as ReactMouseEvent, PointerEvent, ReactNode } from 'react';
 import {
@@ -743,7 +745,7 @@ export function DataGrid<T extends Record<string, unknown>>({
                 <button
                   type="button"
                   onClick={header.column.getToggleSortingHandler()}
-                  className={`flex w-full items-center gap-1 truncate px-2 hover:bg-surface-hover ${
+                  className={`flex w-full items-center gap-1 truncate px-2 uppercase tracking-wider hover:bg-surface-hover ${
                     isRight ? 'justify-end' : 'justify-start'
                   }`}
                 >

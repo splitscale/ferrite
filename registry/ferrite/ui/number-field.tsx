@@ -1,3 +1,5 @@
+"use client";
+
 import { NumberField as NumberFieldPrimitive } from "@base-ui-components/react/number-field";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import type { ComponentProps } from "react";

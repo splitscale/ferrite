@@ -1,0 +1,35 @@
+---
+title: Navbar
+description: A top bar for app title, navigation and actions.
+---
+
+import { NavbarBasic } from '@/demos/navbar-basic';
+import { NavbarMinimal } from '@/demos/navbar-minimal';
+
+<ComponentPreview name="navbar-basic">
+  <NavbarBasic />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="navbar" />
+
+## Usage
+
+```tsx
+import { Navbar, NavbarGroup, NavbarHeading } from '@splitscale/ferrite';
+
+<Navbar>
+  <NavbarGroup>
+    <NavbarHeading>Ferrite Ops</NavbarHeading>
+  </NavbarGroup>
+</Navbar>
+```
+
+## Examples
+
+### Heading with trailing action
+
+<ComponentPreview name="navbar-minimal">
+  <NavbarMinimal />
+</ComponentPreview>

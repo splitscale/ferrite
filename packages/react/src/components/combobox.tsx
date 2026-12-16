@@ -1,3 +1,5 @@
+"use client";
+
 import { Combobox as BaseCombobox } from "@base-ui-components/react/combobox";
 import { Check, ChevronDown, X } from "lucide-react";
 import type * as React from "react";
@@ -183,6 +185,10 @@ function ComboboxChip({ className, children, ...props }: React.ComponentProps<ty
   );
 }
 
+function ComboboxValue(props: React.ComponentProps<typeof BaseCombobox.Value>) {
+  return <BaseCombobox.Value {...props} />;
+}
+
 function ComboboxChipsInput({ className, ...props }: React.ComponentProps<typeof BaseCombobox.Input>) {
   return (
     <BaseCombobox.Input
@@ -198,6 +204,7 @@ function ComboboxChipsInput({ className, ...props }: React.ComponentProps<typeof
 
 export {
   Combobox,
+  ComboboxValue,
   ComboboxInput,
   ComboboxTrigger,
   ComboboxContent,

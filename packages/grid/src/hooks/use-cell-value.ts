@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useSyncExternalStore } from 'react';
 import type { CellStore } from '@/lib/cell-store';
 import type { Listener } from '@/lib/types/cell-store';
