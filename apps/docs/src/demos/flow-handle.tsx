@@ -1,6 +1,6 @@
 'use client';
 
-import { FlowHandle, FlowNode, FlowNodeContent } from '@splitscale/ferrite-blocks';
+import { FlowHandle, FlowNode, FlowNodeContent } from '@splitscale/ferrite-flow';
 import type { Node, NodeProps } from '@xyflow/react';
 import { FlowDemo } from '@/components/flow-demo';
 

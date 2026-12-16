@@ -1,7 +1,7 @@
 import type { MDXComponents } from 'mdx/types';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
-import { BlockInstall } from '@/components/block-install';
+import { RegistryInstall } from '@/components/registry-install';
 import { ComponentPreview } from '@/components/component-preview';
 import { InstallTabs } from '@/components/install-tabs';
 import { PackageInstall } from '@/components/package-install';
@@ -12,7 +12,7 @@ export function getMDXComponents(components?: MDXComponents) {
     ...defaultMdxComponents,
     Tab,
     Tabs,
-    BlockInstall,
+    RegistryInstall,
     ComponentPreview,
     InstallTabs,
     PackageInstall,

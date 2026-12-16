@@ -1,6 +1,6 @@
 'use client';
 
-import { FlowCanvas } from '@splitscale/ferrite-blocks';
+import { FlowCanvas } from '@splitscale/ferrite-flow';
 import type { Edge, Node, ReactFlowProps } from '@xyflow/react';
 import { cn } from '@splitscale/ferrite';
 

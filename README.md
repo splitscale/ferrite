@@ -162,9 +162,9 @@ export function Machines() {
 
 `fetchMachines` is your data loader. It must return `{ id, ...fields }` rows for the requested page and stop when `signal` aborts.
 
-## Blocks
+## React Flow
 
-Blocks are ready-made pieces that you copy into your app with the shadcn CLI and change freely. The first set is for [React Flow](https://reactflow.dev): a themed canvas, and composable parts for building your own nodes, handles, and edges.
+Build node editors with [React Flow](https://reactflow.dev): a themed canvas, and composable parts for your own nodes, handles, and edges. Copy them into your app with the shadcn CLI and change them freely.
 
 ```bash
 bun x shadcn@latest add https://splitscale.github.io/ferrite/r/flow-node.json

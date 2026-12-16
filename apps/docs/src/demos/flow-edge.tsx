@@ -1,6 +1,6 @@
 'use client';
 
-import { FlowEdge, FlowEdgeLabel, FlowHandle, FlowNode, FlowNodeContent, type FlowEdgeProps } from '@splitscale/ferrite-blocks';
+import { FlowEdge, FlowEdgeLabel, FlowHandle, FlowNode, FlowNodeContent, type FlowEdgeProps } from '@splitscale/ferrite-flow';
 import { MarkerType, type Edge, type EdgeProps, type Node, type NodeProps } from '@xyflow/react';
 import { FlowDemo } from '@/components/flow-demo';
 

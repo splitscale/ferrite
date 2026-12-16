@@ -14,7 +14,7 @@ import {
   FlowNodeRow,
   FlowNodeRows,
   FlowNodeTitle,
-} from '@splitscale/ferrite-blocks';
+} from '@splitscale/ferrite-flow';
 import type { Node, NodeProps } from '@xyflow/react';
 import { Boxes } from 'lucide-react';
 import { FlowDemo } from '@/components/flow-demo';

@@ -16,7 +16,7 @@ import {
   FlowNodeRow,
   FlowNodeRows,
   FlowNodeTitle,
-} from '@splitscale/ferrite-blocks';
+} from '@splitscale/ferrite-flow';
 import type { Edge, EdgeProps, Node, NodeProps } from '@xyflow/react';
 import { Database, Merge, Truck } from 'lucide-react';
 import { FlowDemo } from '@/components/flow-demo';
