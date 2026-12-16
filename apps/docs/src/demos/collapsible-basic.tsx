@@ -8,8 +8,8 @@ export function CollapsibleBasic() {
   return (
     <Collapsible className="w-80">
       <CollapsibleTrigger render={<Button variant="outline" />}>
-        <ChevronsUpDown />
         Pipeline stages
+        <ChevronsUpDown />
       </CollapsibleTrigger>
       <CollapsibleContent>
         <ul className="py-2 text-body-sm">
