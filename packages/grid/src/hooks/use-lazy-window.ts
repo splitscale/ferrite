@@ -45,6 +45,7 @@ export function useLazyWindow<T extends Record<string, unknown>>({
 
   useEffect(() => {
     const pages = inFlight.current;
+
     for (const [page, entry] of [...pages.entries()]) {
       if (entry.generation !== generation) {
         pages.delete(page);
@@ -74,29 +75,35 @@ export function useLazyWindow<T extends Record<string, unknown>>({
       const pageStart = page * pageSize;
       const pageEnd = Math.min(totalCount - 1, pageStart + pageSize - 1);
       let missing = false;
+
       for (let i = pageStart; i <= pageEnd; i++) {
         if (!store.isRowLoaded(i)) {
           missing = true;
           break;
         }
       }
+
       if (!missing) continue;
 
       const controller = new AbortController();
       const requestGeneration = store.getGeneration();
       const entry: InFlightPage = { controller, generation: requestGeneration };
+
       pages.set(page, entry);
 
       fetchPageRef
         .current(page, pageSize, controller.signal)
         .then((rows) => {
           if (controller.signal.aborted || store.getGeneration() !== requestGeneration) return;
+
           store.hydratePage(page, pageSize, rows);
           store.evictDistantPages(currentPage, keepRadiusPages, protectedIdsRef.current);
         })
         .catch((failure: unknown) => {
           if (controller.signal.aborted || isAbortError(failure)) return;
+
           if (store.getGeneration() !== requestGeneration) return;
+
           setError(failure);
         })
         .finally(() => {
