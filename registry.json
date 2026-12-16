@@ -3003,6 +3003,57 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "flow-palette",
+      "type": "registry:component",
+      "title": "Flow Palette",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-flow-drag.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/components/flow-palette.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "use-flow-drop",
+      "type": "registry:hook",
+      "title": "Use Flow Drop",
+      "dependencies": [
+        "@xyflow/react@^13.1.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-flow-drag.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-flow-drop.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "helpers-flow-drag",
+      "type": "registry:lib",
+      "title": "Helpers Flow Drag",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-flow.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/flow-drag.ts",
+          "type": "registry:lib"
+        }
+      ]
     }
   ]
 }

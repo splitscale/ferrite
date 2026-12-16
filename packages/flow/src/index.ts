@@ -5,5 +5,7 @@ export * from "@/components/flow-handle";
 export * from "@/components/flow-legend";
 export * from "@/components/flow-minimap";
 export * from "@/components/flow-node";
+export * from "@/components/flow-palette";
 export * from "@/components/flow-toolbar";
+export * from "@/hooks/use-flow-drop";
 export type * from "@/lib/types/flow";

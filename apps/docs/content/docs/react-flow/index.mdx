@@ -4,6 +4,7 @@ description: Composable parts for building node editors with React Flow.
 ---
 
 import { FlowCompose } from '@/demos/flow-compose';
+import { FlowLineage } from '@/demos/flow-lineage';
 
 <ComponentPreview name="flow-compose" className="p-0">
   <FlowCompose />
@@ -23,6 +24,7 @@ Every node and connection above is put together from the same few parts. The par
 | [`FlowToolbar`](/docs/react-flow/flow-toolbar) | Tool bars on the canvas and on the selected node |
 | [`FlowLegend`](/docs/react-flow/flow-legend) | What the colors and lines mean |
 | [`FlowMiniMap`](/docs/react-flow/flow-minimap) | An overview of the whole graph |
+| [`FlowPalette`](/docs/react-flow/flow-palette) | Items to drag onto the canvas |
 
 ## Installation
 
@@ -58,3 +60,11 @@ const nodeTypes = { step: StepNode };
 ```
 
 `FlowCanvas` takes the same props as `ReactFlow`. Keep `nodeTypes` outside your component, and give the canvas a parent with a height.
+
+## Example: data lineage
+
+Compact nodes colored by stage, with a toolbar, a legend and a minimap. Select a node to see its toolbar.
+
+<ComponentPreview name="flow-lineage" className="p-0">
+  <FlowLineage />
+</ComponentPreview>
