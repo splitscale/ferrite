@@ -8,6 +8,7 @@ export function useIsTruncated(text: string) {
 
   useLayoutEffect(() => {
     const node = ref.current;
+
     if (node) setIsTruncated(node.scrollWidth > node.clientWidth);
   }, [text]);
 

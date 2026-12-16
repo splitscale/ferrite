@@ -1,6 +1,13 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import type { KeyboardEvent, MouseEvent as ReactMouseEvent, PointerEvent, ReactNode } from 'react';
 import {
   flexRender,
@@ -13,6 +20,8 @@ import {
 } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useCellValue } from '@/registry/ferrite/hooks/use-cell-value';
+import { useCellFlash } from '@/registry/ferrite/hooks/use-cell-flash';
+import { useVisibleRange } from '@/registry/ferrite/hooks/use-visible-range';
 import { useRowIdAt } from '@/registry/ferrite/hooks/use-row-id-at';
 import { useLazyWindow } from '@/registry/ferrite/hooks/use-lazy-window';
 import type { CellStore } from '@/registry/ferrite/lib/cell-store';
@@ -28,10 +37,13 @@ import {
   TAB_SEPARATOR,
   LINE_SEPARATOR,
   EMPTY_ROWS,
+  SELECTION_COLUMN_WIDTH,
 } from '@/registry/ferrite/lib/constants/data-grid';
 import { isPrintableKey } from '@/registry/ferrite/lib/helpers/keyboard';
 import { frozenStyle } from '@/registry/ferrite/lib/helpers/layout';
+import { headerCheckboxState, loadedRowIdsInRange } from '@/registry/ferrite/lib/helpers/selection';
 import { normalizeRegion, regionContains } from '@/registry/ferrite/lib/helpers/region';
+import type { VisibleRange } from '@/registry/ferrite/lib/types/visible-range';
 import type { EditState } from '@/registry/ferrite/lib/types/edit';
 import type { ColumnLayout } from '@/registry/ferrite/lib/types/layout';
 import type { FetchPage } from '@/registry/ferrite/lib/types/lazy-window';
@@ -44,16 +56,33 @@ export interface CellContextMenuInfo {
   regions: SelectionRegion[];
 }
 
-export interface DataGridColumn<T extends Record<string, unknown>> {
-  id: keyof T & string;
+interface DataGridColumnBase {
   header: string;
   align?: 'left' | 'right';
   width?: number;
+}
+
+export interface DataGridValueColumn<T extends Record<string, unknown>> extends DataGridColumnBase {
+  id: keyof T & string;
+  display?: false;
   sortable?: boolean;
   editable?: boolean;
+  flashOnChange?: boolean;
   formatCopy?: (value: T[keyof T]) => string;
   renderCell?: (value: T[keyof T], rowId: string, store: CellStore<T>) => ReactNode;
 }
+
+export interface DataGridDisplayColumn<T extends Record<string, unknown>> extends DataGridColumnBase {
+  id: string;
+  display: true;
+  sortable?: false;
+  editable?: false;
+  renderRow: (rowId: string, store: CellStore<T>) => ReactNode;
+}
+
+export type DataGridColumn<T extends Record<string, unknown>> =
+  | DataGridValueColumn<T>
+  | DataGridDisplayColumn<T>;
 
 export interface DataGridProps<T extends Record<string, unknown>> {
   totalCount: number;
@@ -81,6 +110,8 @@ export interface DataGridProps<T extends Record<string, unknown>> {
   onSelection?: (regions: SelectionRegion[]) => void;
   onCellEdit?: (rowId: string, columnId: string, nextValue: string) => void;
   onCellContextMenu?: (event: ReactMouseEvent<HTMLElement>, info: CellContextMenuInfo) => void;
+  enableRowSelection?: boolean;
+  onVisibleRangeChange?: (range: VisibleRange) => void;
 }
 
 interface EditHandlers {
@@ -137,10 +168,41 @@ function CellEditor({ initial, isTyped, isRight, onCommit, onBlurCommit, onCance
   );
 }
 
+function CellSkeleton({ isRight }: { isRight: boolean }) {
+  return (
+    <div className={`flex h-full items-center px-2 ${isRight ? 'justify-end' : ''}`}>
+      <div className="h-3 w-3/4 animate-pulse rounded-xs bg-surface-hover" />
+    </div>
+  );
+}
+
+interface DataGridDisplayCellContentProps<T extends Record<string, unknown>> {
+  store: CellStore<T>;
+  rowId: string | undefined;
+  column: DataGridDisplayColumn<T>;
+}
+
+const DataGridDisplayCellContent = React.memo(function DataGridDisplayCellContent<
+  T extends Record<string, unknown>,
+>({ store, rowId, column }: DataGridDisplayCellContentProps<T>) {
+  if (rowId === undefined) return <CellSkeleton isRight={column.align === 'right'} />;
+  return (
+    <div
+      className={`flex h-full items-center truncate px-2 text-body-sm text-fg ${
+        column.align === 'right' ? 'justify-end' : 'justify-start'
+      }`}
+    >
+      {column.renderRow(rowId, store)}
+    </div>
+  );
+}) as <T extends Record<string, unknown>>(
+  props: DataGridDisplayCellContentProps<T>
+) => React.ReactElement;
+
 interface DataGridCellContentProps<T extends Record<string, unknown>> {
   store: CellStore<T>;
   rowId: string | undefined;
-  column: DataGridColumn<T>;
+  column: DataGridValueColumn<T>;
   isEditing: boolean;
   editInitial: string | undefined;
   editHandlers: EditHandlers;
@@ -150,14 +212,11 @@ const DataGridCellContent = React.memo(function DataGridCellContent<
   T extends Record<string, unknown>,
 >({ store, rowId, column, isEditing, editInitial, editHandlers }: DataGridCellContentProps<T>) {
   const value = useCellValue(store, rowId, column.id);
+  const flashCount = useCellFlash({ rowId, value, enabled: column.flashOnChange === true });
   const isRight = column.align === 'right';
 
   if (rowId === undefined || value === undefined) {
-    return (
-      <div className={`flex h-full items-center px-2 ${isRight ? 'justify-end' : ''}`}>
-        <div className="h-3 w-3/4 animate-pulse rounded-xs bg-surface-hover" />
-      </div>
-    );
+    return <CellSkeleton isRight={isRight} />;
   }
 
   if (isEditing) {
@@ -172,13 +231,23 @@ const DataGridCellContent = React.memo(function DataGridCellContent<
   }
 
   return (
-    <div
-      className={`flex h-full items-center truncate px-2 text-body-sm text-fg ${
-        isRight ? 'justify-end font-mono tabular' : 'justify-start'
-      }`}
-    >
-      {column.renderCell ? column.renderCell(value as T[keyof T], rowId, store) : String(value)}
-    </div>
+    <>
+      <div
+        className={`flex h-full items-center truncate px-2 text-body-sm text-fg ${
+          isRight ? 'justify-end font-mono tabular' : 'justify-start'
+        }`}
+      >
+        {column.renderCell ? column.renderCell(value as T[keyof T], rowId, store) : String(value)}
+      </div>
+      {flashCount > 0 && (
+        <span
+          key={flashCount}
+          aria-hidden="true"
+          data-slot="data-grid-cell-flash"
+          className="pointer-events-none absolute inset-0 animate-cell-flash motion-reduce:animate-none"
+        />
+      )}
+    </>
   );
 }) as <T extends Record<string, unknown>>(props: DataGridCellContentProps<T>) => React.ReactElement;
 
@@ -187,6 +256,7 @@ interface RowHandlers extends EditHandlers {
   onCellMouseEnter: (position: CellPosition) => void;
   onCellDoubleClick: (position: CellPosition) => void;
   onCellContextMenu: (event: ReactMouseEvent<HTMLElement>, position: CellPosition) => void;
+  onRowCheckboxClick: (index: number, isRange: boolean) => void;
 }
 
 interface DataGridRowProps<T extends Record<string, unknown>> {
@@ -202,6 +272,7 @@ interface DataGridRowProps<T extends Record<string, unknown>> {
   editingCol: number;
   editInitial: string | undefined;
   handlers: RowHandlers;
+  hasSelectionColumn: boolean;
 }
 
 const DataGridRow = React.memo(function DataGridRow<T extends Record<string, unknown>>({
@@ -217,7 +288,9 @@ const DataGridRow = React.memo(function DataGridRow<T extends Record<string, unk
   editingCol,
   editInitial,
   handlers,
+  hasSelectionColumn,
 }: DataGridRowProps<T>) {
+  const columnOffset = hasSelectionColumn ? 1 : 0;
   const rowId = useRowIdAt(store, index);
   const isSelected = rowId !== undefined && selectedIds.has(rowId);
   const { onCommit, onBlurCommit, onCancel } = handlers;
@@ -237,8 +310,29 @@ const DataGridRow = React.memo(function DataGridRow<T extends Record<string, unk
       }`}
       style={{ top, height, width: totalWidth }}
     >
+      {hasSelectionColumn && (
+        <div
+          role="gridcell"
+          data-slot="data-grid-selection-cell"
+          aria-colindex={1}
+          className={`flex h-full shrink-0 items-center justify-center border-r ${
+            isSelected ? 'bg-surface-selected' : 'bg-surface'
+          } ${layout[0]!.isLastFrozen ? 'border-border-strong' : 'border-border'}`}
+          style={{ width: layout[0]!.width, ...frozenStyle(layout[0]!) }}
+        >
+          <input
+            type="checkbox"
+            readOnly
+            aria-label="Select row"
+            checked={isSelected}
+            disabled={rowId === undefined}
+            onClick={(event) => handlers.onRowCheckboxClick(index, event.shiftKey)}
+            className="size-4 cursor-pointer accent-primary"
+          />
+        </div>
+      )}
       {columns.map((column, columnIndex) => {
-        const cellLayout = layout[columnIndex]!;
+        const cellLayout = layout[columnIndex + columnOffset]!;
         const isActive = activeCol === columnIndex;
         const isEditing = editingCol === columnIndex;
         const position = { row: index, col: columnIndex };
@@ -247,7 +341,7 @@ const DataGridRow = React.memo(function DataGridRow<T extends Record<string, unk
             key={column.id}
             role="gridcell"
             data-slot="data-grid-cell"
-            aria-colindex={columnIndex + 1}
+            aria-colindex={columnIndex + 1 + columnOffset}
             data-active={isActive || undefined}
             onMouseDown={(event) => handlers.onCellMouseDown(event, position)}
             onMouseEnter={() => handlers.onCellMouseEnter(position)}
@@ -260,20 +354,54 @@ const DataGridRow = React.memo(function DataGridRow<T extends Record<string, unk
             }`}
             style={{ width: cellLayout.width, ...frozenStyle(cellLayout) }}
           >
-            <DataGridCellContent
-              store={store}
-              rowId={rowId}
-              column={column}
-              isEditing={isEditing}
-              editInitial={isEditing ? editInitial : undefined}
-              editHandlers={editHandlers}
-            />
+            {column.display === true ? (
+              <DataGridDisplayCellContent store={store} rowId={rowId} column={column} />
+            ) : (
+              <DataGridCellContent
+                store={store}
+                rowId={rowId}
+                column={column}
+                isEditing={isEditing}
+                editInitial={isEditing ? editInitial : undefined}
+                editHandlers={editHandlers}
+              />
+            )}
           </div>
         );
       })}
     </div>
   );
 }) as <T extends Record<string, unknown>>(props: DataGridRowProps<T>) => React.ReactElement;
+
+interface SelectAllCheckboxProps<T extends Record<string, unknown>> {
+  store: CellStore<T>;
+  selectedIds: ReadonlySet<string>;
+  onToggle: () => void;
+}
+
+const SelectAllCheckbox = React.memo(function SelectAllCheckbox<
+  T extends Record<string, unknown>,
+>({ store, selectedIds, onToggle }: SelectAllCheckboxProps<T>) {
+  useSyncExternalStore(store.subscribeLoaded, store.getLoadedRowCount, store.getLoadedRowCount);
+  const { isChecked, isIndeterminate } = headerCheckboxState(store, selectedIds);
+  const ref = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (ref.current) ref.current.indeterminate = isIndeterminate;
+  }, [isIndeterminate]);
+
+  return (
+    <input
+      ref={ref}
+      type="checkbox"
+      readOnly
+      aria-label="Select all rows"
+      checked={isChecked}
+      onClick={onToggle}
+      className="size-4 cursor-pointer accent-primary"
+    />
+  );
+}) as <T extends Record<string, unknown>>(props: SelectAllCheckboxProps<T>) => React.ReactElement;
 
 export function DataGrid<T extends Record<string, unknown>>({
   totalCount,
@@ -301,7 +429,11 @@ export function DataGrid<T extends Record<string, unknown>>({
   onSelection,
   onCellEdit,
   onCellContextMenu,
+  enableRowSelection = false,
+  onVisibleRangeChange,
 }: DataGridProps<T>) {
+  const columnOffset = enableRowSelection ? 1 : 0;
+  const lastCheckedRowRef = useRef<number | null>(null);
   const resolvedRowHeight = rowHeight ?? DENSITY_ROW_HEIGHT[density];
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -336,6 +468,8 @@ export function DataGrid<T extends Record<string, unknown>>({
   const virtualItems = virtualizer.getVirtualItems();
   const firstVisible = virtualItems[0]?.index ?? 0;
 
+  useVisibleRange({ range: virtualizer.range, onChange: onVisibleRangeChange });
+
   const { error, retry } = useLazyWindow({
     store,
     start: firstVisible,
@@ -353,7 +487,7 @@ export function DataGrid<T extends Record<string, unknown>>({
         id: column.id,
         accessorFn: () => undefined,
         header: column.header,
-        enableSorting: column.sortable ?? false,
+        enableSorting: column.display === true ? false : (column.sortable ?? false),
         enableResizing: enableColumnResizing,
         size: column.width ?? DEFAULT_COLUMN_WIDTH,
         minSize: minColumnWidth,
@@ -396,8 +530,11 @@ export function DataGrid<T extends Record<string, unknown>>({
   });
 
   const widths = table.getAllLeafColumns().map((column) => column.getSize());
-  const widthsKey = widths.join(',');
+  const layoutWidths = enableRowSelection ? [SELECTION_COLUMN_WIDTH, ...widths] : widths;
+  const widthsKey = layoutWidths.join(',');
   const frozenCount = Math.max(0, Math.min(numFrozenColumns, columns.length));
+
+  const frozenTotal = frozenCount + columnOffset;
 
   const layout = useMemo<ColumnLayout[]>(() => {
     let left = 0;
@@ -406,13 +543,13 @@ export function DataGrid<T extends Record<string, unknown>>({
       const entry = {
         width,
         left,
-        isFrozen: index < frozenCount,
-        isLastFrozen: frozenCount > 0 && index === frozenCount - 1,
+        isFrozen: index < frozenTotal,
+        isLastFrozen: frozenTotal > 0 && index === frozenTotal - 1,
       };
       left += width;
       return entry;
     });
-  }, [widthsKey, frozenCount]);
+  }, [widthsKey, frozenTotal]);
 
   const totalWidth = layout.reduce((sum, entry) => sum + entry.width, 0);
 
@@ -428,12 +565,38 @@ export function DataGrid<T extends Record<string, unknown>>({
     [selectedIds, controlledSelectedIds, onSelectedIdsChange]
   );
 
+  const commitSelection = useCallback(
+    (next: Set<string>) => {
+      if (controlledSelectedIds === undefined) setInternalSelectedIds(next);
+      onSelectedIdsChange?.(next);
+    },
+    [controlledSelectedIds, onSelectedIdsChange]
+  );
+
+  const toggleAllLoaded = useCallback(() => {
+    const { isChecked } = headerCheckboxState(store, selectedIds);
+    commitSelection(isChecked ? new Set() : new Set([...selectedIds, ...store.getLoadedRowIds()]));
+  }, [store, selectedIds, commitSelection]);
+
+  const clickRowCheckbox = useCallback(
+    (index: number, isRange: boolean) => {
+      const anchor = lastCheckedRowRef.current;
+      lastCheckedRowRef.current = index;
+      if (isRange && anchor !== null) {
+        commitSelection(new Set([...selectedIds, ...loadedRowIdsInRange(store, [anchor, index])]));
+        return;
+      }
+      toggleRowId(store.getRowIdAt(index));
+    },
+    [store, selectedIds, commitSelection, toggleRowId]
+  );
+
   const scrollColumnIntoView = useCallback(
     (col: number) => {
       const node = scrollRef.current;
-      const entry = layout[col];
+      const entry = layout[col + columnOffset];
       if (!node || !entry || entry.isFrozen) return;
-      const lastFrozen = layout[frozenCount - 1];
+      const lastFrozen = layout[frozenTotal - 1];
       const frozenWidth = lastFrozen ? lastFrozen.left + lastFrozen.width : 0;
       if (entry.left < node.scrollLeft + frozenWidth) {
         node.scrollLeft = entry.left - frozenWidth;
@@ -441,7 +604,7 @@ export function DataGrid<T extends Record<string, unknown>>({
         node.scrollLeft = entry.left + entry.width - node.clientWidth;
       }
     },
-    [layout, frozenCount]
+    [layout, frozenTotal, columnOffset]
   );
 
   const clampPosition = useCallback(
@@ -492,8 +655,9 @@ export function DataGrid<T extends Record<string, unknown>>({
         return colIndices
           .map((col) => {
             const column = columns[col];
-            const value = column ? store.getCell(rowId, column.id) : undefined;
-            if (!column || value === undefined) return '';
+            if (!column || column.display === true) return '';
+            const value = store.getCell(rowId, column.id);
+            if (value === undefined) return '';
             return column.formatCopy ? column.formatCopy(value as T[keyof T]) : String(value);
           })
           .join(TAB_SEPARATOR);
@@ -522,6 +686,7 @@ export function DataGrid<T extends Record<string, unknown>>({
     extendRegionTo,
     startEdit,
     setRegions,
+    clickRowCheckbox,
   });
   latest.current = {
     editing,
@@ -533,6 +698,7 @@ export function DataGrid<T extends Record<string, unknown>>({
     extendRegionTo,
     startEdit,
     setRegions,
+    clickRowCheckbox,
   };
 
   const handlers = useMemo<RowHandlers>(() => {
@@ -559,6 +725,7 @@ export function DataGrid<T extends Record<string, unknown>>({
       onCellMouseEnter: (position) => {
         if (isDraggingRef.current) latest.current.extendRegionTo(position);
       },
+      onRowCheckboxClick: (index, isRange) => latest.current.clickRowCheckbox(index, isRange),
       onCellDoubleClick: (position) => {
         latest.current.startEdit(position, undefined);
       },
@@ -697,8 +864,8 @@ export function DataGrid<T extends Record<string, unknown>>({
     );
 
   const region = regions[regions.length - 1];
-  const regionFirst = region ? layout[region.cols[0]] : undefined;
-  const regionLast = region ? layout[region.cols[1]] : undefined;
+  const regionFirst = region ? layout[region.cols[0] + columnOffset] : undefined;
+  const regionLast = region ? layout[region.cols[1] + columnOffset] : undefined;
   const isMultiCellRegion =
     region !== undefined && (region.rows[0] !== region.rows[1] || region.cols[0] !== region.cols[1]);
 
@@ -709,7 +876,7 @@ export function DataGrid<T extends Record<string, unknown>>({
       data-slot="data-grid"
       aria-label={ariaLabel}
       aria-rowcount={totalCount + 1}
-      aria-colcount={columns.length}
+      aria-colcount={columns.length + columnOffset}
       tabIndex={0}
       onKeyDown={handleKeyDown}
       className="relative overflow-auto rounded-sm border border-border bg-surface text-body"
@@ -722,9 +889,22 @@ export function DataGrid<T extends Record<string, unknown>>({
         className="sticky top-0 flex border-b border-border bg-surface-raised text-2xs font-medium uppercase tracking-wider text-fg-muted"
         style={{ height: resolvedRowHeight, width: totalWidth, zIndex: HEADER_Z_INDEX }}
       >
+        {enableRowSelection && (
+          <div
+            role="columnheader"
+            data-slot="data-grid-selection-header"
+            aria-colindex={1}
+            className={`flex shrink-0 items-center justify-center border-r bg-surface-raised ${
+              layout[0]!.isLastFrozen ? 'border-border-strong' : 'border-border'
+            }`}
+            style={{ width: layout[0]!.width, ...frozenStyle(layout[0]!) }}
+          >
+            <SelectAllCheckbox store={store} selectedIds={selectedIds} onToggle={toggleAllLoaded} />
+          </div>
+        )}
         {table.getFlatHeaders().map((header, columnIndex) => {
           const column = columns[columnIndex];
-          const cellLayout = layout[columnIndex]!;
+          const cellLayout = layout[columnIndex + columnOffset]!;
           const sortState = header.column.getIsSorted();
           const ariaSort =
             sortState === 'asc' ? 'ascending' : sortState === 'desc' ? 'descending' : 'none';
@@ -734,7 +914,7 @@ export function DataGrid<T extends Record<string, unknown>>({
               key={header.id}
               role="columnheader"
               data-slot="data-grid-header-cell"
-              aria-colindex={columnIndex + 1}
+              aria-colindex={columnIndex + 1 + columnOffset}
               aria-sort={column?.sortable ? ariaSort : undefined}
               className={`relative flex shrink-0 border-r ${
                 cellLayout.isLastFrozen ? 'border-border-strong' : 'border-border'
@@ -806,6 +986,7 @@ export function DataGrid<T extends Record<string, unknown>>({
               editingCol={editing && item.index === editing.row ? editing.col : -1}
               editInitial={editing?.initial}
               handlers={handlers}
+              hasSelectionColumn={enableRowSelection}
             />
           ))}
           {isMultiCellRegion && region && regionFirst && regionLast && (

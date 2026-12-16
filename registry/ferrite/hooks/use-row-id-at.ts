@@ -12,6 +12,8 @@ export function useRowIdAt<T extends Record<string, unknown>>(
     (listener: Listener) => store.subscribeRowIndex(index, listener),
     [store, index]
   );
+
   const getSnapshot = useCallback(() => store.getRowIdAt(index), [store, index]);
+
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 }

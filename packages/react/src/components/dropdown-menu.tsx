@@ -3,6 +3,8 @@
 import { Menu as BaseMenu } from "@base-ui-components/react/menu";
 import { Check, ChevronRight, Circle } from "lucide-react";
 import type * as React from "react";
+import { useIsInMenuGroup } from "@/hooks/use-is-in-menu-group";
+import { MenuGroupContext } from "@/lib/contexts/menu-group";
 import { cn } from "@/lib/utils";
 import type { Intent } from "@/lib/props";
 import {
@@ -65,15 +67,17 @@ function DropdownMenuContent({
 }
 
 function DropdownMenuGroup(props: React.ComponentProps<typeof BaseMenu.Group>) {
-  return <BaseMenu.Group data-slot="dropdown-menu-group" {...props} />;
+  return (
+    <MenuGroupContext.Provider value>
+      <BaseMenu.Group data-slot="dropdown-menu-group" {...props} />
+    </MenuGroupContext.Provider>
+  );
 }
 
-function DropdownMenuLabel({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseMenu.GroupLabel>) {
+function DropdownMenuLabel({ className, ...props }: React.ComponentProps<"div">) {
+  const Label = useIsInMenuGroup() ? BaseMenu.GroupLabel : "div";
   return (
-    <BaseMenu.GroupLabel
+    <Label
       data-slot="dropdown-menu-label"
       className={cn(menuLabelStyles, className)}
       {...props}
