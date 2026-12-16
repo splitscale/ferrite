@@ -3,6 +3,8 @@ title: Spinner
 description: Indicates loading, optionally with a known progress value.
 ---
 
+import { SpinnerDotMatrix } from '@/demos/spinner-dot-matrix';
+import { SpinnerInline } from '@/demos/spinner-inline';
 import { SpinnerIntents } from '@/demos/spinner-intents';
 import { SpinnerSizes } from '@/demos/spinner-sizes';
 import { SpinnerValue } from '@/demos/spinner-value';
@@ -24,6 +26,20 @@ import { Spinner } from '@splitscale/ferrite';
 ```
 
 ## Examples
+
+### Dot matrix
+
+Set `variant="dot-matrix"` for a 3 by 3 dot grid. Choose how it moves with `pattern`: `wave`, `ripple`, `scan` or `orbit`. The dots stay still when the reader prefers reduced motion.
+
+<ComponentPreview name="spinner-dot-matrix">
+  <SpinnerDotMatrix />
+</ComponentPreview>
+
+### In a list
+
+<ComponentPreview name="spinner-inline">
+  <SpinnerInline />
+</ComponentPreview>
 
 ### Sizes
 
