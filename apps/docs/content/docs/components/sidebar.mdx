@@ -71,6 +71,7 @@ The parts and props match [shadcn/ui's Sidebar](https://ui.shadcn.com/docs/compo
 | `SidebarMenuSkeleton` | A placeholder item while loading |
 | `SidebarInput`, `SidebarSeparator` | A search field and a divider |
 | `SidebarTrigger`, `SidebarRail` | A button and an edge that open and close the sidebar |
+| `SidebarLogo` | Your logo as the toggle. It turns into the toggle icon on hover |
 | `SidebarInset` | The main content, when `variant="inset"` |
 
 ## Props
@@ -115,7 +116,7 @@ Nest a second contained provider to put a panel on each side. Here the left pane
 
 ### App with a canvas
 
-An app sidebar that collapses to icons, with a canvas and its own floating panel in the main area. Each provider controls only the sidebars inside it, so the two open and close separately. In a full-page app, leave `contained` off the outer provider.
+An app sidebar that collapses to icons, with a canvas and its own floating panel in the main area. The logo is the toggle: hover it to see the icon. Each provider controls only the sidebars inside it, so the two open and close separately. In a full-page app, leave `contained` off the outer provider.
 
 <ComponentPreview name="sidebar-app" className="p-0">
   <SidebarApp />

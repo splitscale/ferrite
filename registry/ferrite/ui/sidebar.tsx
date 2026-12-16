@@ -185,6 +185,39 @@ function SidebarTrigger({ className, onClick, ...props }: ComponentProps<typeof 
   );
 }
 
+function SidebarLogo({ className, children, onClick, ...props }: ComponentProps<"button">) {
+  const { toggleSidebar } = useSidebar();
+
+  return (
+    <button
+      type="button"
+      data-sidebar="logo"
+      data-slot="sidebar-logo"
+      aria-label="Toggle Sidebar"
+      className={cn(
+        "group/logo relative inline-flex size-[var(--frte-control-height-md)] shrink-0 cursor-pointer items-center justify-center rounded-sm text-fg outline-none transition-colors duration-[var(--frte-duration-fast)] hover:bg-surface-hover focus-visible:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
+        className,
+      )}
+      onClick={(event) => {
+        onClick?.(event);
+        toggleSidebar();
+      }}
+      {...props}
+    >
+      <span
+        data-slot="sidebar-logo-mark"
+        className="flex size-full items-center justify-center transition-[opacity,scale] duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] group-hover/logo:scale-75 group-hover/logo:opacity-0 group-focus-visible/logo:scale-75 group-focus-visible/logo:opacity-0 motion-reduce:transition-none"
+      >
+        {children}
+      </span>
+      <PanelLeft
+        aria-hidden="true"
+        className="pointer-events-none absolute size-4 scale-75 opacity-0 transition-[opacity,scale] duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] group-hover/logo:scale-100 group-hover/logo:opacity-100 group-focus-visible/logo:scale-100 group-focus-visible/logo:opacity-100 motion-reduce:transition-none rtl:-scale-x-100"
+      />
+    </button>
+  );
+}
+
 function SidebarRail({ className, ...props }: ComponentProps<"button">) {
   const { toggleSidebar } = useSidebar();
 
@@ -527,6 +560,7 @@ export {
   SidebarHeader,
   SidebarInput,
   SidebarInset,
+  SidebarLogo,
   SidebarMenu,
   SidebarMenuAction,
   SidebarMenuBadge,

@@ -1,12 +1,6 @@
 'use client';
 
 import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-  Separator,
   Sidebar,
   SidebarContent,
   SidebarFooter,
@@ -14,12 +8,12 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarInset,
+  SidebarLogo,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
   SidebarRail,
-  SidebarTrigger,
 } from '@splitscale/ferrite';
 import { FlowCanvas } from '@splitscale/ferrite-flow';
 import { Activity, Boxes, Database, GitFork, Network, NotebookPen, Search, Settings, Workflow } from 'lucide-react';
@@ -48,20 +42,16 @@ export function SidebarApp() {
   return (
     <SidebarProvider contained className="h-[520px] rounded-md border border-border">
       <Sidebar collapsible="icon">
-        <SidebarHeader>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton size="lg" tooltip="Northwind">
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-sm bg-primary">
-                  <Boxes className="text-on-intent!" />
-                </span>
-                <span className="flex min-w-0 flex-col">
-                  <span className="truncate font-medium">Northwind</span>
-                  <span className="truncate text-body-sm text-fg-muted">Supply chain</span>
-                </span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
+        <SidebarHeader className="flex-row items-center gap-2">
+          <SidebarLogo>
+            <span className="flex size-full items-center justify-center rounded-sm bg-primary text-on-intent">
+              <Boxes className="size-4" />
+            </span>
+          </SidebarLogo>
+          <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
+            <span className="truncate font-medium">Northwind</span>
+            <span className="truncate text-body-sm text-fg-muted">Supply chain</span>
+          </span>
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
@@ -104,19 +94,6 @@ export function SidebarApp() {
         <SidebarRail />
       </Sidebar>
       <SidebarInset className="min-w-0">
-        <header className="flex h-10 shrink-0 items-center gap-2 border-b border-border px-2">
-          <SidebarTrigger />
-          <Separator orientation="vertical" className="my-2.5" />
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>Ontology</BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Supply chain</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </header>
         <div className="min-h-0 flex-1">
           <SidebarProvider contained defaultOpen={false}>
             <ObjectTypesPanel />
