@@ -5,6 +5,11 @@ export const NPM_PACKAGES = {
   grid: '@splitscale/ferrite-grid',
 } as const;
 
+export const INSTALL_METHODS = {
+  package: 'package',
+  cli: 'cli',
+} as const;
+
 export type InstallPackage = keyof typeof NPM_PACKAGES;
 
 export const TOKENS_PACKAGE = '@splitscale/ferrite-tokens';
