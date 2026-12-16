@@ -3,6 +3,7 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
+import { hasLeadingElement } from "@/lib/helpers/button";
 import { cn } from "@/lib/utils";
 import { Spinner } from "@/components/spinner";
 
@@ -24,9 +25,9 @@ export const buttonVariants = cva(
         danger: "",
       },
       size: {
-        default: "h-[var(--frte-control-height-md)] px-3 has-[>[data-slot^=kbd]:last-child]:pr-[3px]",
-        sm: "h-[var(--frte-control-height-sm)] px-2 has-[>[data-slot^=kbd]:last-child]:pr-[3px] [&_[data-slot=kbd]]:h-4 [&_[data-slot=kbd]]:min-w-4",
-        lg: "h-[var(--frte-control-height-lg)] px-4 has-[>[data-slot^=kbd]:last-child]:pr-[5px]",
+        default: "h-[var(--frte-control-height-md)] px-3 data-[leading-element]:has-[>svg:first-child]:pl-2 has-[>[data-slot^=kbd]:last-child]:pr-[3px]",
+        sm: "h-[var(--frte-control-height-sm)] px-2 data-[leading-element]:has-[>svg:first-child]:pl-1.5 has-[>[data-slot^=kbd]:last-child]:pr-[3px] [&_[data-slot=kbd]]:h-4 [&_[data-slot=kbd]]:min-w-4",
+        lg: "h-[var(--frte-control-height-lg)] px-4 data-[leading-element]:has-[>svg:first-child]:pl-3 has-[>[data-slot^=kbd]:last-child]:pr-[5px]",
         icon: "size-[var(--frte-control-height-md)] px-0",
         "icon-sm": "size-[var(--frte-control-height-sm)] px-0",
         "icon-lg": "size-[var(--frte-control-height-lg)] px-0",
@@ -76,6 +77,7 @@ export function Button({
   return (
     <ButtonPrimitive
       data-slot="button"
+      data-leading-element={loading || hasLeadingElement(children) || undefined}
       className={cn(buttonVariants({ variant, intent, size }), className)}
       disabled={disabled || loading}
       aria-busy={loading || undefined}

@@ -518,6 +518,7 @@
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-button.json",
         "https://splitscale.github.io/ferrite/r/spinner.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
         "https://splitscale.github.io/ferrite/r/utils.json"
@@ -2611,6 +2612,21 @@
         {
           "path": "registry/ferrite/hooks/use-is-mac.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "helpers-button",
+      "type": "registry:lib",
+      "title": "Helpers Button",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/button.ts",
+          "type": "registry:lib"
         }
       ]
     }
