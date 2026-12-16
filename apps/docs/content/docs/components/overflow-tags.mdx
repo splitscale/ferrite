@@ -1,0 +1,42 @@
+---
+title: Overflow Tags
+description: Shows as many tags as fit on one line and collapses the rest.
+---
+
+import { OverflowTagsEnd } from '@/demos/overflow-tags-end';
+import { OverflowTagsStart } from '@/demos/overflow-tags-start';
+import { OverflowTagsMinVisible } from '@/demos/overflow-tags-min';
+
+<ComponentPreview name="overflow-tags-end">
+  <OverflowTagsEnd />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="overflow-tags" />
+
+## Usage
+
+```tsx
+import { OverflowTags } from '@splitscale/ferrite';
+
+<OverflowTags
+  items={tags}
+  visibleItemRenderer={(tag) => <span key={tag}>{tag}</span>}
+  overflowRenderer={(hidden) => <span>+{hidden.length}</span>}
+/>
+```
+
+## Examples
+
+### Collapse from start
+
+<ComponentPreview name="overflow-tags-start">
+  <OverflowTagsStart />
+</ComponentPreview>
+
+### Minimum visible items
+
+<ComponentPreview name="overflow-tags-min">
+  <OverflowTagsMinVisible />
+</ComponentPreview>

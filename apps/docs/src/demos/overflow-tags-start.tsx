@@ -1,15 +1,15 @@
 'use client';
 
-import { Badge, OverflowList } from '@splitscale/ferrite';
+import { Badge, OverflowTags } from '@splitscale/ferrite';
 
 const TAGS = ['ingest', 'orders', 'billing', 'etl', 'nightly', 'eu-west', 'prod', 'pii', 'archived'];
 
-export function OverflowListMinVisible() {
+export function OverflowTagsStart() {
   return (
-    <div className="w-40">
-      <OverflowList
+    <div className="w-72">
+      <OverflowTags
         items={TAGS}
-        minVisibleItems={2}
+        collapseFrom="start"
         visibleItemRenderer={(tag) => <Badge key={tag}>{tag}</Badge>}
         overflowRenderer={(hidden) => <Badge intent="primary">+{hidden.length}</Badge>}
       />
