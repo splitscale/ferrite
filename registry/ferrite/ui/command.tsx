@@ -8,12 +8,12 @@ import { cn } from "@/registry/ferrite/lib/utils";
 import { Kbd } from "@/registry/ferrite/ui/kbd";
 import { itemStyles, overlayBackdropStyles, popupMotion, popupSurface } from "@/registry/ferrite/lib/popup-styles";
 
-type CommandProps = Omit<BaseAutocomplete.Root.Props<unknown>, "open" | "children"> &
+type CommandProps = Omit<BaseAutocomplete.Root.Props<unknown>, "open" | "inline" | "children"> &
   Pick<React.ComponentProps<"div">, "className" | "children">;
 
 function Command({ className, children, ...props }: CommandProps) {
   return (
-    <BaseAutocomplete.Root open {...props}>
+    <BaseAutocomplete.Root inline open {...props}>
       <div
         data-slot="command"
         className={cn("flex w-full flex-col overflow-hidden rounded-lg bg-surface-overlay text-fg", className)}
