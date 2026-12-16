@@ -144,15 +144,15 @@
   --frte-surface: var(--color-frost-5);
   --frte-surface-raised: #ffffff;
   --frte-surface-overlay: #ffffff;
-  --frte-surface-hover: color-mix(in oklch, var(--color-steel-3) 15%, transparent);
-  --frte-surface-active: color-mix(in oklch, var(--color-steel-3) 30%, transparent);
-  --frte-surface-selected: color-mix(in oklch, var(--color-primary-3) 10%, transparent);
-  --frte-border: color-mix(in oklch, var(--color-ink-1) 15%, transparent);
-  --frte-border-strong: color-mix(in oklch, var(--color-ink-1) 25%, transparent);
+  --frte-surface-hover: color-mix(in oklab, var(--color-steel-3) 15%, transparent);
+  --frte-surface-active: color-mix(in oklab, var(--color-steel-3) 30%, transparent);
+  --frte-surface-selected: color-mix(in oklab, var(--color-primary-3) 10%, transparent);
+  --frte-border: color-mix(in oklab, var(--color-ink-1) 15%, transparent);
+  --frte-border-strong: color-mix(in oklab, var(--color-ink-1) 25%, transparent);
   --frte-text: var(--color-ink-1);
   --frte-text-muted: var(--color-steel-1);
-  --frte-text-disabled: color-mix(in oklch, var(--color-steel-1) 60%, transparent);
-  --frte-focus-ring: color-mix(in oklch, var(--color-primary-3) 60%, transparent);
+  --frte-text-disabled: color-mix(in oklab, var(--color-steel-1) 60%, transparent);
+  --frte-focus-ring: color-mix(in oklab, var(--color-primary-3) 60%, transparent);
   --frte-on-intent: #ffffff;
   --frte-on-warning: var(--color-ink-1);
 
@@ -160,29 +160,29 @@
   --frte-intent-primary-hover: var(--color-primary-2);
   --frte-intent-primary-active: var(--color-primary-1);
   --frte-intent-primary-text: var(--color-primary-2);
-  --frte-intent-primary-subtle: color-mix(in oklch, var(--color-primary-3) 15%, transparent);
-  --frte-intent-primary-subtle-active: color-mix(in oklch, var(--color-primary-3) 30%, transparent);
+  --frte-intent-primary-subtle: color-mix(in oklab, var(--color-primary-3) 15%, transparent);
+  --frte-intent-primary-subtle-active: color-mix(in oklab, var(--color-primary-3) 30%, transparent);
 
   --frte-intent-success: var(--color-success-3);
   --frte-intent-success-hover: var(--color-success-2);
   --frte-intent-success-active: var(--color-success-1);
   --frte-intent-success-text: var(--color-success-2);
-  --frte-intent-success-subtle: color-mix(in oklch, var(--color-success-3) 15%, transparent);
-  --frte-intent-success-subtle-active: color-mix(in oklch, var(--color-success-3) 30%, transparent);
+  --frte-intent-success-subtle: color-mix(in oklab, var(--color-success-3) 15%, transparent);
+  --frte-intent-success-subtle-active: color-mix(in oklab, var(--color-success-3) 30%, transparent);
 
   --frte-intent-warning: var(--color-warning-3);
   --frte-intent-warning-hover: var(--color-warning-2);
   --frte-intent-warning-active: var(--color-warning-1);
   --frte-intent-warning-text: var(--color-warning-2);
-  --frte-intent-warning-subtle: color-mix(in oklch, var(--color-warning-3) 15%, transparent);
-  --frte-intent-warning-subtle-active: color-mix(in oklch, var(--color-warning-3) 30%, transparent);
+  --frte-intent-warning-subtle: color-mix(in oklab, var(--color-warning-3) 15%, transparent);
+  --frte-intent-warning-subtle-active: color-mix(in oklab, var(--color-warning-3) 30%, transparent);
 
   --frte-intent-danger: var(--color-danger-3);
   --frte-intent-danger-hover: var(--color-danger-2);
   --frte-intent-danger-active: var(--color-danger-1);
   --frte-intent-danger-text: var(--color-danger-2);
-  --frte-intent-danger-subtle: color-mix(in oklch, var(--color-danger-3) 15%, transparent);
-  --frte-intent-danger-subtle-active: color-mix(in oklch, var(--color-danger-3) 30%, transparent);
+  --frte-intent-danger-subtle: color-mix(in oklab, var(--color-danger-3) 15%, transparent);
+  --frte-intent-danger-subtle-active: color-mix(in oklab, var(--color-danger-3) 30%, transparent);
 
   --frte-control-height-sm: 24px;
   --frte-control-height-md: 28px;
@@ -209,12 +209,12 @@
   --frte-surface: var(--color-ink-2);
   --frte-surface-raised: var(--color-ink-3);
   --frte-surface-overlay: var(--color-ink-3);
-  --frte-surface-selected: color-mix(in oklch, var(--color-primary-3) 20%, transparent);
+  --frte-surface-selected: color-mix(in oklab, var(--color-primary-3) 20%, transparent);
   --frte-border: oklch(1 0 0 / 0.2);
   --frte-border-strong: oklch(1 0 0 / 0.3);
   --frte-text: var(--color-frost-5);
   --frte-text-muted: var(--color-steel-5);
-  --frte-text-disabled: color-mix(in oklch, var(--color-steel-5) 60%, transparent);
+  --frte-text-disabled: color-mix(in oklab, var(--color-steel-5) 60%, transparent);
   --frte-focus-ring: var(--color-primary-4);
 
   --frte-intent-primary-text: var(--color-primary-5);
