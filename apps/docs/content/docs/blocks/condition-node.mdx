@@ -1,0 +1,47 @@
+---
+title: Condition Node
+description: Splits a workflow into paths, with one output for each.
+---
+
+import { FlowConditionNode } from '@/demos/flow-condition-node';
+
+<ComponentPreview name="flow-condition-node" className="p-0">
+  <FlowConditionNode />
+</ComponentPreview>
+
+## Installation
+
+<BlockInstall item="condition-node" />
+
+## Usage
+
+```tsx
+import { ConditionNode } from '@/components/condition-node';
+
+const nodeTypes = { condition: ConditionNode };
+
+const nodes = [
+  {
+    id: 'size',
+    type: 'condition',
+    position: { x: 0, y: 0 },
+    data: {
+      label: 'Order size',
+      branches: [
+        { id: 'large', label: 'Large', expression: 'total > 10,000' },
+        { id: 'small', label: 'Small', expression: 'otherwise' },
+      ],
+    },
+  },
+];
+```
+
+Connect a path by using the branch `id` as the `sourceHandle` of an edge.
+
+## Data
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `label` | `string` | The question being asked |
+| `branches` | `FlowBranch[]` | Each has an `id`, a `label` and an optional `expression` |
+| `matchedBranchId` | `string` | Highlights the path that was taken |

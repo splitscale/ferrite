@@ -10,8 +10,10 @@
   },
   "dependencies": {
     "@splitscale/ferrite": "workspace:*",
+    "@splitscale/ferrite-blocks": "workspace:*",
     "@splitscale/ferrite-grid": "workspace:*",
     "@splitscale/ferrite-tokens": "workspace:*",
+    "@xyflow/react": "^13.1.0",
     "fumadocs-core": "17.0.1",
     "fumadocs-mdx": "16.1.4",
     "fumadocs-ui": "17.0.1",

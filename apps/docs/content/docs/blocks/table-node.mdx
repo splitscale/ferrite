@@ -1,0 +1,42 @@
+---
+title: Table Node
+description: A database table with a connection point on every column.
+---
+
+import { FlowTableNode } from '@/demos/flow-table-node';
+
+<ComponentPreview name="flow-table-node" className="p-0">
+  <FlowTableNode />
+</ComponentPreview>
+
+## Installation
+
+<BlockInstall item="table-node" />
+
+## Usage
+
+```tsx
+import { TableNode } from '@/components/table-node';
+
+const nodeTypes = { table: TableNode };
+
+const nodes = [
+  {
+    id: 'orders',
+    type: 'table',
+    position: { x: 0, y: 0 },
+    data: { name: 'orders', columns: [{ name: 'id', type: 'uuid', key: 'primary' }] },
+  },
+];
+```
+
+Every column has a handle on both sides. Use the column name as the `sourceHandle` or `targetHandle` of an edge.
+
+## Data
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | Table name |
+| `schema` | `string` | Schema or owner |
+| `rowCount` | `string` | Formatted row count |
+| `columns` | `FlowColumn[]` | Each has a `name`, a `type` and an optional `key` of `primary` or `foreign` |

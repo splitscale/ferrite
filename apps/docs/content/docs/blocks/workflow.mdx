@@ -1,0 +1,55 @@
+---
+title: React Flow
+description: Nodes for building workflows with React Flow.
+full: true
+---
+
+import { FlowWorkflow } from '@/demos/flow-workflow';
+
+<ComponentPreview name="flow-workflow" className="p-0">
+  <FlowWorkflow />
+</ComponentPreview>
+
+Approve or reject the payment to move the workflow on. Drag the nodes, or draw a connection from one square handle to another.
+
+## Installation
+
+Blocks are copied into your app, so you can change them freely. Each node installs on its own, with the Ferrite components it needs and [React Flow](https://reactflow.dev). Start with the canvas:
+
+<BlockInstall item="flow-canvas" />
+
+`FlowCanvas` is React Flow with Ferrite colors, a dot grid and zoom buttons. It takes the same props as `ReactFlow`.
+
+## Usage
+
+```tsx
+import { FlowCanvas } from '@/components/flow-canvas';
+import { ActionNode } from '@/components/action-node';
+import { TriggerNode } from '@/components/trigger-node';
+
+const nodeTypes = { trigger: TriggerNode, action: ActionNode };
+
+const nodes = [
+  { id: 'start', type: 'trigger', position: { x: 0, y: 0 }, data: { label: 'Order placed' } },
+  { id: 'pick', type: 'action', position: { x: 304, y: 0 }, data: { label: 'Pick stock', status: 'running' } },
+];
+
+const edges = [{ id: 'start-pick', source: 'start', target: 'pick' }];
+
+<div className="h-96">
+  <FlowCanvas defaultNodes={nodes} defaultEdges={edges} nodeTypes={nodeTypes} />
+</div>
+```
+
+Keep `nodeTypes` outside your component, and give the canvas a parent with a height.
+
+## Nodes
+
+| Node | Use it for |
+| --- | --- |
+| [Trigger](/docs/blocks/trigger-node) | What starts the workflow |
+| [Action](/docs/blocks/action-node) | A step that runs, with its status |
+| [Condition](/docs/blocks/condition-node) | Choosing between paths |
+| [Approval](/docs/blocks/approval-node) | A decision a person makes |
+| [Table](/docs/blocks/table-node) | A database table and its relations |
+| [Flow Node](/docs/blocks/flow-node) | The parts to build your own |

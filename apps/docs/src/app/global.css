@@ -3,6 +3,7 @@
 @import 'fumadocs-ui/css/preset.css';
 @import '@splitscale/ferrite/styles.css';
 @import '@splitscale/ferrite-grid/styles.css';
+@import '@splitscale/ferrite-blocks/styles.css';
 
 @theme {
   --font-sans: var(--font-roboto-flex), Roboto, "Noto Sans", system-ui, sans-serif;

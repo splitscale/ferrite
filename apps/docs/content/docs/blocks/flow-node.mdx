@@ -1,0 +1,40 @@
+---
+title: Flow Node
+description: The parts that every Ferrite node is built from.
+---
+
+## Installation
+
+<BlockInstall item="flow-node" />
+
+## Usage
+
+Combine the parts to make your own node:
+
+```tsx
+import { Position, type NodeProps } from '@xyflow/react';
+import { Mail } from 'lucide-react';
+import { FlowHandle, FlowNode, FlowNodeContent, FlowNodeHeader } from '@/components/flow-node';
+
+export function EmailNode({ data, selected }: NodeProps) {
+  return (
+    <FlowNode selected={selected}>
+      <FlowNodeHeader icon={Mail} title="Send email" description="To the customer">
+        <FlowHandle type="target" position={Position.Left} />
+      </FlowNodeHeader>
+      <FlowNodeContent>Your order has shipped.</FlowNodeContent>
+    </FlowNode>
+  );
+}
+```
+
+## Parts
+
+| Part | Description |
+| --- | --- |
+| `FlowNode` | The card. Pass `selected` to show the selection outline |
+| `FlowNodeHeader` | Icon, title and description. Children go on the right |
+| `FlowNodeContent` | A section below the header |
+| `FlowNodeFooter` | A row for buttons. Using it does not drag the node |
+| `FlowNodeStatus` | A badge for `idle`, `running`, `success`, `warning` or `error` |
+| `FlowHandle` | A connection point with a larger hit area than it looks. Inside the header, it lines up with other nodes |
