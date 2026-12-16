@@ -3,12 +3,15 @@ title: Table
 description: Displays rows and columns of tabular data.
 ---
 
+import { TableData } from '@/demos/table-data';
 import { TableNumeric } from '@/demos/table-numeric';
 import { TableBasic } from '@/demos/table-basic';
 
-<ComponentPreview name="table-numeric">
-  <TableNumeric />
+<ComponentPreview name="table-data" align="start">
+  <TableData />
 </ComponentPreview>
+
+For very large or streaming data, see the [Data Grid](/docs/components/data-grid) page.
 
 ## Installation
 
@@ -36,6 +39,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 ```
 
 ## Examples
+
+### Numeric columns with a total
+
+<ComponentPreview name="table-numeric">
+  <TableNumeric />
+</ComponentPreview>
 
 ### With badges
 
