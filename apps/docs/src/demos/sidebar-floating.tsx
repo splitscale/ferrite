@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Button,
   Sidebar,
   SidebarContent,
   SidebarGroup,
@@ -11,9 +12,8 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-  useSidebar,
 } from '@splitscale/ferrite';
-import { Box, Building2, DoorOpen, Layers } from 'lucide-react';
+import { Box, Building2, DoorOpen, Layers, Plus } from 'lucide-react';
 
 const LAYERS = [
   { name: 'Building A', icon: Building2 },
@@ -22,26 +22,21 @@ const LAYERS = [
   { name: 'Sensor array', icon: Box },
 ] as const;
 
-function CollapsedTrigger() {
-  const { open } = useSidebar();
-  if (open) return null;
-  return (
-    <div className="absolute top-2 left-2 rounded-md border border-border-strong bg-surface-raised p-0.5 shadow-md">
-      <SidebarTrigger />
-    </div>
-  );
-}
-
 export function SidebarFloating() {
   return (
     <SidebarProvider
       contained
       className="h-[360px] rounded-md border border-border bg-surface bg-[radial-gradient(var(--frte-border-strong)_1px,transparent_1px)] [background-size:16px_16px]"
     >
-      <Sidebar variant="floating">
+      <Sidebar variant="floating" collapsible="header">
         <SidebarHeader className="flex-row items-center justify-between">
           <span className="px-2 font-medium">Layers</span>
-          <SidebarTrigger />
+          <span className="flex items-center gap-0.5">
+            <Button variant="ghost" size="icon-sm" aria-label="Add layer">
+              <Plus />
+            </Button>
+            <SidebarTrigger />
+          </span>
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
@@ -59,7 +54,6 @@ export function SidebarFloating() {
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
-      <CollapsedTrigger />
     </SidebarProvider>
   );
 }

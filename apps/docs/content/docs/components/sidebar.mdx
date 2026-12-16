@@ -87,7 +87,7 @@ The parts and props match [shadcn/ui's Sidebar](https://ui.shadcn.com/docs/compo
 | --- | --- | --- |
 | `side` | `left`, `right` | Defaults to `left` |
 | `variant` | `sidebar`, `floating`, `inset` | Defaults to `sidebar` |
-| `collapsible` | `offcanvas`, `icon`, `none` | How it closes. `icon` leaves the icons showing. Defaults to `offcanvas` |
+| `collapsible` | `offcanvas`, `icon`, `header`, `none` | How it closes. `icon` leaves the icons showing, and `header` leaves the header showing. Defaults to `offcanvas` |
 
 `useSidebar()` returns `open`, `setOpen`, `toggleSidebar`, `state`, `isMobile` and `openMobile`. On small screens the sidebar opens as a sheet. Press <kbd>Ctrl</kbd> + <kbd>B</kbd>, or <kbd>⌘</kbd> + <kbd>B</kbd> on a Mac, to toggle it.
 
@@ -96,6 +96,8 @@ The parts and props match [shadcn/ui's Sidebar](https://ui.shadcn.com/docs/compo
 ### Floating, inside a container
 
 With `contained`, the sidebar stays inside the provider's element instead of the window. A `floating` sidebar then sits over the content, like the panels in a design tool. Contained sidebars do not use the keyboard shortcut or save their state in a cookie, so you can place one on each side by nesting two providers.
+
+With `collapsible="header"`, closing it leaves only the header, with its title and actions.
 
 <ComponentPreview name="sidebar-floating">
   <SidebarFloating />
