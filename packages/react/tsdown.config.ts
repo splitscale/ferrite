@@ -10,7 +10,7 @@ export default defineConfig({
     "react",
     "react-dom",
     "react/jsx-runtime",
-    /^@base-ui-components\/react(\/.*)?$/,
+    /^@base-ui\/react(\/.*)?$/,
     "lucide-react",
     "react-day-picker",
     /^date-fns(\/.*)?$/,

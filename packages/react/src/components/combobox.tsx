@@ -1,6 +1,6 @@
 "use client";
 
-import { Combobox as BaseCombobox } from "@base-ui-components/react/combobox";
+import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { Check, ChevronDown, X } from "lucide-react";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
