@@ -1,6 +1,7 @@
-import { ServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
-import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
-import { npmInstallCommand, registryInstallCommand, type InstallPackage } from '@/lib/helpers/install-commands';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@splitscale/ferrite';
+import { PackageInstall } from '@/components/package-install';
+import { RegistryAdd } from '@/components/registry-add';
+import { INSTALL_METHODS, packagesFor, registryItemUrl, type InstallPackage } from '@/lib/helpers/install-commands';
 
 export interface InstallTabsProps {
   item: string;
@@ -9,13 +10,17 @@ export interface InstallTabsProps {
 
 export function InstallTabs({ item, pkg = 'components' }: InstallTabsProps) {
   return (
-    <Tabs items={['npm', 'shadcn registry']} className="not-prose">
-      <Tab value="npm">
-        <ServerCodeBlock lang="bash" code={npmInstallCommand(pkg)} />
-      </Tab>
-      <Tab value="shadcn registry">
-        <ServerCodeBlock lang="bash" code={registryInstallCommand(item)} />
-      </Tab>
+    <Tabs defaultValue={INSTALL_METHODS.package} className="not-prose">
+      <TabsList>
+        <TabsTrigger value={INSTALL_METHODS.package}>Package</TabsTrigger>
+        <TabsTrigger value={INSTALL_METHODS.cli}>CLI</TabsTrigger>
+      </TabsList>
+      <TabsContent value={INSTALL_METHODS.package}>
+        <PackageInstall packages={packagesFor(pkg)} />
+      </TabsContent>
+      <TabsContent value={INSTALL_METHODS.cli}>
+        <RegistryAdd target={registryItemUrl(item)} />
+      </TabsContent>
     </Tabs>
   );
 }

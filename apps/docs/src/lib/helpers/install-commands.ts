@@ -5,12 +5,19 @@ export const NPM_PACKAGES = {
   grid: '@splitscale/ferrite-grid',
 } as const;
 
+export const INSTALL_METHODS = {
+  package: 'package',
+  cli: 'cli',
+} as const;
+
 export type InstallPackage = keyof typeof NPM_PACKAGES;
 
-export function npmInstallCommand(pkg: InstallPackage): string {
-  return `bun add ${NPM_PACKAGES[pkg]} @splitscale/ferrite-tokens`;
+export const TOKENS_PACKAGE = '@splitscale/ferrite-tokens';
+
+export function packagesFor(pkg: InstallPackage): readonly string[] {
+  return [NPM_PACKAGES[pkg], TOKENS_PACKAGE];
 }
 
-export function registryInstallCommand(item: string): string {
-  return `bun x shadcn@latest add ${registryUrl}/${item}.json`;
+export function registryItemUrl(item: string): string {
+  return `${registryUrl}/${item}.json`;
 }

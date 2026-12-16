@@ -5,16 +5,13 @@ description: Add Ferrite to a React app from npm or with the shadcn CLI.
 
 Ferrite requires React 18.3 or 19 and Tailwind CSS 4.1 or later.
 
-<Tabs items={['npm', 'shadcn registry']}>
-<Tab value="npm">
+## Package
 
 Use the npm packages to receive updates as versioned releases.
 
 1. Add the packages:
 
-   ```bash
-   bun add @splitscale/ferrite @splitscale/ferrite-grid @splitscale/ferrite-tokens
-   ```
+   <PackageInstall packages={['@splitscale/ferrite', '@splitscale/ferrite-grid', '@splitscale/ferrite-tokens']} />
 
 2. Import the styles after Tailwind in your global CSS file:
 
@@ -30,8 +27,7 @@ Use the npm packages to receive updates as versioned releases.
    import { Button } from '@splitscale/ferrite';
    ```
 
-</Tab>
-<Tab value="shadcn registry">
+## CLI
 
 Use the registry to copy component source into your app and own it.
 
@@ -47,11 +43,11 @@ Use the registry to copy component source into your app and own it.
 
 2. Add components. The CLI also installs their hooks, helpers, and npm dependencies:
 
-   ```bash
-   bun x shadcn@latest add @ferrite/button
-   ```
+   <RegistryAdd target="@ferrite/button" />
 
-   Without step 1, use full URLs instead: `bun x shadcn@latest add https://splitscale.github.io/ferrite/r/button.json`.
+   Without step 1, use the full URL:
+
+   <RegistryAdd target="https://splitscale.github.io/ferrite/r/button.json" />
 
 3. Import `styles/ferrite.css` in your global CSS file, after `@import "tailwindcss";`.
 
@@ -61,8 +57,6 @@ Use the registry to copy component source into your app and own it.
    import { Button } from '@/components/ui/button';
    ```
 
-</Tab>
-</Tabs>
 
 ## Fonts
 
