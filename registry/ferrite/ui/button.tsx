@@ -3,11 +3,12 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
+import { hasLeadingElement } from "@/registry/ferrite/lib/helpers/button";
 import { cn } from "@/registry/ferrite/lib/utils";
 import { Spinner } from "@/registry/ferrite/ui/spinner";
 
 export const buttonVariants = cva(
-  "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border text-body font-medium no-underline transition-colors duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50 disabled:text-fg-disabled data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[disabled]:text-fg-disabled aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+  "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border text-body font-medium no-underline transition-colors duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50 disabled:text-fg-disabled data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[disabled]:text-fg-disabled aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>[data-slot^=kbd]:last-child]:ml-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
   {
     variants: {
       variant: {
@@ -24,9 +25,9 @@ export const buttonVariants = cva(
         danger: "",
       },
       size: {
-        default: "h-[var(--frte-control-height-md)] px-3",
-        sm: "h-[var(--frte-control-height-sm)] px-2",
-        lg: "h-[var(--frte-control-height-lg)] px-4",
+        default: "h-[var(--frte-control-height-md)] px-3 data-[leading-element]:has-[>svg:first-child]:pl-2 has-[>[data-slot^=kbd]:last-child]:pr-[3px]",
+        sm: "h-[var(--frte-control-height-sm)] px-2 data-[leading-element]:has-[>svg:first-child]:pl-1.5 has-[>[data-slot^=kbd]:last-child]:pr-[3px] [&_[data-slot=kbd]]:h-4 [&_[data-slot=kbd]]:min-w-4",
+        lg: "h-[var(--frte-control-height-lg)] px-4 data-[leading-element]:has-[>svg:first-child]:pl-3 has-[>[data-slot^=kbd]:last-child]:pr-[5px]",
         icon: "size-[var(--frte-control-height-md)] px-0",
         "icon-sm": "size-[var(--frte-control-height-sm)] px-0",
         "icon-lg": "size-[var(--frte-control-height-lg)] px-0",
@@ -76,6 +77,7 @@ export function Button({
   return (
     <ButtonPrimitive
       data-slot="button"
+      data-leading-element={loading || hasLeadingElement(children) || undefined}
       className={cn(buttonVariants({ variant, intent, size }), className)}
       disabled={disabled || loading}
       aria-busy={loading || undefined}

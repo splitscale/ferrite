@@ -4,6 +4,7 @@ description: Displays a keyboard key or shortcut.
 ---
 
 import { KbdBasic } from '@/demos/kbd-basic';
+import { KbdButton } from '@/demos/kbd-button';
 import { KbdGroupCombos } from '@/demos/kbd-group';
 
 <ComponentPreview name="kbd-basic">
@@ -31,4 +32,12 @@ import { Kbd, KbdGroup } from '@splitscale/ferrite';
 
 <ComponentPreview name="kbd-group">
   <KbdGroupCombos />
+</ComponentPreview>
+
+### In a button
+
+Use `HotkeyCombo` to show a shortcut with the right key names for the reader: `mod` is ⌘ on a Mac and Ctrl elsewhere.
+
+<ComponentPreview name="kbd-button">
+  <KbdButton />
 </ComponentPreview>
