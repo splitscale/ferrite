@@ -1,0 +1,102 @@
+---
+title: Sidebar
+description: A composable, collapsible sidebar for navigation and tool panels.
+---
+
+import { SidebarDemo } from '@/demos/sidebar-demo';
+import { SidebarFloating } from '@/demos/sidebar-floating';
+
+<ComponentPreview name="sidebar-demo">
+  <SidebarDemo />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="sidebar" />
+
+## Usage
+
+```tsx
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from '@splitscale/ferrite';
+
+<SidebarProvider>
+  <Sidebar collapsible="icon">
+    <SidebarContent>
+      <SidebarGroup>
+        <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton isActive tooltip="Pipelines">
+              <Workflow />
+              <span>Pipelines</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarGroup>
+    </SidebarContent>
+  </Sidebar>
+  <SidebarInset>
+    <SidebarTrigger />
+  </SidebarInset>
+</SidebarProvider>
+```
+
+The parts and props match [shadcn/ui's Sidebar](https://ui.shadcn.com/docs/components/sidebar), so its guides apply here too.
+
+## Structure
+
+| Part | Description |
+| --- | --- |
+| `SidebarProvider` | Holds the open state. Wraps the sidebar and the content next to it |
+| `Sidebar` | The sidebar itself |
+| `SidebarHeader`, `SidebarFooter` | Sticky areas at the top and bottom |
+| `SidebarContent` | The scrolling area between them |
+| `SidebarGroup`, `SidebarGroupLabel`, `SidebarGroupAction`, `SidebarGroupContent` | A section, its label and an optional button |
+| `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton` | The list of links or actions |
+| `SidebarMenuAction`, `SidebarMenuBadge` | A button or a count at the end of an item |
+| `SidebarMenuSub`, `SidebarMenuSubItem`, `SidebarMenuSubButton` | A nested list |
+| `SidebarMenuSkeleton` | A placeholder item while loading |
+| `SidebarInput`, `SidebarSeparator` | A search field and a divider |
+| `SidebarTrigger`, `SidebarRail` | A button and an edge that open and close the sidebar |
+| `SidebarInset` | The main content, when `variant="inset"` |
+
+## Props
+
+### SidebarProvider
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `defaultOpen` | `boolean` | Defaults to `true` |
+| `open`, `onOpenChange` | `boolean`, `(open) => void` | Control the open state |
+| `contained` | `boolean` | Keep the sidebar inside this element instead of the window |
+
+### Sidebar
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `side` | `left`, `right` | Defaults to `left` |
+| `variant` | `sidebar`, `floating`, `inset` | Defaults to `sidebar` |
+| `collapsible` | `offcanvas`, `icon`, `none` | How it closes. `icon` leaves the icons showing. Defaults to `offcanvas` |
+
+`useSidebar()` returns `open`, `setOpen`, `toggleSidebar`, `state`, `isMobile` and `openMobile`. On small screens the sidebar opens as a sheet. Press <kbd>Ctrl</kbd> + <kbd>B</kbd>, or <kbd>⌘</kbd> + <kbd>B</kbd> on a Mac, to toggle it.
+
+## Examples
+
+### Floating, inside a container
+
+With `contained`, the sidebar stays inside the provider's element instead of the window. A `floating` sidebar then sits over the content, like the panels in a design tool. Contained sidebars do not use the keyboard shortcut or save their state in a cookie, so you can place one on each side by nesting two providers.
+
+<ComponentPreview name="sidebar-floating">
+  <SidebarFloating />
+</ComponentPreview>
