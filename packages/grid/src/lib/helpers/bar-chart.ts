@@ -34,8 +34,11 @@ function computeBarHeight({
   height: number;
 }): number {
   const range = max - min;
+
   if (range <= 0) return MIN_BAR_HEIGHT;
+
   const ratio = (clamp(value, { low: min, high: max }) - min) / range;
+
   return Math.max(MIN_BAR_HEIGHT, ratio * height);
 }
 
@@ -48,9 +51,12 @@ export function computeBars({
   barGap,
 }: BarLayoutOptions): BarGeometry[] {
   if (values.length === 0) return [];
+
   const barWidth = computeBarWidth({ count: values.length, width, barGap });
+
   return values.map((value, index) => {
     const barHeight = computeBarHeight({ value, min, max, height });
+
     return {
       x: index * (barWidth + barGap),
       y: height - barHeight,
@@ -62,7 +68,9 @@ export function computeBars({
 
 export function summarizeValues(values: readonly number[]): string {
   if (values.length === 0) return 'no data';
+
   const latest = values[values.length - 1];
+
   return `latest ${latest}, min ${Math.min(...values)}, max ${Math.max(...values)}`;
 }
 
@@ -77,6 +85,7 @@ function fillBar(ctx: CanvasRenderingContext2D, bar: BarGeometry): void {
     ctx.fill();
     return;
   }
+
   ctx.fillRect(bar.x, bar.y, bar.width, bar.height);
 }
 
@@ -86,9 +95,11 @@ export function drawBars(
 ): void {
   ctx.clearRect(0, 0, width, height);
   const lastIndex = bars.length - 1;
+
   bars.forEach((bar, index) => {
     const isHighlighted = highlightLast && index === lastIndex;
     ctx.fillStyle = isHighlighted ? colors.strong : colors.base;
+
     fillBar(ctx, bar);
   });
 }

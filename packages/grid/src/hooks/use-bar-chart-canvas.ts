@@ -14,11 +14,14 @@ export function useBarChartCanvas(options: BarChartCanvasOptions) {
   useLayoutEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext(CANVAS_CONTEXT_TYPE);
+
     if (!canvas || !ctx) return;
+
     const ratio = window.devicePixelRatio || FALLBACK_DEVICE_PIXEL_RATIO;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     const bars = computeBars({ values, min, max, width, height, barGap });
+
     const paint = () => {
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       drawBars(ctx, {
@@ -29,7 +32,9 @@ export function useBarChartCanvas(options: BarChartCanvasOptions) {
         height,
       });
     };
+
     paint();
+
     return subscribeToTheme(paint);
   }, [values, min, max, width, height, barGap, intent, highlightLast]);
 

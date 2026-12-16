@@ -18,11 +18,13 @@ function handleThemeChange(): void {
 
 function startObservingTheme(): void {
   if (themeObserver || typeof document === 'undefined') return;
+
   themeObserver = new MutationObserver(handleThemeChange);
   themeObserver.observe(document.documentElement, {
     attributes: true,
     attributeFilter: THEME_ATTRIBUTES,
   });
+
   if (typeof window.matchMedia === 'function') {
     schemeQuery = window.matchMedia(DARK_SCHEME_QUERY);
     schemeQuery.addEventListener('change', handleThemeChange);
@@ -38,9 +40,12 @@ function stopObservingTheme(): void {
 
 export function subscribeToTheme(listener: () => void): () => void {
   startObservingTheme();
+
   themeListeners.add(listener);
+
   return () => {
     themeListeners.delete(listener);
+
     if (themeListeners.size === 0) stopObservingTheme();
   };
 }
@@ -50,12 +55,14 @@ function readVariable(
   name: string,
 ): string {
   const value = style.getPropertyValue(name).trim();
+
   return value === '' ? FALLBACK_BAR_COLOR : value;
 }
 
 function resolveColors(intent: BarChartIntent): BarChartColors {
   const style = getComputedStyle(document.documentElement);
   const names = BAR_COLOR_VARIABLES[intent];
+
   return {
     base: readVariable(style, names.base),
     strong: readVariable(style, names.strong),
@@ -64,8 +71,11 @@ function resolveColors(intent: BarChartIntent): BarChartColors {
 
 export function getBarChartColors(intent: BarChartIntent): BarChartColors {
   const cached = colorCache.get(intent);
+
   if (cached) return cached;
+
   const resolved = resolveColors(intent);
   colorCache.set(intent, resolved);
+
   return resolved;
 }
