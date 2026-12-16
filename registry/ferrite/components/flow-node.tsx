@@ -1,13 +1,5 @@
-"use client";
-
-import { Handle, type HandleProps } from "@xyflow/react";
-import type { LucideIcon } from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
-import { Badge } from "@/registry/ferrite/ui/badge";
-import { Spinner } from "@/registry/ferrite/ui/spinner";
+import type { ComponentProps } from "react";
 import { cn } from "@/registry/ferrite/lib/utils";
-import { FLOW_STATUS } from "@/registry/ferrite/lib/constants/flow";
-import type { FlowStatus } from "@/registry/ferrite/lib/types/flow";
 
 export interface FlowNodeProps extends ComponentProps<"div"> {
   selected?: boolean;
@@ -19,7 +11,7 @@ export function FlowNode({ className, selected = false, ...props }: FlowNodeProp
       data-slot="flow-node"
       data-selected={selected || undefined}
       className={cn(
-        "w-60 rounded-md border border-border-strong bg-surface-raised text-body text-fg shadow-sm transition-[border-color,box-shadow] duration-[var(--frte-duration-fast)] data-[selected]:border-primary data-[selected]:ring-1 data-[selected]:ring-primary",
+        "relative w-fit min-w-40 max-w-80 rounded-md border border-border-strong bg-surface-raised text-body text-fg shadow-sm transition-[border-color,box-shadow] duration-[var(--frte-duration-fast)] data-[selected]:border-primary data-[selected]:ring-1 data-[selected]:ring-primary [&>[data-slot=flow-node-header]~*]:border-t",
         className,
       )}
       {...props}
@@ -27,71 +19,76 @@ export function FlowNode({ className, selected = false, ...props }: FlowNodeProp
   );
 }
 
-export interface FlowNodeHeaderProps extends Omit<ComponentProps<"div">, "title"> {
-  icon?: LucideIcon;
-  title: ReactNode;
-  description?: ReactNode;
+export function FlowNodeHeader({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="flow-node-header"
+      className={cn("relative flex min-h-10 items-center gap-2 px-2 py-1.5", className)}
+      {...props}
+    />
+  );
 }
 
-export function FlowNodeHeader({ className, icon: Icon, title, description, children, ...props }: FlowNodeHeaderProps) {
+export function FlowNodeIcon({ className, ...props }: ComponentProps<"span">) {
   return (
-    <div data-slot="flow-node-header" className={cn("relative flex h-12.5 items-center gap-2 p-2", className)} {...props}>
-      {Icon ? (
-        <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-sm bg-surface-hover text-fg-muted">
-          <Icon aria-hidden="true" className="size-4" />
-        </span>
-      ) : null}
-      <div className="min-w-0 flex-1">
-        <div data-slot="flow-node-title" className="truncate font-medium">
-          {title}
-        </div>
-        {description ? (
-          <div data-slot="flow-node-description" className="truncate text-body-sm text-fg-muted">
-            {description}
-          </div>
-        ) : null}
-      </div>
-      {children}
-    </div>
+    <span
+      data-slot="flow-node-icon"
+      className={cn(
+        "inline-flex size-7 shrink-0 items-center justify-center rounded-sm bg-surface-hover text-fg-muted [&_svg:not([class*='size-'])]:size-4",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export function FlowNodeHeading({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="flow-node-heading" className={cn("min-w-0 flex-1", className)} {...props} />;
+}
+
+export function FlowNodeTitle({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="flow-node-title" className={cn("truncate font-medium", className)} {...props} />;
+}
+
+export function FlowNodeDescription({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div data-slot="flow-node-description" className={cn("truncate text-body-sm text-fg-muted", className)} {...props} />
+  );
+}
+
+export function FlowNodeAction({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="flow-node-action"
+      className={cn("nodrag nopan ml-auto flex shrink-0 items-center gap-1 pl-2", className)}
+      {...props}
+    />
   );
 }
 
 export function FlowNodeContent({ className, ...props }: ComponentProps<"div">) {
-  return <div data-slot="flow-node-content" className={cn("border-t border-border p-2", className)} {...props} />;
+  return <div data-slot="flow-node-content" className={cn("border-border p-2", className)} {...props} />;
+}
+
+export function FlowNodeRows({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="flow-node-rows" className={cn("border-border py-1", className)} {...props} />;
+}
+
+export function FlowNodeRow({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="flow-node-row"
+      className={cn("relative flex h-7 items-center gap-2 px-3 text-body-sm", className)}
+      {...props}
+    />
+  );
 }
 
 export function FlowNodeFooter({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="flow-node-footer"
-      className={cn("nodrag nopan flex items-center gap-1 border-t border-border p-2", className)}
-      {...props}
-    />
-  );
-}
-
-export function FlowNodeStatus({ status }: { status: FlowStatus }) {
-  const { label, intent, icon: Icon } = FLOW_STATUS[status];
-  return (
-    <Badge data-slot="flow-node-status" variant="ghost" intent={intent} className="shrink-0">
-      {Icon ? (
-        <Icon aria-hidden="true" />
-      ) : (
-        <Spinner variant="dot-matrix" intent="primary" aria-hidden="true" className="size-3" />
-      )}
-      {label}
-    </Badge>
-  );
-}
-
-export function FlowHandle({ className, ...props }: HandleProps & { className?: string }) {
-  return (
-    <Handle
-      data-slot="flow-handle"
-      className={cn(
-        "size-2.5 rounded-xs border border-fg-muted transition-colors [--xy-handle-background-color:var(--frte-surface-raised)] before:absolute before:-inset-2 before:content-[''] hover:border-primary hover:[--xy-handle-background-color:var(--frte-intent-primary)] [&.connectingto]:border-primary [&.connectingto]:[--xy-handle-background-color:var(--frte-intent-primary)]",
-        className,
-      )}
+      className={cn("nodrag nopan flex items-center gap-1 border-border p-2", className)}
       {...props}
     />
   );
