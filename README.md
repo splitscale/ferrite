@@ -121,7 +121,7 @@ Ferrite uses shadcn names and compound parts, for example `DialogContent` and `D
 | Group | Components |
 | --- | --- |
 | Forms | Button, ButtonGroup, Input, InputGroup, Label, Field, Textarea, NumberField, Checkbox, RadioGroup, Switch, Slider, Toggle, ToggleGroup, NativeSelect, Editable, TagsInput |
-| Display | Badge, Card, Item, Collapsible, Alert, Separator, Empty, Progress, Spinner, DotMatrix, Skeleton, Table, Breadcrumb, OverflowTags, Tree, Navbar, Tabs, Kbd |
+| Display | Badge, Card, Item, Collapsible, Alert, Separator, Empty, Progress, Spinner, Skeleton, Table, Breadcrumb, OverflowTags, Tree, Navbar, Tabs, Kbd |
 | Overlays | Dialog, Sheet, AlertDialog, Popover, Tooltip, DropdownMenu, ContextMenu, Toast, Hotkeys, PanelStack |
 | Select and date | Select, Combobox, Command, Calendar, DatePicker, DateRangePicker, TimePicker, TimezoneSelect |
 | Data | DataGrid |

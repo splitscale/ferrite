@@ -171,6 +171,7 @@
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-spinner.json",
         "https://splitscale.github.io/ferrite/r/props.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
         "https://splitscale.github.io/ferrite/r/utils.json"
@@ -1040,25 +1041,6 @@
       ]
     },
     {
-      "name": "dot-matrix",
-      "type": "registry:ui",
-      "title": "Dot Matrix",
-      "dependencies": [
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/helpers-dot-matrix.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/dot-matrix.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "use-editable",
       "type": "registry:hook",
       "title": "Use Editable",
@@ -1478,21 +1460,6 @@
       "files": [
         {
           "path": "registry/ferrite/lib/helpers/focus.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "helpers-dot-matrix",
-      "type": "registry:lib",
-      "title": "Helpers Dot Matrix",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/helpers/dot-matrix.ts",
           "type": "registry:lib"
         }
       ]
@@ -2611,6 +2578,21 @@
       "files": [
         {
           "path": "registry/ferrite/lib/types/canvas-painters.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-spinner",
+      "type": "registry:lib",
+      "title": "Helpers Spinner",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/spinner.ts",
           "type": "registry:lib"
         }
       ]
