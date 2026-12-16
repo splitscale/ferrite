@@ -11,6 +11,7 @@ interface UseVisibleRangeOptions {
 export function useVisibleRange({ range, onChange }: UseVisibleRangeOptions) {
   const onChangeRef = useRef(onChange);
   const lastRef = useRef<VisibleRange | null>(null);
+
   onChangeRef.current = onChange;
 
   const start = range?.startIndex;
@@ -18,9 +19,13 @@ export function useVisibleRange({ range, onChange }: UseVisibleRangeOptions) {
 
   useEffect(() => {
     if (start === undefined || end === undefined) return;
+
     const last = lastRef.current;
+
     if (last?.start === start && last.end === end) return;
+
     lastRef.current = { start, end };
+
     onChangeRef.current?.({ start, end });
   }, [start, end]);
 }

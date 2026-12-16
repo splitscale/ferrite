@@ -19,3 +19,5 @@ export type { DataGridTruncatedCellProps } from '@/components/data-grid-truncate
 export { DataGridJsonCell } from '@/components/data-grid-json-cell';
 export type { DataGridJsonCellProps } from '@/components/data-grid-json-cell';
 export { useRenderCount } from '@/hooks/use-render-count';
+export { DataGridBarChart } from '@/components/data-grid-bar-chart';
+export type { DataGridBarChartProps } from '@/components/data-grid-bar-chart';
