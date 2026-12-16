@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/registry/ferrite/ui/dialog";
 import { Kbd, KbdGroup } from "@/registry/ferrite/ui/kbd";
+import { useIsMac } from "@/registry/ferrite/hooks/use-is-mac";
 import { useHotkeysContext } from "@/registry/ferrite/hooks/use-hotkeys-context";
 import { HotkeysContext } from "@/registry/ferrite/lib/contexts/hotkeys";
 import {
@@ -40,10 +41,11 @@ function HotkeysProvider({ children }: { children?: ReactNode }) {
 }
 
 function HotkeyCombo({ combo }: { combo: string }) {
+  const isMac = useIsMac();
   return (
     <KbdGroup>
       {splitCombo(combo).map((part) => (
-        <Kbd key={part}>{formatKeyLabel(part)}</Kbd>
+        <Kbd key={part}>{formatKeyLabel({ part, isMac })}</Kbd>
       ))}
     </KbdGroup>
   );
@@ -109,4 +111,4 @@ function HotkeysDialog({
   );
 }
 
-export { HotkeysProvider, HotkeysDialog };
+export { HotkeyCombo, HotkeysProvider, HotkeysDialog };

@@ -116,9 +116,9 @@ export function dispatchHotkeys({
     });
 }
 
-export function formatKeyLabel(part: string) {
+export function formatKeyLabel({ part, isMac }: { part: string; isMac: boolean }) {
   const lower = part.toLowerCase();
-  if (MODIFIER_NAMES.has(lower)) return (isMacPlatform() ? MAC_LABELS : PC_LABELS)[lower];
+  if (MODIFIER_NAMES.has(lower)) return (isMac ? MAC_LABELS : PC_LABELS)[lower];
   const key = normalizeKey(part);
   return key.length === 1 ? key.toUpperCase() : part;
 }

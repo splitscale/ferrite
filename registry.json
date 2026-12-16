@@ -343,7 +343,8 @@
         "https://splitscale.github.io/ferrite/r/kbd.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
         "https://splitscale.github.io/ferrite/r/types-hotkeys.json",
-        "https://splitscale.github.io/ferrite/r/use-hotkeys-context.json"
+        "https://splitscale.github.io/ferrite/r/use-hotkeys-context.json",
+        "https://splitscale.github.io/ferrite/r/use-is-mac.json"
       ],
       "files": [
         {
@@ -2594,6 +2595,22 @@
         {
           "path": "registry/ferrite/lib/helpers/spinner.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-is-mac",
+      "type": "registry:hook",
+      "title": "Use Is Mac",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-hotkeys.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-is-mac.ts",
+          "type": "registry:hook"
         }
       ]
     }

@@ -8,7 +8,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-  Kbd,
+  HotkeyCombo,
 } from '@splitscale/ferrite';
 import { Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -34,7 +34,7 @@ export function CommandOmnibar() {
       <Button variant="outline" onClick={() => setOpen(true)}>
         <Search />
         Search workspace
-        <Kbd>mod+K</Kbd>
+        <HotkeyCombo combo="mod+k" />
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <Command items={DESTINATIONS}>
