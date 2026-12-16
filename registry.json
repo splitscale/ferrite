@@ -2652,123 +2652,12 @@
       ]
     },
     {
-      "name": "trigger-node",
-      "type": "registry:component",
-      "title": "Trigger Node",
-      "dependencies": [
-        "@xyflow/react@^13.1.0",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/badge.json",
-        "https://splitscale.github.io/ferrite/r/flow-node.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-flow.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/components/trigger-node.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "action-node",
-      "type": "registry:component",
-      "title": "Action Node",
-      "dependencies": [
-        "@xyflow/react@^13.1.0",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/flow-node.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-flow.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/components/action-node.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "condition-node",
-      "type": "registry:component",
-      "title": "Condition Node",
-      "dependencies": [
-        "@xyflow/react@^13.1.0",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/flow-node.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-flow.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/components/condition-node.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "approval-node",
-      "type": "registry:component",
-      "title": "Approval Node",
-      "dependencies": [
-        "@xyflow/react@^13.1.0",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/badge.json",
-        "https://splitscale.github.io/ferrite/r/button.json",
-        "https://splitscale.github.io/ferrite/r/flow-node.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-flow.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/components/approval-node.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "table-node",
-      "type": "registry:component",
-      "title": "Table Node",
-      "dependencies": [
-        "@xyflow/react@^13.1.0",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/flow-node.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-flow.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/components/table-node.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "flow-node",
       "type": "registry:component",
       "title": "Flow Node",
-      "dependencies": [
-        "@xyflow/react@^13.1.0",
-        "lucide-react@^1.93.0"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/badge.json",
-        "https://splitscale.github.io/ferrite/r/constants-flow.json",
-        "https://splitscale.github.io/ferrite/r/spinner.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-flow.json",
         "https://splitscale.github.io/ferrite/r/utils.json"
       ],
       "files": [
@@ -2782,10 +2671,7 @@
       "name": "types-flow",
       "type": "registry:lib",
       "title": "Types Flow",
-      "dependencies": [
-        "@xyflow/react@^13.1.0",
-        "lucide-react@^1.93.0"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
@@ -2801,7 +2687,7 @@
       "type": "registry:lib",
       "title": "Constants Flow",
       "dependencies": [
-        "lucide-react@^1.93.0"
+        "@xyflow/react@^13.1.0"
       ],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json",
@@ -2810,6 +2696,66 @@
       "files": [
         {
           "path": "registry/ferrite/lib/constants/flow.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "flow-handle",
+      "type": "registry:component",
+      "title": "Flow Handle",
+      "dependencies": [
+        "@xyflow/react@^13.1.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-flow.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-flow.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/components/flow-handle.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flow-edge",
+      "type": "registry:component",
+      "title": "Flow Edge",
+      "dependencies": [
+        "@xyflow/react@^13.1.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-flow-edge.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-flow.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/components/flow-edge.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "helpers-flow-edge",
+      "type": "registry:lib",
+      "title": "Helpers Flow Edge",
+      "dependencies": [
+        "@xyflow/react@^13.1.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-flow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/flow-edge.ts",
           "type": "registry:lib"
         }
       ]

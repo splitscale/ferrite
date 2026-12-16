@@ -40,6 +40,7 @@
       "dependencies": {
         "@splitscale/ferrite": "workspace:*",
         "@xyflow/react": "^13.1.0",
+        "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.93.0",
       },
       "devDependencies": {
