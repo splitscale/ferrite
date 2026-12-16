@@ -21,6 +21,7 @@ import {
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useCellValue } from '@/hooks/use-cell-value';
 import { useCellFlash } from '@/hooks/use-cell-flash';
+import { useVisibleRange } from '@/hooks/use-visible-range';
 import { useRowIdAt } from '@/hooks/use-row-id-at';
 import { useLazyWindow } from '@/hooks/use-lazy-window';
 import type { CellStore } from '@/lib/cell-store';
@@ -42,6 +43,7 @@ import { isPrintableKey } from '@/lib/helpers/keyboard';
 import { frozenStyle } from '@/lib/helpers/layout';
 import { headerCheckboxState, loadedRowIdsInRange } from '@/lib/helpers/selection';
 import { normalizeRegion, regionContains } from '@/lib/helpers/region';
+import type { VisibleRange } from '@/lib/types/visible-range';
 import type { EditState } from '@/lib/types/edit';
 import type { ColumnLayout } from '@/lib/types/layout';
 import type { FetchPage } from '@/lib/types/lazy-window';
@@ -54,17 +56,33 @@ export interface CellContextMenuInfo {
   regions: SelectionRegion[];
 }
 
-export interface DataGridColumn<T extends Record<string, unknown>> {
-  id: keyof T & string;
+interface DataGridColumnBase {
   header: string;
   align?: 'left' | 'right';
   width?: number;
+}
+
+export interface DataGridValueColumn<T extends Record<string, unknown>> extends DataGridColumnBase {
+  id: keyof T & string;
+  display?: false;
   sortable?: boolean;
   editable?: boolean;
   flashOnChange?: boolean;
   formatCopy?: (value: T[keyof T]) => string;
   renderCell?: (value: T[keyof T], rowId: string, store: CellStore<T>) => ReactNode;
 }
+
+export interface DataGridDisplayColumn<T extends Record<string, unknown>> extends DataGridColumnBase {
+  id: string;
+  display: true;
+  sortable?: false;
+  editable?: false;
+  renderRow: (rowId: string, store: CellStore<T>) => ReactNode;
+}
+
+export type DataGridColumn<T extends Record<string, unknown>> =
+  | DataGridValueColumn<T>
+  | DataGridDisplayColumn<T>;
 
 export interface DataGridProps<T extends Record<string, unknown>> {
   totalCount: number;
@@ -93,6 +111,7 @@ export interface DataGridProps<T extends Record<string, unknown>> {
   onCellEdit?: (rowId: string, columnId: string, nextValue: string) => void;
   onCellContextMenu?: (event: ReactMouseEvent<HTMLElement>, info: CellContextMenuInfo) => void;
   enableRowSelection?: boolean;
+  onVisibleRangeChange?: (range: VisibleRange) => void;
 }
 
 interface EditHandlers {
@@ -149,10 +168,41 @@ function CellEditor({ initial, isTyped, isRight, onCommit, onBlurCommit, onCance
   );
 }
 
+function CellSkeleton({ isRight }: { isRight: boolean }) {
+  return (
+    <div className={`flex h-full items-center px-2 ${isRight ? 'justify-end' : ''}`}>
+      <div className="h-3 w-3/4 animate-pulse rounded-xs bg-surface-hover" />
+    </div>
+  );
+}
+
+interface DataGridDisplayCellContentProps<T extends Record<string, unknown>> {
+  store: CellStore<T>;
+  rowId: string | undefined;
+  column: DataGridDisplayColumn<T>;
+}
+
+const DataGridDisplayCellContent = React.memo(function DataGridDisplayCellContent<
+  T extends Record<string, unknown>,
+>({ store, rowId, column }: DataGridDisplayCellContentProps<T>) {
+  if (rowId === undefined) return <CellSkeleton isRight={column.align === 'right'} />;
+  return (
+    <div
+      className={`flex h-full items-center truncate px-2 text-body-sm text-fg ${
+        column.align === 'right' ? 'justify-end' : 'justify-start'
+      }`}
+    >
+      {column.renderRow(rowId, store)}
+    </div>
+  );
+}) as <T extends Record<string, unknown>>(
+  props: DataGridDisplayCellContentProps<T>
+) => React.ReactElement;
+
 interface DataGridCellContentProps<T extends Record<string, unknown>> {
   store: CellStore<T>;
   rowId: string | undefined;
-  column: DataGridColumn<T>;
+  column: DataGridValueColumn<T>;
   isEditing: boolean;
   editInitial: string | undefined;
   editHandlers: EditHandlers;
@@ -166,11 +216,7 @@ const DataGridCellContent = React.memo(function DataGridCellContent<
   const isRight = column.align === 'right';
 
   if (rowId === undefined || value === undefined) {
-    return (
-      <div className={`flex h-full items-center px-2 ${isRight ? 'justify-end' : ''}`}>
-        <div className="h-3 w-3/4 animate-pulse rounded-xs bg-surface-hover" />
-      </div>
-    );
+    return <CellSkeleton isRight={isRight} />;
   }
 
   if (isEditing) {
@@ -308,14 +354,18 @@ const DataGridRow = React.memo(function DataGridRow<T extends Record<string, unk
             }`}
             style={{ width: cellLayout.width, ...frozenStyle(cellLayout) }}
           >
-            <DataGridCellContent
-              store={store}
-              rowId={rowId}
-              column={column}
-              isEditing={isEditing}
-              editInitial={isEditing ? editInitial : undefined}
-              editHandlers={editHandlers}
-            />
+            {column.display === true ? (
+              <DataGridDisplayCellContent store={store} rowId={rowId} column={column} />
+            ) : (
+              <DataGridCellContent
+                store={store}
+                rowId={rowId}
+                column={column}
+                isEditing={isEditing}
+                editInitial={isEditing ? editInitial : undefined}
+                editHandlers={editHandlers}
+              />
+            )}
           </div>
         );
       })}
@@ -380,6 +430,7 @@ export function DataGrid<T extends Record<string, unknown>>({
   onCellEdit,
   onCellContextMenu,
   enableRowSelection = false,
+  onVisibleRangeChange,
 }: DataGridProps<T>) {
   const columnOffset = enableRowSelection ? 1 : 0;
   const lastCheckedRowRef = useRef<number | null>(null);
@@ -417,6 +468,8 @@ export function DataGrid<T extends Record<string, unknown>>({
   const virtualItems = virtualizer.getVirtualItems();
   const firstVisible = virtualItems[0]?.index ?? 0;
 
+  useVisibleRange({ range: virtualizer.range, onChange: onVisibleRangeChange });
+
   const { error, retry } = useLazyWindow({
     store,
     start: firstVisible,
@@ -434,7 +487,7 @@ export function DataGrid<T extends Record<string, unknown>>({
         id: column.id,
         accessorFn: () => undefined,
         header: column.header,
-        enableSorting: column.sortable ?? false,
+        enableSorting: column.display === true ? false : (column.sortable ?? false),
         enableResizing: enableColumnResizing,
         size: column.width ?? DEFAULT_COLUMN_WIDTH,
         minSize: minColumnWidth,
@@ -602,8 +655,9 @@ export function DataGrid<T extends Record<string, unknown>>({
         return colIndices
           .map((col) => {
             const column = columns[col];
-            const value = column ? store.getCell(rowId, column.id) : undefined;
-            if (!column || value === undefined) return '';
+            if (!column || column.display === true) return '';
+            const value = store.getCell(rowId, column.id);
+            if (value === undefined) return '';
             return column.formatCopy ? column.formatCopy(value as T[keyof T]) : String(value);
           })
           .join(TAB_SEPARATOR);

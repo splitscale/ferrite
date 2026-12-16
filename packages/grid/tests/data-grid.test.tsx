@@ -366,4 +366,77 @@ describe('DataGrid', () => {
       expect(grid.getAttribute('aria-colcount')).toBe('3');
     });
   });
+
+  describe('display columns and visible range', () => {
+    const displayColumns: DataGridColumn<Row>[] = [
+      { id: 'name', header: 'Name' },
+      {
+        id: 'actions',
+        header: 'Actions',
+        display: true,
+        renderRow: (rowId) => <span>action-{rowId}</span>,
+      },
+    ];
+
+    const renderWith = (props: Partial<React.ComponentProps<typeof DataGrid<Row>>> = {}) => {
+      const store = createCellStore<Row>();
+      store.hydratePage(0, 20, pageOf(0, 20));
+      render(
+        <DataGrid
+          totalCount={100}
+          columns={displayColumns}
+          store={store}
+          fetchPage={async (page) => pageOf(page, 20)}
+          pageSize={20}
+          height={140}
+          initialRect={{ width: 400, height: 140 }}
+          {...props}
+        />
+      );
+      return screen.getByRole('grid');
+    };
+
+    it('renders renderRow output for a loaded row in a display column', async () => {
+      renderWith();
+      await act(async () => {});
+      expect(screen.getByText('action-r0')).toBeTruthy();
+    });
+
+    it('shows a skeleton in a display column while the row is not loaded', async () => {
+      renderWith({ store: createCellStore<Row>(), fetchPage: () => new Promise(() => {}) });
+      await act(async () => {});
+      const rows = screen.getAllByRole('row');
+      const lastCell = rows[1]!.lastElementChild!;
+      expect(lastCell.querySelector('.animate-pulse')).not.toBeNull();
+      expect(screen.queryByText(/action-/)).toBeNull();
+    });
+
+    it('does not report sortable state for a display column', async () => {
+      renderWith();
+      await act(async () => {});
+      expect(screen.getByRole('columnheader', { name: /actions/i }).getAttribute('aria-sort')).toBeNull();
+    });
+
+    it('reports a new visible range after a scroll', async () => {
+      const onVisibleRangeChange = vi.fn();
+      const grid = renderWith({ onVisibleRangeChange });
+      await act(async () => {});
+      const first = onVisibleRangeChange.mock.calls[0]![0];
+      expect(first.start).toBe(0);
+      grid.scrollTop = 280;
+      await act(async () => {
+        fireEvent.scroll(grid);
+      });
+      const last = onVisibleRangeChange.mock.calls.at(-1)![0];
+      expect(last.start).toBeGreaterThan(first.start);
+      expect(last.end).toBeGreaterThan(first.end);
+    });
+
+    it('does not repeat the callback when the range is unchanged', async () => {
+      const onVisibleRangeChange = vi.fn();
+      renderWith({ onVisibleRangeChange });
+      await act(async () => {});
+      expect(onVisibleRangeChange).toHaveBeenCalledTimes(1);
+    });
+  });
 });
