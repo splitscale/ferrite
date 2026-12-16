@@ -13,6 +13,7 @@ import {
 } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useCellValue } from '@/hooks/use-cell-value';
+import { useCellFlash } from '@/hooks/use-cell-flash';
 import { useRowIdAt } from '@/hooks/use-row-id-at';
 import { useLazyWindow } from '@/hooks/use-lazy-window';
 import type { CellStore } from '@/lib/cell-store';
@@ -51,6 +52,7 @@ export interface DataGridColumn<T extends Record<string, unknown>> {
   width?: number;
   sortable?: boolean;
   editable?: boolean;
+  flashOnChange?: boolean;
   formatCopy?: (value: T[keyof T]) => string;
   renderCell?: (value: T[keyof T], rowId: string, store: CellStore<T>) => ReactNode;
 }
@@ -150,6 +152,7 @@ const DataGridCellContent = React.memo(function DataGridCellContent<
   T extends Record<string, unknown>,
 >({ store, rowId, column, isEditing, editInitial, editHandlers }: DataGridCellContentProps<T>) {
   const value = useCellValue(store, rowId, column.id);
+  const flashCount = useCellFlash({ rowId, value, enabled: column.flashOnChange === true });
   const isRight = column.align === 'right';
 
   if (rowId === undefined || value === undefined) {
@@ -172,13 +175,23 @@ const DataGridCellContent = React.memo(function DataGridCellContent<
   }
 
   return (
-    <div
-      className={`flex h-full items-center truncate px-2 text-body-sm text-fg ${
-        isRight ? 'justify-end font-mono tabular' : 'justify-start'
-      }`}
-    >
-      {column.renderCell ? column.renderCell(value as T[keyof T], rowId, store) : String(value)}
-    </div>
+    <>
+      <div
+        className={`flex h-full items-center truncate px-2 text-body-sm text-fg ${
+          isRight ? 'justify-end font-mono tabular' : 'justify-start'
+        }`}
+      >
+        {column.renderCell ? column.renderCell(value as T[keyof T], rowId, store) : String(value)}
+      </div>
+      {flashCount > 0 && (
+        <span
+          key={flashCount}
+          aria-hidden="true"
+          data-slot="data-grid-cell-flash"
+          className="pointer-events-none absolute inset-0 animate-cell-flash motion-reduce:animate-none"
+        />
+      )}
+    </>
   );
 }) as <T extends Record<string, unknown>>(props: DataGridCellContentProps<T>) => React.ReactElement;
 

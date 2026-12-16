@@ -242,4 +242,57 @@ describe('DataGrid', () => {
       expect(onColumnWidthChanged).toHaveBeenLastCalledWith('name', 180);
     });
   });
+
+  describe('flashOnChange', () => {
+    const flashColumns: DataGridColumn<Row>[] = [
+      { id: 'name', header: 'Name' },
+      { id: 'value', header: 'Value', flashOnChange: true },
+    ];
+    const flashSelector = '[data-slot="data-grid-cell-flash"]';
+
+    const renderFlashGrid = (store: ReturnType<typeof createCellStore<Row>>) =>
+      render(
+        <DataGrid
+          totalCount={20}
+          columns={flashColumns}
+          store={store}
+          fetchPage={async (page) => pageOf(page, 20)}
+          pageSize={20}
+          height={140}
+          initialRect={{ width: 400, height: 140 }}
+        />
+      );
+
+    it('renders a flash overlay when setCell changes a flashing column', async () => {
+      const store = createCellStore<Row>();
+      store.hydratePage(0, 20, pageOf(0, 20));
+      renderFlashGrid(store);
+      await act(async () => {});
+      expect(document.querySelector(flashSelector)).toBeNull();
+      await act(async () => {
+        store.setCell('r0', 'value', 999);
+      });
+      const overlay = document.querySelector(flashSelector);
+      expect(overlay?.getAttribute('aria-hidden')).toBe('true');
+    });
+
+    it('does not flash on initial hydration', async () => {
+      const store = createCellStore<Row>();
+      renderFlashGrid(store);
+      await act(async () => {});
+      expect(screen.queryByText('row-0')).not.toBeNull();
+      expect(document.querySelector(flashSelector)).toBeNull();
+    });
+
+    it('does not flash a column without flashOnChange', async () => {
+      const store = createCellStore<Row>();
+      store.hydratePage(0, 20, pageOf(0, 20));
+      renderFlashGrid(store);
+      await act(async () => {});
+      await act(async () => {
+        store.setCell('r0', 'name', 'changed');
+      });
+      expect(document.querySelector(flashSelector)).toBeNull();
+    });
+  });
 });
