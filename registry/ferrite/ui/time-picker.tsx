@@ -1,167 +1,246 @@
 "use client";
 
-import { ChevronDown, ChevronUp } from "lucide-react";
-import type * as React from "react";
-import { applyTypedValue, isAfternoon, padUnit, readUnit, stepUnit, toDisplayHour, toggleMeridiem } from "@/registry/ferrite/lib/helpers/time";
+import { ChevronDown, ChevronUp, Clock } from "lucide-react";
+import { useRef, useState, type ClipboardEvent, type ComponentProps, type KeyboardEvent } from "react";
+import { Button } from "@/registry/ferrite/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ferrite/ui/popover";
+import { TimePickerColumns } from "@/registry/ferrite/ui/time-picker-columns";
+import { useTimeSegment } from "@/registry/ferrite/hooks/use-time-segment";
+import {
+  AM_LABEL,
+  DEFAULT_MINUTE_STEP,
+  DEFAULT_PRECISION,
+  PM_LABEL,
+  PRECISION_UNITS,
+  UNIT_LABELS,
+  UNIT_PLACEHOLDERS,
+} from "@/registry/ferrite/lib/constants/time-picker";
+import { focusSibling } from "@/registry/ferrite/lib/helpers/focus";
+import { getDisplayAmount, isAfternoon, padUnit, parseTime, startOfDay, stepUnit, toggleMeridiem } from "@/registry/ferrite/lib/helpers/time";
 import type { TimePrecision, TimeUnit } from "@/registry/ferrite/lib/types/time";
 import { cn } from "@/registry/ferrite/lib/utils";
 
 export type { TimePrecision };
 
-export interface TimePickerProps {
+export interface TimePickerProps
+  extends Pick<ComponentProps<"div">, "className" | "aria-label" | "aria-labelledby" | "aria-describedby"> {
+  id?: string;
   value?: Date;
   onValueChange?: (value: Date) => void;
   precision?: TimePrecision;
   useAmPm?: boolean;
+  minuteStep?: number;
   disabled?: boolean;
   showArrowButtons?: boolean;
 }
 
-const PM_LABEL = "PM";
-const AM_LABEL = "AM";
-const DEFAULT_PRECISION: TimePrecision = "minute";
+const SEGMENT_SELECTOR = "[data-time-segment]";
 
 const SEGMENT_STYLES =
-  "h-full rounded-xs bg-transparent text-center font-mono text-body text-fg outline-none caret-transparent focus:bg-primary focus:text-on-intent disabled:cursor-not-allowed disabled:text-fg-disabled";
+  "h-5 cursor-default rounded-xs bg-transparent text-center font-mono text-body tabular-nums text-fg outline-none caret-transparent selection:bg-transparent hover:bg-surface-hover focus:bg-primary focus:text-on-intent disabled:cursor-not-allowed disabled:bg-transparent disabled:text-fg-disabled";
 
-const ARROW_STYLES =
-  "inline-flex h-3 w-full cursor-pointer items-center justify-center rounded-xs text-fg-muted outline-none hover:bg-surface-hover active:bg-surface-active disabled:cursor-not-allowed disabled:opacity-50";
-
-const UNIT_LABELS: Record<TimeUnit, string> = {
-  hours: "Hours",
-  minutes: "Minutes",
-  seconds: "Seconds",
-  milliseconds: "Milliseconds",
-};
-
-const PRECISION_UNITS: Record<TimePrecision, readonly TimeUnit[]> = {
-  minute: ["hours", "minutes"],
-  second: ["hours", "minutes", "seconds"],
-  millisecond: ["hours", "minutes", "seconds", "milliseconds"],
-};
+const STEPPER_STYLES =
+  "inline-flex h-3 w-5 cursor-pointer items-center justify-center rounded-xs text-fg-muted outline-none hover:bg-surface-hover hover:text-fg active:bg-surface-active disabled:cursor-not-allowed";
 
 interface SegmentProps {
-  date: Date;
+  id?: string;
+  date: Date | undefined;
   unit: TimeUnit;
   useAmPm: boolean;
   disabled: boolean;
-  showArrowButtons: boolean;
   onChange: (next: Date) => void;
+  onActivate: (unit: TimeUnit) => void;
 }
 
-function TimeSegment({ date, unit, useAmPm, disabled, showArrowButtons, onChange }: SegmentProps) {
-  const raw = readUnit(date, unit);
-  const shown = unit === "hours" && useAmPm ? toDisplayHour(raw) : raw;
-  const width = unit === "milliseconds" ? "w-8" : "w-5";
-
-  function step(direction: 1 | -1) {
-    onChange(stepUnit({ date, unit, direction, useAmPm }));
-  }
-
-  function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-    if (event.key === "ArrowUp") {
-      event.preventDefault();
-      step(1);
-    }
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      step(-1);
-    }
-  }
+function TimeSegment({ id, date, unit, useAmPm, disabled, onChange, onActivate }: SegmentProps) {
+  const { draft, min, max, handleChange, handleKeyDown, clearDraft } = useTimeSegment({ date, unit, useAmPm, onChange });
+  const amount = date ? getDisplayAmount({ date, unit, useAmPm }) : undefined;
+  const shown = draft === null ? amount : draft === "" ? undefined : Number(draft);
 
   return (
-    <div className="flex flex-col items-center">
-      {showArrowButtons ? (
-        <button type="button" tabIndex={-1} disabled={disabled} aria-label={`Increase ${UNIT_LABELS[unit]}`} className={ARROW_STYLES} onClick={() => step(1)}>
-          <ChevronUp className="size-3" />
-        </button>
-      ) : null}
-      <input
-        data-slot="time-picker-segment"
-        inputMode="numeric"
-        aria-label={UNIT_LABELS[unit]}
-        disabled={disabled}
-        value={padUnit(shown, unit)}
-        className={cn(SEGMENT_STYLES, width)}
-        onKeyDown={handleKeyDown}
-        onChange={(event) => onChange(applyTypedValue({ date, unit, typed: event.target.value, useAmPm }))}
-        onFocus={(event) => event.target.select()}
-      />
-      {showArrowButtons ? (
-        <button type="button" tabIndex={-1} disabled={disabled} aria-label={`Decrease ${UNIT_LABELS[unit]}`} className={ARROW_STYLES} onClick={() => step(-1)}>
-          <ChevronDown className="size-3" />
-        </button>
-      ) : null}
-    </div>
+    <input
+      id={id}
+      data-slot="time-picker-segment"
+      data-time-segment=""
+      role="spinbutton"
+      inputMode="numeric"
+      autoComplete="off"
+      aria-label={UNIT_LABELS[unit]}
+      aria-valuemin={min}
+      aria-valuemax={max}
+      aria-valuenow={amount}
+      aria-valuetext={amount === undefined ? "Empty" : padUnit(amount, unit)}
+      disabled={disabled}
+      value={shown === undefined ? UNIT_PLACEHOLDERS[unit] : padUnit(shown, unit)}
+      className={cn(SEGMENT_STYLES, unit === "milliseconds" ? "w-8" : "w-6", shown === undefined && "text-fg-muted")}
+      onKeyDown={handleKeyDown}
+      onChange={handleChange}
+      onFocus={() => onActivate(unit)}
+      onBlur={clearDraft}
+    />
   );
 }
 
 interface MeridiemProps {
-  date: Date;
+  date: Date | undefined;
   disabled: boolean;
-  onChange: (next: Date) => void;
+  onToggle: () => void;
 }
 
-function MeridiemSegment({ date, disabled, onChange }: MeridiemProps) {
-  function handleKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
-    if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-      event.preventDefault();
-      onChange(toggleMeridiem(date));
-    }
-  }
+function MeridiemSegment({ date, disabled, onToggle }: MeridiemProps) {
+  const label = date && isAfternoon(date) ? PM_LABEL : AM_LABEL;
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    const element = event.currentTarget;
+    if (event.key === "ArrowUp" || event.key === "ArrowDown") onToggle();
+    else if (event.key === "ArrowLeft" || event.key === "Backspace") {
+      focusSibling({ element, selector: SEGMENT_SELECTOR, offset: -1 });
+    } else return;
+    event.preventDefault();
+  };
 
   return (
     <button
       type="button"
       data-slot="time-picker-meridiem"
-      aria-label="AM or PM"
+      data-time-segment=""
+      aria-label={`${label}, press to switch`}
       disabled={disabled}
-      className={cn(SEGMENT_STYLES, "w-7 cursor-pointer caret-auto")}
-      onClick={() => onChange(toggleMeridiem(date))}
+      className={cn(SEGMENT_STYLES, "ml-1 w-7 cursor-pointer")}
+      onClick={onToggle}
       onKeyDown={handleKeyDown}
     >
-      {isAfternoon(date) ? PM_LABEL : AM_LABEL}
+      {label}
     </button>
   );
 }
 
+interface StepperProps {
+  unit: TimeUnit;
+  disabled: boolean;
+  onStep: (amount: 1 | -1) => void;
+}
+
+function Stepper({ unit, disabled, onStep }: StepperProps) {
+  const label = UNIT_LABELS[unit].toLowerCase();
+  return (
+    <div className="ml-1 flex flex-col" onPointerDown={(event) => event.preventDefault()}>
+      <button type="button" tabIndex={-1} disabled={disabled} aria-label={`Increase ${label}`} className={STEPPER_STYLES} onClick={() => onStep(1)}>
+        <ChevronUp aria-hidden="true" className="size-3" />
+      </button>
+      <button type="button" tabIndex={-1} disabled={disabled} aria-label={`Decrease ${label}`} className={STEPPER_STYLES} onClick={() => onStep(-1)}>
+        <ChevronDown aria-hidden="true" className="size-3" />
+      </button>
+    </div>
+  );
+}
+
 function TimePicker({
+  id,
+  className,
   value,
   onValueChange,
   precision = DEFAULT_PRECISION,
   useAmPm = false,
+  minuteStep = DEFAULT_MINUTE_STEP,
   disabled = false,
   showArrowButtons = false,
+  "aria-label": ariaLabel = "Time",
+  ...props
 }: TimePickerProps) {
-  const date = value ?? new Date(new Date().setHours(0, 0, 0, 0));
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeUnit, setActiveUnit] = useState<TimeUnit>("hours");
+  const firstColumnRef = useRef<HTMLDivElement | null>(null);
+  const units = PRECISION_UNITS[precision];
+  const base = value ?? startOfDay();
   const emit = (next: Date) => onValueChange?.(next);
 
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const key = event.key.toLowerCase();
+    if (event.altKey && event.key === "ArrowDown") {
+      event.preventDefault();
+      setIsOpen(true);
+    } else if (useAmPm && (key === "a" || key === "p") && !event.ctrlKey && !event.metaKey) {
+      event.preventDefault();
+      if (isAfternoon(base) !== (key === "p") || !value) emit(isAfternoon(base) === (key === "p") ? base : toggleMeridiem(base));
+    }
+  };
+
+  const handlePaste = (event: ClipboardEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    const pasted = parseTime({ text: event.clipboardData.getData("text"), date: base });
+    if (pasted) emit(pasted);
+  };
+
   return (
-    <div
-      role="group"
-      aria-label="Time"
-      data-slot="time-picker"
-      className={cn(
-        "inline-flex h-[var(--frte-control-height-md)] items-center gap-0.5 rounded-sm border border-border-strong bg-surface-raised px-1.5 text-body text-fg",
-        showArrowButtons ? "h-auto py-0.5" : "",
-        disabled ? "cursor-not-allowed opacity-50" : "",
-      )}
-    >
-      {PRECISION_UNITS[precision].map((unit, index) => (
-        <div key={unit} className="flex items-center gap-0.5">
-          {index > 0 ? <span className="text-fg-muted">{unit === "milliseconds" ? "." : ":"}</span> : null}
-          <TimeSegment
-            date={date}
-            unit={unit}
-            useAmPm={useAmPm}
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
+      <div
+        role="group"
+        aria-label={props["aria-labelledby"] ? undefined : ariaLabel}
+        data-slot="time-picker"
+        data-disabled={disabled || undefined}
+        className={cn(
+          "inline-flex h-[var(--frte-control-height-md)] w-fit items-center gap-px rounded-sm border border-border-strong bg-surface-raised pl-1.5 pr-px text-body text-fg has-[[data-time-segment]:focus]:outline-2 has-[[data-time-segment]:focus]:outline-offset-1 has-[[data-time-segment]:focus]:outline-focus data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
+          className,
+        )}
+        onKeyDown={handleKeyDown}
+        onPaste={handlePaste}
+        {...props}
+      >
+        {units.map((unit, index) => (
+          <div key={unit} className="flex items-center">
+            {index > 0 ? (
+              <span aria-hidden="true" className="font-mono text-fg-muted">
+                {unit === "milliseconds" ? "." : ":"}
+              </span>
+            ) : null}
+            <TimeSegment
+              id={index === 0 ? id : undefined}
+              date={value}
+              unit={unit}
+              useAmPm={useAmPm}
+              disabled={disabled}
+              onChange={emit}
+              onActivate={setActiveUnit}
+            />
+          </div>
+        ))}
+        {useAmPm ? <MeridiemSegment date={value} disabled={disabled} onToggle={() => emit(toggleMeridiem(base))} /> : null}
+        {showArrowButtons ? (
+          <Stepper
+            unit={activeUnit}
             disabled={disabled}
-            showArrowButtons={showArrowButtons}
-            onChange={emit}
+            onStep={(amount) => emit(stepUnit({ date: base, unit: activeUnit, amount, useAmPm }))}
           />
+        ) : null}
+        <PopoverTrigger
+          disabled={disabled}
+          render={<Button variant="ghost" size="icon-sm" aria-label="Choose a time" className="ml-auto" />}
+        >
+          <Clock aria-hidden="true" />
+        </PopoverTrigger>
+      </div>
+      <PopoverContent align="end" className="w-auto p-2" initialFocus={firstColumnRef}>
+        <TimePickerColumns
+          date={base}
+          isEmpty={!value}
+          units={units}
+          useAmPm={useAmPm}
+          minuteStep={minuteStep}
+          onChange={emit}
+          onConfirm={() => setIsOpen(false)}
+          firstColumnRef={firstColumnRef}
+        />
+        <div className="mt-2 flex justify-between border-t border-border pt-2">
+          <Button size="sm" variant="ghost" onClick={() => emit(new Date())}>
+            Now
+          </Button>
+          <Button size="sm" intent="primary" onClick={() => setIsOpen(false)}>
+            Done
+          </Button>
         </div>
-      ))}
-      {useAmPm ? <MeridiemSegment date={date} disabled={disabled} onChange={emit} /> : null}
-    </div>
+      </PopoverContent>
+    </Popover>
   );
 }
 
