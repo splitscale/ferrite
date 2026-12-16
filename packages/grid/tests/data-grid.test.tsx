@@ -295,4 +295,148 @@ describe('DataGrid', () => {
       expect(document.querySelector(flashSelector)).toBeNull();
     });
   });
+
+  describe('row selection', () => {
+    const loadedStore = () => {
+      const store = createCellStore<Row>();
+      store.hydratePage(0, 20, pageOf(0, 20));
+      return store;
+    };
+
+    const renderSelectable = (props: Partial<React.ComponentProps<typeof DataGrid<Row>>> = {}) => {
+      render(
+        <DataGrid
+          totalCount={20}
+          columns={columns}
+          store={loadedStore()}
+          fetchPage={async (page) => pageOf(page, 20)}
+          pageSize={20}
+          height={140}
+          initialRect={{ width: 400, height: 140 }}
+          enableRowSelection
+          {...props}
+        />
+      );
+    };
+
+    const rowBoxes = () => screen.getAllByLabelText('Select row') as HTMLInputElement[];
+    const headerBox = () => screen.getByLabelText('Select all rows') as HTMLInputElement;
+
+    it('toggles a row id when its checkbox is clicked', async () => {
+      const onSelectedIdsChange = vi.fn();
+      renderSelectable({ onSelectedIdsChange });
+      await act(async () => {});
+      fireEvent.click(rowBoxes()[1]!);
+      expect(onSelectedIdsChange).toHaveBeenLastCalledWith(new Set(['r1']));
+      expect(rowBoxes()[1]!.checked).toBe(true);
+      fireEvent.click(rowBoxes()[1]!);
+      expect(onSelectedIdsChange).toHaveBeenLastCalledWith(new Set());
+    });
+
+    it('selects the inclusive range of loaded rows on shift click', async () => {
+      const onSelectedIdsChange = vi.fn();
+      renderSelectable({ onSelectedIdsChange });
+      await act(async () => {});
+      fireEvent.click(rowBoxes()[1]!);
+      fireEvent.click(rowBoxes()[3]!, { shiftKey: true });
+      expect(onSelectedIdsChange).toHaveBeenLastCalledWith(new Set(['r1', 'r2', 'r3']));
+    });
+
+    it('shows the header checkbox as unchecked, indeterminate and checked', async () => {
+      renderSelectable();
+      await act(async () => {});
+      expect(headerBox().checked).toBe(false);
+      expect(headerBox().indeterminate).toBe(false);
+      fireEvent.click(rowBoxes()[0]!);
+      expect(headerBox().indeterminate).toBe(true);
+      fireEvent.click(headerBox());
+      expect(headerBox().checked).toBe(true);
+      expect(headerBox().indeterminate).toBe(false);
+      fireEvent.click(headerBox());
+      expect(headerBox().checked).toBe(false);
+    });
+
+    it('keeps data columns out of the checkbox column for focus and indexes', async () => {
+      renderSelectable();
+      await act(async () => {});
+      const grid = screen.getByRole('grid');
+      fireEvent.keyDown(grid, { key: 'ArrowRight' });
+      const active = document.querySelector('[data-active]');
+      expect(active?.getAttribute('aria-colindex')).toBe('3');
+      expect(grid.getAttribute('aria-colcount')).toBe('3');
+    });
+  });
+
+  describe('display columns and visible range', () => {
+    const displayColumns: DataGridColumn<Row>[] = [
+      { id: 'name', header: 'Name' },
+      {
+        id: 'actions',
+        header: 'Actions',
+        display: true,
+        renderRow: (rowId) => <span>action-{rowId}</span>,
+      },
+    ];
+
+    const renderWith = (props: Partial<React.ComponentProps<typeof DataGrid<Row>>> = {}) => {
+      const store = createCellStore<Row>();
+      store.hydratePage(0, 20, pageOf(0, 20));
+      render(
+        <DataGrid
+          totalCount={100}
+          columns={displayColumns}
+          store={store}
+          fetchPage={async (page) => pageOf(page, 20)}
+          pageSize={20}
+          height={140}
+          initialRect={{ width: 400, height: 140 }}
+          {...props}
+        />
+      );
+      return screen.getByRole('grid');
+    };
+
+    it('renders renderRow output for a loaded row in a display column', async () => {
+      renderWith();
+      await act(async () => {});
+      expect(screen.getByText('action-r0')).toBeTruthy();
+    });
+
+    it('shows a skeleton in a display column while the row is not loaded', async () => {
+      renderWith({ store: createCellStore<Row>(), fetchPage: () => new Promise(() => {}) });
+      await act(async () => {});
+      const rows = screen.getAllByRole('row');
+      const lastCell = rows[1]!.lastElementChild!;
+      expect(lastCell.querySelector('.animate-pulse')).not.toBeNull();
+      expect(screen.queryByText(/action-/)).toBeNull();
+    });
+
+    it('does not report sortable state for a display column', async () => {
+      renderWith();
+      await act(async () => {});
+      expect(screen.getByRole('columnheader', { name: /actions/i }).getAttribute('aria-sort')).toBeNull();
+    });
+
+    it('reports a new visible range after a scroll', async () => {
+      const onVisibleRangeChange = vi.fn();
+      const grid = renderWith({ onVisibleRangeChange });
+      await act(async () => {});
+      const first = onVisibleRangeChange.mock.calls[0]![0];
+      expect(first.start).toBe(0);
+      grid.scrollTop = 280;
+      await act(async () => {
+        fireEvent.scroll(grid);
+      });
+      const last = onVisibleRangeChange.mock.calls.at(-1)![0];
+      expect(last.start).toBeGreaterThan(first.start);
+      expect(last.end).toBeGreaterThan(first.end);
+    });
+
+    it('does not repeat the callback when the range is unchanged', async () => {
+      const onVisibleRangeChange = vi.fn();
+      renderWith({ onVisibleRangeChange });
+      await act(async () => {});
+      expect(onVisibleRangeChange).toHaveBeenCalledTimes(1);
+    });
+  });
 });
