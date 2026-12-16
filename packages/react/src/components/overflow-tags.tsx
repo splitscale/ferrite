@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { countFittingItems, listAncestors } from "@/registry/ferrite/lib/helpers/overflow-list";
-import { cn } from "@/registry/ferrite/lib/utils";
+import { countFittingItems, listAncestors } from "@/lib/helpers/overflow-tags";
+import { cn } from "@/lib/utils";
 
 export type OverflowCollapseFrom = "start" | "end";
 
-export type OverflowListProps<Item> = {
+export type OverflowTagsProps<Item> = {
   items: ReadonlyArray<Item>;
   visibleItemRenderer: (item: Item, index: number) => ReactNode;
   overflowRenderer: (items: ReadonlyArray<Item>) => ReactNode;
@@ -16,7 +16,7 @@ export type OverflowListProps<Item> = {
   className?: string;
 };
 
-export function OverflowList<Item>({
+export function OverflowTags<Item>({
   items,
   visibleItemRenderer,
   overflowRenderer,
@@ -24,7 +24,7 @@ export function OverflowList<Item>({
   minVisibleItems = 0,
   observeParents = false,
   className,
-}: OverflowListProps<Item>) {
+}: OverflowTagsProps<Item>) {
   const containerRef = useRef<HTMLDivElement>(null);
   const measurerRef = useRef<HTMLDivElement>(null);
   const [visibleCount, setVisibleCount] = useState(items.length);
@@ -66,7 +66,7 @@ export function OverflowList<Item>({
 
   return (
     <div
-      data-slot="overflow-list"
+      data-slot="overflow-tags"
       ref={containerRef}
       className={cn("relative flex min-w-0 items-center gap-1 overflow-hidden", className)}
     >

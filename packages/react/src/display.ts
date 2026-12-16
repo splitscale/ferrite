@@ -8,7 +8,7 @@ export * from "@/components/empty";
 export * from "@/components/item";
 export * from "@/components/kbd";
 export * from "@/components/navbar";
-export * from "@/components/overflow-list";
+export * from "@/components/overflow-tags";
 export * from "@/components/progress";
 export * from "@/components/separator";
 export * from "@/components/skeleton";

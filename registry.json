@@ -352,18 +352,18 @@
       ]
     },
     {
-      "name": "overflow-list",
+      "name": "overflow-tags",
       "type": "registry:ui",
-      "title": "Overflow List",
+      "title": "Overflow Tags",
       "dependencies": [],
       "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/helpers-overflow-list.json",
+        "https://splitscale.github.io/ferrite/r/helpers-overflow-tags.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
         "https://splitscale.github.io/ferrite/r/utils.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/overflow-list.tsx",
+          "path": "registry/ferrite/ui/overflow-tags.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1403,16 +1403,16 @@
       ]
     },
     {
-      "name": "helpers-overflow-list",
+      "name": "helpers-overflow-tags",
       "type": "registry:lib",
-      "title": "Helpers Overflow List",
+      "title": "Helpers Overflow Tags",
       "dependencies": [],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/helpers/overflow-list.ts",
+          "path": "registry/ferrite/lib/helpers/overflow-tags.ts",
           "type": "registry:lib"
         }
       ]
