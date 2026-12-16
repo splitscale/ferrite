@@ -9,28 +9,29 @@ import {
   CommandItem,
   CommandList,
   HotkeyCombo,
+  useHotkeys,
 } from '@splitscale/ferrite';
 import { Search } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 const DESTINATIONS = ['Go to pipelines', 'Go to deployments', 'Go to datasets', 'Invite analyst', 'Open audit log'];
 
 export function CommandOmnibar() {
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
-        event.preventDefault();
-        setOpen((current) => !current);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  const { handleKeyDown } = useHotkeys([
+    {
+      combo: 'mod+k',
+      label: 'Search workspace',
+      allowInInput: true,
+      preventDefault: true,
+      stopPropagation: true,
+      onKeyDown: () => setOpen((current) => !current),
+    },
+  ]);
 
   return (
-    <>
+    <div onKeyDown={handleKeyDown}>
       <Button variant="outline" onClick={() => setOpen(true)}>
         <Search />
         Search workspace
@@ -49,6 +50,6 @@ export function CommandOmnibar() {
           <CommandEmpty>No results</CommandEmpty>
         </Command>
       </CommandDialog>
-    </>
+    </div>
   );
 }
