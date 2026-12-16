@@ -8,6 +8,7 @@
     "flow-group",
     "flow-toolbar",
     "flow-legend",
-    "flow-minimap"
+    "flow-minimap",
+    "flow-palette"
   ]
 }

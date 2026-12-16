@@ -1,0 +1,74 @@
+---
+title: Flow Palette
+description: Items that you drag onto the canvas to add nodes.
+---
+
+import { FlowPaletteDemo } from '@/demos/flow-palette';
+import { FlowSearch } from '@/demos/flow-search';
+
+<ComponentPreview name="flow-palette" className="p-0">
+  <FlowPaletteDemo />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="flow-palette" />
+
+## Usage
+
+Each `FlowPaletteItem` carries a node `type`. `useFlowDrop` gives the canvas the handlers that accept the drop, and calls you with the type and the position in the graph. You decide what node to add.
+
+```tsx
+import { ReactFlowProvider } from '@xyflow/react';
+import { FlowPalette, FlowPaletteItem } from '@/components/flow-palette';
+import { useFlowDrop } from '@/hooks/use-flow-drop';
+
+function Editor() {
+  const [nodes, setNodes, onNodesChange] = useNodesState([]);
+  const drop = useFlowDrop(({ type, position }) =>
+    setNodes((current) => [...current, { id: crypto.randomUUID(), type, position, data: {} }]),
+  );
+
+  return (
+    <>
+      <FlowPalette>
+        <FlowPaletteItem type="filter">Filter</FlowPaletteItem>
+      </FlowPalette>
+      <FlowCanvas nodes={nodes} onNodesChange={onNodesChange} nodeTypes={nodeTypes} {...drop} />
+    </>
+  );
+}
+
+<ReactFlowProvider>
+  <Editor />
+</ReactFlowProvider>
+```
+
+`useFlowDrop` reads the canvas position, so the component that calls it must be inside `ReactFlowProvider`.
+
+## Parts
+
+| Part | Description |
+| --- | --- |
+| `FlowPalette` | A column of items |
+| `FlowPaletteItem` | A draggable item. `type` is passed to your drop handler |
+| `useFlowDrop(onDrop)` | Returns `onDragOver` and `onDrop` for the canvas. `onDrop` receives `type` and `position` |
+
+## Examples
+
+### Find a node
+
+There is no search component: combine Ferrite's `Command` with React Flow's `fitView`. Choose a table to select it and move the view to it.
+
+<ComponentPreview name="flow-search" className="p-0">
+  <FlowSearch />
+</ComponentPreview>
+
+```tsx
+const { fitView, setNodes } = useReactFlow();
+
+const focus = (id: string) => {
+  setNodes((current) => current.map((node) => ({ ...node, selected: node.id === id })));
+  fitView({ nodes: [{ id }], duration: 300 });
+};
+```

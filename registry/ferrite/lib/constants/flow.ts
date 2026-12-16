@@ -32,3 +32,5 @@ export const POSITION_DIRECTION: Readonly<Record<Position, readonly [number, num
   [Position.Bottom]: [0, 1],
   [Position.Left]: [-1, 0],
 };
+
+export const FLOW_DRAG_TYPE = "application/x-ferrite-flow";
