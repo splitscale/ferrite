@@ -1,7 +1,13 @@
 ---
 title: Flow Node
-description: The parts that every Ferrite node is built from.
+description: The card and sections that you build nodes from.
 ---
+
+import { FlowNodeParts } from '@/demos/flow-node';
+
+<ComponentPreview name="flow-node" className="p-0">
+  <FlowNodeParts />
+</ComponentPreview>
 
 ## Installation
 
@@ -9,32 +15,38 @@ description: The parts that every Ferrite node is built from.
 
 ## Usage
 
-Combine the parts to make your own node:
-
 ```tsx
-import { Position, type NodeProps } from '@xyflow/react';
-import { Mail } from 'lucide-react';
-import { FlowHandle, FlowNode, FlowNodeContent, FlowNodeHeader } from '@/components/flow-node';
-
-export function EmailNode({ data, selected }: NodeProps) {
-  return (
-    <FlowNode selected={selected}>
-      <FlowNodeHeader icon={Mail} title="Send email" description="To the customer">
-        <FlowHandle type="target" position={Position.Left} />
-      </FlowNodeHeader>
-      <FlowNodeContent>Your order has shipped.</FlowNodeContent>
-    </FlowNode>
-  );
-}
+<FlowNode selected={selected}>
+  <FlowNodeHeader>
+    <FlowNodeIcon><Boxes /></FlowNodeIcon>
+    <FlowNodeHeading>
+      <FlowNodeTitle>Inventory</FlowNodeTitle>
+      <FlowNodeDescription>Warehouse 04</FlowNodeDescription>
+    </FlowNodeHeading>
+    <FlowNodeAction>{anything}</FlowNodeAction>
+  </FlowNodeHeader>
+  <FlowNodeContent>{anything}</FlowNodeContent>
+  <FlowNodeRows>
+    <FlowNodeRow>In stock</FlowNodeRow>
+  </FlowNodeRows>
+  <FlowNodeFooter>{anything}</FlowNodeFooter>
+</FlowNode>
 ```
+
+Every part is optional. A node is as wide as its content; set a width with `className`.
 
 ## Parts
 
 | Part | Description |
 | --- | --- |
-| `FlowNode` | The card. Pass `selected` to show the selection outline |
-| `FlowNodeHeader` | Icon, title and description. Children go on the right |
-| `FlowNodeContent` | A section below the header |
-| `FlowNodeFooter` | A row for buttons. Using it does not drag the node |
-| `FlowNodeStatus` | A badge for `idle`, `running`, `success`, `warning` or `error` |
-| `FlowHandle` | A connection point with a larger hit area than it looks. Inside the header, it lines up with other nodes |
+| `FlowNode` | The card. Pass `selected` from the node props to outline it |
+| `FlowNodeHeader` | The top row |
+| `FlowNodeIcon` | A tile for an icon |
+| `FlowNodeHeading` | Groups the title and description |
+| `FlowNodeTitle`, `FlowNodeDescription` | One line each, shortened when too long |
+| `FlowNodeAction` | Content at the end of the header, such as a badge or menu |
+| `FlowNodeContent` | A padded section |
+| `FlowNodeRows`, `FlowNodeRow` | A list of rows. A handle inside a row lines up with it |
+| `FlowNodeFooter` | A row for buttons |
+
+Controls inside `FlowNodeAction` and `FlowNodeFooter` do not drag the node. For controls elsewhere, add the `nodrag` class.

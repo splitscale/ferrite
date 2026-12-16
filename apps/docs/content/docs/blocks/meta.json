@@ -1,4 +1,4 @@
 {
   "title": "Blocks",
-  "pages": ["workflow", "flow-node", "trigger-node", "action-node", "condition-node", "approval-node", "table-node"]
+  "pages": ["react-flow", "flow-node", "flow-handle", "flow-edge"]
 }

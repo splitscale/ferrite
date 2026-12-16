@@ -1,0 +1,45 @@
+---
+title: Flow Edge
+description: A connection between two handles, with an optional label.
+---
+
+import { FlowEdges } from '@/demos/flow-edge';
+
+<ComponentPreview name="flow-edge" className="p-0">
+  <FlowEdges />
+</ComponentPreview>
+
+## Installation
+
+<BlockInstall item="flow-edge" />
+
+## Usage
+
+Wrap `FlowEdge` to make an edge type:
+
+```tsx
+import type { EdgeProps } from '@xyflow/react';
+import { FlowEdge, FlowEdgeLabel } from '@/components/flow-edge';
+
+function RejectedEdge(props: EdgeProps) {
+  return (
+    <FlowEdge {...props} path="smooth" line="dashed" intent="danger">
+      <FlowEdgeLabel>Rejected</FlowEdgeLabel>
+    </FlowEdge>
+  );
+}
+
+const edgeTypes = { rejected: RejectedEdge };
+```
+
+The children appear at the middle of the line. They can be anything, such as a button that removes the edge.
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `path` | `curve`, `straight`, `step`, `smooth` | Shape of the line. Defaults to `curve` |
+| `line` | `solid`, `dashed`, `dotted` | Defaults to `solid` |
+| `intent` | `none`, `primary`, `success`, `warning`, `danger` | Color. Defaults to `none` |
+
+Arrows and animation come from React Flow: set `markerEnd` or `animated` on the edge itself.

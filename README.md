@@ -164,10 +164,10 @@ export function Machines() {
 
 ## Blocks
 
-Blocks are ready-made pieces that you copy into your app with the shadcn CLI and change freely. The first set is for [React Flow](https://reactflow.dev): a themed canvas, plus trigger, action, condition, approval, and table nodes.
+Blocks are ready-made pieces that you copy into your app with the shadcn CLI and change freely. The first set is for [React Flow](https://reactflow.dev): a themed canvas, and composable parts for building your own nodes, handles, and edges.
 
 ```bash
-bun x shadcn@latest add https://splitscale.github.io/ferrite/r/approval-node.json
+bun x shadcn@latest add https://splitscale.github.io/ferrite/r/flow-node.json
 ```
 
 ## Theming
