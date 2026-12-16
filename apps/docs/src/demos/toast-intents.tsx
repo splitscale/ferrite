@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Toaster, useToast } from '@splitscale/ferrite';
+import { Button, useToast } from '@splitscale/ferrite';
 
 const MESSAGES = [
   { intent: 'success', title: 'Pipeline finished', description: 'nightly-etl completed in 12m 40s.' },
@@ -18,7 +18,6 @@ export function ToastIntents() {
           {message.intent}
         </Button>
       ))}
-      <Toaster position="bottom-right" />
     </>
   );
 }

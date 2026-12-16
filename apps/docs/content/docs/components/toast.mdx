@@ -17,14 +17,22 @@ import { ToastAction } from '@/demos/toast-action';
 
 ## Usage
 
+Render one `Toaster` near the root of your app. Every `Toaster` shows every toast, so a second one shows duplicates.
+
 ```tsx
-import { Toaster, useToast } from '@splitscale/ferrite';
+import { Toaster } from '@splitscale/ferrite';
+
+<Toaster position="bottom-right" />
+```
+
+Then show toasts from any client component:
+
+```tsx
+import { useToast } from '@splitscale/ferrite';
 
 const { toast } = useToast();
 
 toast({ title: 'Saved', description: 'Pipeline updated.', intent: 'success' });
-
-<Toaster position="bottom-right" />
 ```
 
 ## Examples
