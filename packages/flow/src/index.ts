@@ -1,5 +1,6 @@
 export * from "@/components/flow-canvas";
 export * from "@/components/flow-edge";
+export * from "@/components/flow-group";
 export * from "@/components/flow-handle";
 export * from "@/components/flow-legend";
 export * from "@/components/flow-node";

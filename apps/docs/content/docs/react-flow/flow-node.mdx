@@ -4,6 +4,8 @@ description: The card and sections that you build nodes from.
 ---
 
 import { FlowNodeParts } from '@/demos/flow-node';
+import { FlowNodeVariants } from '@/demos/flow-node-variants';
+import { FlowNodeColumns } from '@/demos/flow-node-columns';
 
 <ComponentPreview name="flow-node" className="p-0">
   <FlowNodeParts />
@@ -47,6 +49,44 @@ Every part is optional. A node is as wide as its content; set a width with `clas
 | `FlowNodeAction` | Content at the end of the header, such as a badge or menu |
 | `FlowNodeContent` | A padded section |
 | `FlowNodeRows`, `FlowNodeRow` | A list of rows. A handle inside a row lines up with it |
+| `FlowNodeRowIcon`, `FlowNodeRowLabel`, `FlowNodeRowMeta` | A marker, a name and a type, lined up across rows |
 | `FlowNodeFooter` | A row for buttons |
+| `FlowNodeStatus` | Shows `idle`, `running`, `success`, `warning` or `error`. It shows the `status` you pass; it does not track anything |
+| `FlowNodeExpand` | A small button at the `left` or `right` end, for showing what comes before or after |
+| `FlowNodeBadge` | A count or icon on a `corner` of the node |
 
 Controls inside `FlowNodeAction` and `FlowNodeFooter` do not drag the node. For controls elsewhere, add the `nodrag` class.
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `selected` | `boolean` | Outlines the node. Pass it from the node props |
+| `variant` | `default`, `solid`, `placeholder` | `solid` fills the node with its intent color. `placeholder` is a dashed outline |
+| `size` | `default`, `compact` | `compact` is a single line, for dense graphs such as lineage |
+| `intent` | `none`, `primary`, `success`, `warning`, `danger` | The border color, or the fill for `solid` |
+
+## Examples
+
+### Variants, status and badges
+
+Compact solid nodes with expand buttons and a badge, a node with a running status, and a placeholder. Moving dashes come from React Flow: set `animated: true` on the edge.
+
+<ComponentPreview name="flow-node-variants" className="p-0">
+  <FlowNodeVariants />
+</ComponentPreview>
+
+### Property columns
+
+<ComponentPreview name="flow-node-columns" className="p-0">
+  <FlowNodeColumns />
+</ComponentPreview>
+
+```tsx
+<FlowNodeRow>
+  <FlowNodeRowIcon><KeyRound /></FlowNodeRowIcon>
+  <FlowNodeRowLabel>flight_id</FlowNodeRowLabel>
+  <FlowNodeRowMeta>string</FlowNodeRowMeta>
+  <FlowHandle type="source" side="right" id="flight_id" />
+</FlowNodeRow>
+```

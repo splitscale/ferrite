@@ -2655,9 +2655,16 @@
       "name": "flow-node",
       "type": "registry:component",
       "title": "Flow Node",
-      "dependencies": [],
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
       "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/badge.json",
+        "https://splitscale.github.io/ferrite/r/constants-flow.json",
+        "https://splitscale.github.io/ferrite/r/spinner.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-flow.json",
         "https://splitscale.github.io/ferrite/r/utils.json"
       ],
       "files": [
@@ -2687,7 +2694,8 @@
       "type": "registry:lib",
       "title": "Constants Flow",
       "dependencies": [
-        "@xyflow/react@^13.1.0"
+        "@xyflow/react@^13.1.0",
+        "lucide-react@^1.93.0"
       ],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json",
@@ -2954,6 +2962,25 @@
       "files": [
         {
           "path": "registry/ferrite/components/flow-legend.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flow-group",
+      "type": "registry:component",
+      "title": "Flow Group",
+      "dependencies": [
+        "@xyflow/react@^13.1.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/components/flow-group.tsx",
           "type": "registry:component"
         }
       ]

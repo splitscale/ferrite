@@ -4,6 +4,7 @@ description: A connection point that you can place anywhere on a node.
 ---
 
 import { FlowHandles } from '@/demos/flow-handle';
+import { FlowHandleLabels } from '@/demos/flow-handle-labels';
 
 <ComponentPreview name="flow-handle" className="p-0">
   <FlowHandles />
@@ -36,3 +37,17 @@ To let any handle connect to any other, set `connectionMode="loose"` on the canv
 | `style` | `CSSProperties` | Set `left` or `top` to move it along the edge |
 
 It also takes the other props of the React Flow `Handle`, such as `isConnectable`.
+
+## Labels
+
+Put `FlowHandleLabel` inside a handle to name it. The label sits inside the node, next to the handle.
+
+<ComponentPreview name="flow-handle-labels" className="p-0">
+  <FlowHandleLabels />
+</ComponentPreview>
+
+```tsx
+<FlowHandle type="target" side="left" id="image">
+  <FlowHandleLabel>image</FlowHandleLabel>
+</FlowHandle>
+```
