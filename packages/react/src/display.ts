@@ -3,6 +3,7 @@ export * from "@/components/badge";
 export * from "@/components/breadcrumb";
 export * from "@/components/card";
 export * from "@/components/collapsible";
+export * from "@/components/dot-matrix";
 export * from "@/components/empty";
 export * from "@/components/item";
 export * from "@/components/kbd";

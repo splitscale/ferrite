@@ -65,6 +65,19 @@
     }
   }
 
+  --animate-dot-matrix: frte-dot-matrix 1.2s linear infinite;
+
+  @keyframes frte-dot-matrix {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    55%,
+    85% {
+      opacity: 0.15;
+    }
+  }
+
   --animate-cell-flash: frte-cell-flash 900ms ease-out;
 
   @keyframes frte-cell-flash {
