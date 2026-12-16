@@ -7,6 +7,7 @@
     "flow-edge",
     "flow-group",
     "flow-toolbar",
-    "flow-legend"
+    "flow-legend",
+    "flow-minimap"
   ]
 }

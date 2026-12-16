@@ -2758,6 +2758,7 @@
         "@xyflow/react@^13.1.0"
       ],
       "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-flow.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
         "https://splitscale.github.io/ferrite/r/types-flow.json"
       ],
@@ -2981,6 +2982,24 @@
       "files": [
         {
           "path": "registry/ferrite/components/flow-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flow-minimap",
+      "type": "registry:component",
+      "title": "Flow Minimap",
+      "dependencies": [
+        "@xyflow/react@^13.1.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/components/flow-minimap.tsx",
           "type": "registry:component"
         }
       ]

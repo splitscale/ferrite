@@ -22,3 +22,13 @@ export const FLOW_STATUS: Readonly<Record<FlowStatus, StatusMeta>> = {
   warning: { label: "Warning", intent: "warning", icon: TriangleAlert },
   error: { label: "Failed", intent: "danger", icon: CircleX },
 };
+
+export const END_LABEL_DISTANCE_PX = 16;
+export const END_LABEL_SHIFT_PX = 10;
+
+export const POSITION_DIRECTION: Readonly<Record<Position, readonly [number, number]>> = {
+  [Position.Top]: [0, -1],
+  [Position.Right]: [1, 0],
+  [Position.Bottom]: [0, 1],
+  [Position.Left]: [-1, 0],
+};

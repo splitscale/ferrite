@@ -4,7 +4,7 @@ import { BaseEdge, EdgeLabelRenderer, type EdgeProps } from "@xyflow/react";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@splitscale/ferrite";
-import { getEdgeGeometry } from "@/lib/helpers/flow-edge";
+import { getEdgeGeometry, getEndLabelPoint } from "@/lib/helpers/flow-edge";
 import type { FlowPath } from "@/lib/types/flow";
 
 export const flowEdgeVariants = cva("", {
@@ -30,9 +30,32 @@ export type FlowEdgeProps = EdgeProps &
     path?: FlowPath;
     className?: string;
     children?: ReactNode;
+    startLabel?: ReactNode;
+    endLabel?: ReactNode;
   };
 
-export function FlowEdge({ path = "curve", line, intent, className, children, ...edge }: FlowEdgeProps) {
+function FlowEdgeEndLabel({ x, y, children }: { x: number; y: number; children: ReactNode }) {
+  return (
+    <div
+      data-slot="flow-edge-end-label"
+      className="nodrag nopan pointer-events-auto absolute text-2xs font-medium text-fg-muted"
+      style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)` }}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function FlowEdge({
+  path = "curve",
+  line,
+  intent,
+  className,
+  children,
+  startLabel,
+  endLabel,
+  ...edge
+}: FlowEdgeProps) {
   const { id, style, markerStart, markerEnd, interactionWidth } = edge;
   const geometry = getEdgeGeometry({ path, points: edge });
   return (
@@ -46,14 +69,26 @@ export function FlowEdge({ path = "curve", line, intent, className, children, ..
         interactionWidth={interactionWidth}
         className={cn(flowEdgeVariants({ line, intent }), className)}
       />
-      {children ? (
+      {children || startLabel || endLabel ? (
         <EdgeLabelRenderer>
-          <div
-            className="nodrag nopan pointer-events-auto absolute"
-            style={{ transform: `translate(-50%, -50%) translate(${geometry.labelX}px, ${geometry.labelY}px)` }}
-          >
-            {children}
-          </div>
+          {children ? (
+            <div
+              className="nodrag nopan pointer-events-auto absolute"
+              style={{ transform: `translate(-50%, -50%) translate(${geometry.labelX}px, ${geometry.labelY}px)` }}
+            >
+              {children}
+            </div>
+          ) : null}
+          {startLabel ? (
+            <FlowEdgeEndLabel {...getEndLabelPoint({ x: edge.sourceX, y: edge.sourceY, position: edge.sourcePosition })}>
+              {startLabel}
+            </FlowEdgeEndLabel>
+          ) : null}
+          {endLabel ? (
+            <FlowEdgeEndLabel {...getEndLabelPoint({ x: edge.targetX, y: edge.targetY, position: edge.targetPosition })}>
+              {endLabel}
+            </FlowEdgeEndLabel>
+          ) : null}
         </EdgeLabelRenderer>
       ) : null}
     </>

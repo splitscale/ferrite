@@ -4,6 +4,7 @@ description: A connection between two handles, with an optional label.
 ---
 
 import { FlowEdges } from '@/demos/flow-edge';
+import { FlowEdgeEnds } from '@/demos/flow-edge-ends';
 
 <ComponentPreview name="flow-edge" className="p-0">
   <FlowEdges />
@@ -41,5 +42,20 @@ The children appear at the middle of the line. They can be anything, such as a b
 | `path` | `curve`, `straight`, `step`, `smooth` | Shape of the line. Defaults to `curve` |
 | `line` | `solid`, `dashed`, `dotted` | Defaults to `solid` |
 | `intent` | `none`, `primary`, `success`, `warning`, `danger` | Color. Defaults to `none` |
+| `startLabel`, `endLabel` | `ReactNode` | Text next to each end, such as `1` and `many` |
 
 Arrows and animation come from React Flow: set `markerEnd` or `animated` on the edge itself.
+
+## Labels at each end
+
+Use `startLabel` and `endLabel` to show how many items are on each side of a link, as in an ontology.
+
+<ComponentPreview name="flow-edge-ends" className="p-0">
+  <FlowEdgeEnds />
+</ComponentPreview>
+
+```tsx
+<FlowEdge {...props} path="smooth" startLabel="1" endLabel="many">
+  <FlowEdgeLabel>has floors</FlowEdgeLabel>
+</FlowEdge>
+```
