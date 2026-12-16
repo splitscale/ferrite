@@ -17,41 +17,455 @@
       "docs": "Import styles/ferrite.css in your global CSS right after @import \"tailwindcss\";"
     },
     {
-      "name": "breadcrumb",
+      "name": "field",
       "type": "registry:ui",
-      "title": "Breadcrumb",
+      "title": "Field",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "lucide-react@^1.93.0"
+        "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/label.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
         "https://splitscale.github.io/ferrite/r/utils.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/breadcrumb.tsx",
+          "path": "registry/ferrite/ui/field.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "command",
+      "name": "textarea",
       "type": "registry:ui",
-      "title": "Command",
+      "title": "Textarea",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "lucide-react@^1.93.0"
+        "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/kbd.json",
-        "https://splitscale.github.io/ferrite/r/popup-styles.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
         "https://splitscale.github.io/ferrite/r/utils.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/command.tsx",
+          "path": "registry/ferrite/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/separator.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/input.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/button.json",
+        "https://splitscale.github.io/ferrite/r/input.json",
+        "https://splitscale.github.io/ferrite/r/textarea.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/props.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navbar",
+      "type": "registry:ui",
+      "title": "Navbar",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/navbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/props.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "dependencies": [
+        "lucide-react@^1.93.0",
+        "react-day-picker@^10.0.3"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/button.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "dependencies": [
+        "date-fns@^4.4.0",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/calendar.json",
+        "https://splitscale.github.io/ferrite/r/helpers-date.json",
+        "https://splitscale.github.io/ferrite/r/input-group.json",
+        "https://splitscale.github.io/ferrite/r/popover.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-date.json",
+        "https://splitscale.github.io/ferrite/r/use-synced-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "editable",
+      "type": "registry:ui",
+      "title": "Editable",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/contexts-editable.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/use-editable.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/editable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hotkeys",
+      "type": "registry:ui",
+      "title": "Hotkeys",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/contexts-hotkeys.json",
+        "https://splitscale.github.io/ferrite/r/dialog.json",
+        "https://splitscale.github.io/ferrite/r/helpers-hotkeys.json",
+        "https://splitscale.github.io/ferrite/r/kbd.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-hotkeys.json",
+        "https://splitscale.github.io/ferrite/r/use-hotkeys-context.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/hotkeys.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "overflow-list",
+      "type": "registry:ui",
+      "title": "Overflow List",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-overflow-list.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/overflow-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "panel-stack",
+      "type": "registry:ui",
+      "title": "Panel Stack",
+      "dependencies": [
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-panel-stack.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-panel-stack.json",
+        "https://splitscale.github.io/ferrite/r/use-panel-stack.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/panel-stack.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tags-input",
+      "type": "registry:ui",
+      "title": "Tags Input",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/contexts-tags-input.json",
+        "https://splitscale.github.io/ferrite/r/helpers-tags-input.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/use-tags-input.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/tags-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time Picker",
+      "dependencies": [
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-time.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-time.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timezone-select",
+      "type": "registry:ui",
+      "title": "Timezone Select",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/combobox.json",
+        "https://splitscale.github.io/ferrite/r/helpers-timezone.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-timezone.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/timezone-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "dependencies": [
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/contexts-tree.json",
+        "https://splitscale.github.io/ferrite/r/helpers-tree.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/use-tree-item.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/tree.tsx",
           "type": "registry:ui"
         }
       ]
@@ -79,6 +493,63 @@
       ]
     },
     {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -99,12 +570,12 @@
       ]
     },
     {
-      "name": "progress",
+      "name": "checkbox",
       "type": "registry:ui",
-      "title": "Progress",
+      "title": "Checkbox",
       "dependencies": [
         "@base-ui/react@^1.9.0",
-        "class-variance-authority@^0.7.1"
+        "lucide-react@^1.93.0"
       ],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json",
@@ -112,7 +583,25 @@
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/progress.tsx",
+          "path": "registry/ferrite/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/collapsible.tsx",
           "type": "registry:ui"
         }
       ]
@@ -139,20 +628,22 @@
       ]
     },
     {
-      "name": "checkbox",
+      "name": "command",
       "type": "registry:ui",
-      "title": "Checkbox",
+      "title": "Command",
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "lucide-react@^1.93.0"
       ],
       "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/kbd.json",
+        "https://splitscale.github.io/ferrite/r/popup-styles.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
         "https://splitscale.github.io/ferrite/r/utils.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/checkbox.tsx",
+          "path": "registry/ferrite/ui/command.tsx",
           "type": "registry:ui"
         }
       ]
@@ -181,9 +672,53 @@
       ]
     },
     {
-      "name": "button-group",
+      "name": "dialog",
       "type": "registry:ui",
-      "title": "Button Group",
+      "title": "Dialog",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/popup-styles.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/contexts-menu-group.json",
+        "https://splitscale.github.io/ferrite/r/popup-styles.json",
+        "https://splitscale.github.io/ferrite/r/props.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/use-is-in-menu-group.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "class-variance-authority@^0.7.1"
@@ -194,7 +729,28 @@
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/button-group.tsx",
+          "path": "registry/ferrite/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/input-group.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/number-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -214,6 +770,64 @@
       "files": [
         {
           "path": "registry/ferrite/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/popup-styles.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -259,24 +873,58 @@
       ]
     },
     {
-      "name": "toast",
+      "name": "slider",
       "type": "registry:ui",
-      "title": "Toast",
+      "title": "Slider",
       "dependencies": [
         "@base-ui/react@^1.9.0",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.93.0"
+        "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/helpers-toast.json",
-        "https://splitscale.github.io/ferrite/r/props.json",
+        "https://splitscale.github.io/ferrite/r/helpers-slider.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-toast.json",
         "https://splitscale.github.io/ferrite/r/utils.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/toast.tsx",
+          "path": "registry/ferrite/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/tabs.tsx",
           "type": "registry:ui"
         }
       ]
@@ -323,183 +971,6 @@
       ]
     },
     {
-      "name": "collapsible",
-      "type": "registry:ui",
-      "title": "Collapsible",
-      "dependencies": [
-        "@base-ui/react@^1.9.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/collapsible.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "dropdown-menu",
-      "type": "registry:ui",
-      "title": "Dropdown Menu",
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/contexts-menu-group.json",
-        "https://splitscale.github.io/ferrite/r/popup-styles.json",
-        "https://splitscale.github.io/ferrite/r/props.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/use-is-in-menu-group.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/dropdown-menu.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "tabs",
-      "type": "registry:ui",
-      "title": "Tabs",
-      "dependencies": [
-        "@base-ui/react@^1.9.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/tabs.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "input",
-      "type": "registry:ui",
-      "title": "Input",
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/input.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "radio-group",
-      "type": "registry:ui",
-      "title": "Radio Group",
-      "dependencies": [
-        "@base-ui/react@^1.9.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/radio-group.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "number-field",
-      "type": "registry:ui",
-      "title": "Number Field",
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/input-group.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/number-field.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "select",
-      "type": "registry:ui",
-      "title": "Select",
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/popup-styles.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/select.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "switch",
-      "type": "registry:ui",
-      "title": "Switch",
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/switch.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "slider",
-      "type": "registry:ui",
-      "title": "Slider",
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/helpers-slider.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/slider.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
@@ -519,608 +990,56 @@
       ]
     },
     {
-      "name": "badge",
+      "name": "toast",
       "type": "registry:ui",
-      "title": "Badge",
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/badge.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "dialog",
-      "type": "registry:ui",
-      "title": "Dialog",
+      "title": "Toast",
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.93.0"
       ],
       "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/popup-styles.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/dialog.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "tree",
-      "type": "registry:ui",
-      "title": "Tree",
-      "dependencies": [
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/contexts-tree.json",
-        "https://splitscale.github.io/ferrite/r/helpers-tree.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/use-tree-item.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/tree.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "timezone-select",
-      "type": "registry:ui",
-      "title": "Timezone Select",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/combobox.json",
-        "https://splitscale.github.io/ferrite/r/helpers-timezone.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-timezone.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/timezone-select.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "time-picker",
-      "type": "registry:ui",
-      "title": "Time Picker",
-      "dependencies": [
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/helpers-time.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-time.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/time-picker.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "textarea",
-      "type": "registry:ui",
-      "title": "Textarea",
-      "dependencies": [
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/textarea.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "tags-input",
-      "type": "registry:ui",
-      "title": "Tags Input",
-      "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/contexts-tags-input.json",
-        "https://splitscale.github.io/ferrite/r/helpers-tags-input.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/use-tags-input.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/tags-input.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "table",
-      "type": "registry:ui",
-      "title": "Table",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/table.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "spinner",
-      "type": "registry:ui",
-      "title": "Spinner",
-      "dependencies": [
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-toast.json",
         "https://splitscale.github.io/ferrite/r/props.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-toast.json",
         "https://splitscale.github.io/ferrite/r/utils.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/spinner.tsx",
+          "path": "registry/ferrite/ui/toast.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "skeleton",
-      "type": "registry:ui",
-      "title": "Skeleton",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/skeleton.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "panel-stack",
-      "type": "registry:ui",
-      "title": "Panel Stack",
-      "dependencies": [
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/helpers-panel-stack.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-panel-stack.json",
-        "https://splitscale.github.io/ferrite/r/use-panel-stack.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/panel-stack.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "overflow-list",
-      "type": "registry:ui",
-      "title": "Overflow List",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/helpers-overflow-list.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/overflow-list.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "navbar",
-      "type": "registry:ui",
-      "title": "Navbar",
-      "dependencies": [
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/navbar.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "native-select",
-      "type": "registry:ui",
-      "title": "Native Select",
-      "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/input.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/native-select.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "label",
-      "type": "registry:ui",
-      "title": "Label",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/label.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "kbd",
-      "type": "registry:ui",
-      "title": "Kbd",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/kbd.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "item",
-      "type": "registry:ui",
-      "title": "Item",
-      "dependencies": [
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/separator.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/item.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "input-group",
-      "type": "registry:ui",
-      "title": "Input Group",
-      "dependencies": [
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/button.json",
-        "https://splitscale.github.io/ferrite/r/input.json",
-        "https://splitscale.github.io/ferrite/r/textarea.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/input-group.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "hotkeys",
-      "type": "registry:ui",
-      "title": "Hotkeys",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/contexts-hotkeys.json",
-        "https://splitscale.github.io/ferrite/r/dialog.json",
-        "https://splitscale.github.io/ferrite/r/helpers-hotkeys.json",
-        "https://splitscale.github.io/ferrite/r/kbd.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-hotkeys.json",
-        "https://splitscale.github.io/ferrite/r/use-hotkeys-context.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/hotkeys.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "field",
-      "type": "registry:ui",
-      "title": "Field",
-      "dependencies": [
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/label.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/field.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "empty",
-      "type": "registry:ui",
-      "title": "Empty",
-      "dependencies": [
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/empty.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "editable",
-      "type": "registry:ui",
-      "title": "Editable",
+      "name": "use-editable",
+      "type": "registry:hook",
+      "title": "Use Editable",
       "dependencies": [],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/contexts-editable.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/use-editable.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/editable.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "date-picker",
-      "type": "registry:ui",
-      "title": "Date Picker",
-      "dependencies": [
-        "date-fns@^4.4.0",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/calendar.json",
-        "https://splitscale.github.io/ferrite/r/helpers-date.json",
-        "https://splitscale.github.io/ferrite/r/input-group.json",
-        "https://splitscale.github.io/ferrite/r/popover.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-date.json",
-        "https://splitscale.github.io/ferrite/r/use-synced-text.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/date-picker.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "card",
-      "type": "registry:ui",
-      "title": "Card",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/card.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "calendar",
-      "type": "registry:ui",
-      "title": "Calendar",
-      "dependencies": [
-        "lucide-react@^1.93.0",
-        "react-day-picker@^10.0.3"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/button.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/calendar.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "alert",
-      "type": "registry:ui",
-      "title": "Alert",
-      "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/props.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/utils.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/alert.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "use-tree-item",
-      "type": "registry:hook",
-      "title": "Use Tree Item",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/contexts-tree.json",
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/hooks/use-tree-item.ts",
+          "path": "registry/ferrite/hooks/use-editable.ts",
           "type": "registry:hook"
         }
       ]
     },
     {
-      "name": "use-toggle-group",
+      "name": "use-hotkeys-context",
       "type": "registry:hook",
-      "title": "Use Toggle Group",
+      "title": "Use Hotkeys Context",
       "dependencies": [],
       "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/contexts-toggle-group.json",
+        "https://splitscale.github.io/ferrite/r/contexts-hotkeys.json",
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/hooks/use-toggle-group.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "use-toast",
-      "type": "registry:hook",
-      "title": "Use Toast",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/helpers-toast.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-toast.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/hooks/use-toast.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "use-tags-input",
-      "type": "registry:hook",
-      "title": "Use Tags Input",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/contexts-tags-input.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/hooks/use-tags-input.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "use-synced-text",
-      "type": "registry:hook",
-      "title": "Use Synced Text",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/hooks/use-synced-text.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "use-panel-stack",
-      "type": "registry:hook",
-      "title": "Use Panel Stack",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/helpers-panel-stack.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-panel-stack.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/hooks/use-panel-stack.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "use-is-in-menu-group",
-      "type": "registry:hook",
-      "title": "Use Is In Menu Group",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/contexts-menu-group.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/hooks/use-is-in-menu-group.ts",
+          "path": "registry/ferrite/hooks/use-hotkeys-context.ts",
           "type": "registry:hook"
         }
       ]
@@ -1144,34 +1063,130 @@
       ]
     },
     {
-      "name": "use-hotkeys-context",
+      "name": "use-panel-stack",
       "type": "registry:hook",
-      "title": "Use Hotkeys Context",
+      "title": "Use Panel Stack",
       "dependencies": [],
       "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/contexts-hotkeys.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json"
+        "https://splitscale.github.io/ferrite/r/helpers-panel-stack.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-panel-stack.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/hooks/use-hotkeys-context.ts",
+          "path": "registry/ferrite/hooks/use-panel-stack.ts",
           "type": "registry:hook"
         }
       ]
     },
     {
-      "name": "use-editable",
+      "name": "use-synced-text",
       "type": "registry:hook",
-      "title": "Use Editable",
+      "title": "Use Synced Text",
       "dependencies": [],
       "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/contexts-editable.json",
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/hooks/use-editable.ts",
+          "path": "registry/ferrite/hooks/use-synced-text.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-tags-input",
+      "type": "registry:hook",
+      "title": "Use Tags Input",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/contexts-tags-input.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-tags-input.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-toggle-group",
+      "type": "registry:hook",
+      "title": "Use Toggle Group",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/contexts-toggle-group.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-toggle-group.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-tree-item",
+      "type": "registry:hook",
+      "title": "Use Tree Item",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/contexts-tree.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-tree-item.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-is-in-menu-group",
+      "type": "registry:hook",
+      "title": "Use Is In Menu Group",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/contexts-menu-group.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-is-in-menu-group.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-toast",
+      "type": "registry:hook",
+      "title": "Use Toast",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-toast.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-toast.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-toast.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "props",
+      "type": "registry:lib",
+      "title": "Props",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/props.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -1194,21 +1209,6 @@
       ]
     },
     {
-      "name": "props",
-      "type": "registry:lib",
-      "title": "Props",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/props.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
       "name": "popup-styles",
       "type": "registry:lib",
       "title": "Popup Styles",
@@ -1226,16 +1226,207 @@
       ]
     },
     {
-      "name": "contexts-tree",
+      "name": "helpers-date",
       "type": "registry:lib",
-      "title": "Contexts Tree",
+      "title": "Helpers Date",
+      "dependencies": [
+        "date-fns@^4.4.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-date.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/date.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-time",
+      "type": "registry:lib",
+      "title": "Helpers Time",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-time.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/time.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-timezone",
+      "type": "registry:lib",
+      "title": "Helpers Timezone",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-timezone.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/timezone.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-tags-input",
+      "type": "registry:lib",
+      "title": "Helpers Tags Input",
       "dependencies": [],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/contexts/tree.ts",
+          "path": "registry/ferrite/lib/helpers/tags-input.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-tree",
+      "type": "registry:lib",
+      "title": "Helpers Tree",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/tree.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-slider",
+      "type": "registry:lib",
+      "title": "Helpers Slider",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/slider.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-overflow-list",
+      "type": "registry:lib",
+      "title": "Helpers Overflow List",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/overflow-list.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-panel-stack",
+      "type": "registry:lib",
+      "title": "Helpers Panel Stack",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-panel-stack.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/panel-stack.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-hotkeys",
+      "type": "registry:lib",
+      "title": "Helpers Hotkeys",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-hotkeys.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/hotkeys.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-toast",
+      "type": "registry:lib",
+      "title": "Helpers Toast",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-toast.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/toast.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "contexts-editable",
+      "type": "registry:lib",
+      "title": "Contexts Editable",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/contexts/editable.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "contexts-hotkeys",
+      "type": "registry:lib",
+      "title": "Contexts Hotkeys",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-hotkeys.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/contexts/hotkeys.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "contexts-tags-input",
+      "type": "registry:lib",
+      "title": "Contexts Tags Input",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/contexts/tags-input.ts",
           "type": "registry:lib"
         }
       ]
@@ -1259,16 +1450,16 @@
       ]
     },
     {
-      "name": "contexts-tags-input",
+      "name": "contexts-tree",
       "type": "registry:lib",
-      "title": "Contexts Tags Input",
+      "title": "Contexts Tree",
       "dependencies": [],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/contexts/tags-input.ts",
+          "path": "registry/ferrite/lib/contexts/tree.ts",
           "type": "registry:lib"
         }
       ]
@@ -1289,63 +1480,16 @@
       ]
     },
     {
-      "name": "contexts-hotkeys",
+      "name": "types-date",
       "type": "registry:lib",
-      "title": "Contexts Hotkeys",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-hotkeys.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/contexts/hotkeys.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "contexts-editable",
-      "type": "registry:lib",
-      "title": "Contexts Editable",
+      "title": "Types Date",
       "dependencies": [],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/contexts/editable.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "types-toast",
-      "type": "registry:lib",
-      "title": "Types Toast",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/props.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/types/toast.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "types-timezone",
-      "type": "registry:lib",
-      "title": "Types Timezone",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/types/timezone.ts",
+          "path": "registry/ferrite/lib/types/date.ts",
           "type": "registry:lib"
         }
       ]
@@ -1361,6 +1505,21 @@
       "files": [
         {
           "path": "registry/ferrite/lib/types/time.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-timezone",
+      "type": "registry:lib",
+      "title": "Types Timezone",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/timezone.ts",
           "type": "registry:lib"
         }
       ]
@@ -1396,177 +1555,71 @@
       ]
     },
     {
-      "name": "types-date",
+      "name": "types-toast",
       "type": "registry:lib",
-      "title": "Types Date",
+      "title": "Types Toast",
       "dependencies": [],
       "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/props.json",
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/types/date.ts",
+          "path": "registry/ferrite/lib/types/toast.ts",
           "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "helpers-toast",
-      "type": "registry:lib",
-      "title": "Helpers Toast",
-      "dependencies": [
-        "@base-ui/react@^1.9.0"
-      ],
+      "name": "data-grid-bar-chart",
+      "type": "registry:ui",
+      "title": "Data Grid Bar Chart",
+      "dependencies": [],
       "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-bar-chart.json",
+        "https://splitscale.github.io/ferrite/r/helpers-bar-chart.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-toast.json"
+        "https://splitscale.github.io/ferrite/r/types-bar-chart.json",
+        "https://splitscale.github.io/ferrite/r/use-bar-chart-canvas.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/helpers/toast.ts",
-          "type": "registry:lib"
+          "path": "registry/ferrite/ui/data-grid-bar-chart.tsx",
+          "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "helpers-tree",
-      "type": "registry:lib",
-      "title": "Helpers Tree",
+      "name": "data-grid-json-cell",
+      "type": "registry:ui",
+      "title": "Data Grid Json Cell",
       "dependencies": [],
       "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/helpers/tree.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "helpers-timezone",
-      "type": "registry:lib",
-      "title": "Helpers Timezone",
-      "dependencies": [],
-      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-format.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-timezone.json"
+        "https://splitscale.github.io/ferrite/r/use-is-truncated.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/helpers/timezone.ts",
-          "type": "registry:lib"
+          "path": "registry/ferrite/ui/data-grid-json-cell.tsx",
+          "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "helpers-time",
-      "type": "registry:lib",
-      "title": "Helpers Time",
+      "name": "data-grid-truncated-cell",
+      "type": "registry:ui",
+      "title": "Data Grid Truncated Cell",
       "dependencies": [],
       "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-format.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-time.json"
+        "https://splitscale.github.io/ferrite/r/use-is-truncated.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/helpers/time.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "helpers-tags-input",
-      "type": "registry:lib",
-      "title": "Helpers Tags Input",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/helpers/tags-input.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "helpers-slider",
-      "type": "registry:lib",
-      "title": "Helpers Slider",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/helpers/slider.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "helpers-panel-stack",
-      "type": "registry:lib",
-      "title": "Helpers Panel Stack",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-panel-stack.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/helpers/panel-stack.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "helpers-overflow-list",
-      "type": "registry:lib",
-      "title": "Helpers Overflow List",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/helpers/overflow-list.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "helpers-hotkeys",
-      "type": "registry:lib",
-      "title": "Helpers Hotkeys",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-hotkeys.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/helpers/hotkeys.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "helpers-date",
-      "type": "registry:lib",
-      "title": "Helpers Date",
-      "dependencies": [
-        "date-fns@^4.4.0"
-      ],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-date.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/helpers/date.ts",
-          "type": "registry:lib"
+          "path": "registry/ferrite/ui/data-grid-truncated-cell.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1605,170 +1658,20 @@
       ]
     },
     {
-      "name": "data-grid-truncated-cell",
+      "name": "canvas-grid",
       "type": "registry:ui",
-      "title": "Data Grid Truncated Cell",
+      "title": "Canvas Grid",
       "dependencies": [],
       "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/helpers-format.json",
+        "https://splitscale.github.io/ferrite/r/constants-canvas-grid.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/use-is-truncated.json"
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid.json",
+        "https://splitscale.github.io/ferrite/r/use-canvas-grid-engine.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/data-grid-truncated-cell.tsx",
+          "path": "registry/ferrite/ui/canvas-grid.tsx",
           "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "data-grid-json-cell",
-      "type": "registry:ui",
-      "title": "Data Grid Json Cell",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/helpers-format.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/use-is-truncated.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/data-grid-json-cell.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "data-grid-bar-chart",
-      "type": "registry:ui",
-      "title": "Data Grid Bar Chart",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/constants-bar-chart.json",
-        "https://splitscale.github.io/ferrite/r/helpers-bar-chart.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-bar-chart.json",
-        "https://splitscale.github.io/ferrite/r/use-bar-chart-canvas.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/data-grid-bar-chart.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "use-visible-range",
-      "type": "registry:hook",
-      "title": "Use Visible Range",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-visible-range.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/hooks/use-visible-range.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "use-row-id-at",
-      "type": "registry:hook",
-      "title": "Use Row Id At",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/cell-store.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-cell-store.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/hooks/use-row-id-at.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "use-render-count",
-      "type": "registry:hook",
-      "title": "Use Render Count",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/hooks/use-render-count.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "use-lazy-window",
-      "type": "registry:hook",
-      "title": "Use Lazy Window",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/cell-store.json",
-        "https://splitscale.github.io/ferrite/r/helpers-error.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-lazy-window.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/hooks/use-lazy-window.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "use-is-truncated",
-      "type": "registry:hook",
-      "title": "Use Is Truncated",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/hooks/use-is-truncated.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "use-cell-value",
-      "type": "registry:hook",
-      "title": "Use Cell Value",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/cell-store.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-cell-store.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/hooks/use-cell-value.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "use-cell-flash",
-      "type": "registry:hook",
-      "title": "Use Cell Flash",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/helpers-cell-flash.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-cell-flash.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/hooks/use-cell-flash.ts",
-          "type": "registry:hook"
         }
       ]
     },
@@ -1792,65 +1695,164 @@
       ]
     },
     {
-      "name": "cell-store",
-      "type": "registry:lib",
-      "title": "Cell Store",
+      "name": "use-cell-flash",
+      "type": "registry:hook",
+      "title": "Use Cell Flash",
       "dependencies": [],
       "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-cell-flash.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-cell-flash.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-cell-flash.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-cell-value",
+      "type": "registry:hook",
+      "title": "Use Cell Value",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/cell-store.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
         "https://splitscale.github.io/ferrite/r/types-cell-store.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/cell-store.ts",
-          "type": "registry:lib"
+          "path": "registry/ferrite/hooks/use-cell-value.ts",
+          "type": "registry:hook"
         }
       ]
     },
     {
-      "name": "constants-data-grid",
-      "type": "registry:lib",
-      "title": "Constants Data Grid",
+      "name": "use-is-truncated",
+      "type": "registry:hook",
+      "title": "Use Is Truncated",
       "dependencies": [],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/constants/data-grid.ts",
-          "type": "registry:lib"
+          "path": "registry/ferrite/hooks/use-is-truncated.ts",
+          "type": "registry:hook"
         }
       ]
     },
     {
-      "name": "constants-bar-chart",
-      "type": "registry:lib",
-      "title": "Constants Bar Chart",
+      "name": "use-lazy-window",
+      "type": "registry:hook",
+      "title": "Use Lazy Window",
       "dependencies": [],
       "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/cell-store.json",
+        "https://splitscale.github.io/ferrite/r/helpers-error.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-bar-chart.json"
+        "https://splitscale.github.io/ferrite/r/types-lazy-window.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/constants/bar-chart.ts",
-          "type": "registry:lib"
+          "path": "registry/ferrite/hooks/use-lazy-window.ts",
+          "type": "registry:hook"
         }
       ]
     },
     {
-      "name": "helpers-selection",
-      "type": "registry:lib",
-      "title": "Helpers Selection",
+      "name": "use-render-count",
+      "type": "registry:hook",
+      "title": "Use Render Count",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-render-count.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-row-id-at",
+      "type": "registry:hook",
+      "title": "Use Row Id At",
       "dependencies": [],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/cell-store.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-selection.json"
+        "https://splitscale.github.io/ferrite/r/types-cell-store.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/helpers/selection.ts",
+          "path": "registry/ferrite/hooks/use-row-id-at.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-visible-range",
+      "type": "registry:hook",
+      "title": "Use Visible Range",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-visible-range.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-visible-range.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-canvas-grid-engine",
+      "type": "registry:hook",
+      "title": "Use Canvas Grid Engine",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/canvas-grid-engine.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid.json",
+        "https://splitscale.github.io/ferrite/r/use-latest-ref.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-canvas-grid-engine.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-latest-ref",
+      "type": "registry:hook",
+      "title": "Use Latest Ref",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-latest-ref.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "helpers-error",
+      "type": "registry:lib",
+      "title": "Helpers Error",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/error.ts",
           "type": "registry:lib"
         }
       ]
@@ -1867,6 +1869,21 @@
       "files": [
         {
           "path": "registry/ferrite/lib/helpers/region.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-keyboard",
+      "type": "registry:lib",
+      "title": "Helpers Keyboard",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/keyboard.ts",
           "type": "registry:lib"
         }
       ]
@@ -1889,62 +1906,18 @@
       ]
     },
     {
-      "name": "helpers-keyboard",
+      "name": "helpers-bar-chart-colors",
       "type": "registry:lib",
-      "title": "Helpers Keyboard",
+      "title": "Helpers Bar Chart Colors",
       "dependencies": [],
       "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/helpers/keyboard.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "helpers-format",
-      "type": "registry:lib",
-      "title": "Helpers Format",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/helpers/format.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "helpers-error",
-      "type": "registry:lib",
-      "title": "Helpers Error",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/helpers/error.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "helpers-cell-flash",
-      "type": "registry:lib",
-      "title": "Helpers Cell Flash",
-      "dependencies": [],
-      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-bar-chart.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-cell-flash.json"
+        "https://splitscale.github.io/ferrite/r/types-bar-chart.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/helpers/cell-flash.ts",
+          "path": "registry/ferrite/lib/helpers/bar-chart-colors.ts",
           "type": "registry:lib"
         }
       ]
@@ -1967,63 +1940,333 @@
       ]
     },
     {
-      "name": "helpers-bar-chart-colors",
+      "name": "helpers-cell-flash",
       "type": "registry:lib",
-      "title": "Helpers Bar Chart Colors",
+      "title": "Helpers Cell Flash",
       "dependencies": [],
       "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/constants-bar-chart.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-bar-chart.json"
+        "https://splitscale.github.io/ferrite/r/types-cell-flash.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/helpers/bar-chart-colors.ts",
+          "path": "registry/ferrite/lib/helpers/cell-flash.ts",
           "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "types-visible-range",
+      "name": "helpers-format",
       "type": "registry:lib",
-      "title": "Types Visible Range",
+      "title": "Helpers Format",
       "dependencies": [],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/types/visible-range.ts",
+          "path": "registry/ferrite/lib/helpers/format.ts",
           "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "types-selection",
+      "name": "helpers-selection",
       "type": "registry:lib",
-      "title": "Types Selection",
+      "title": "Helpers Selection",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/cell-store.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-selection.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/selection.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-canvas-grid-checkbox",
+      "type": "registry:lib",
+      "title": "Helpers Canvas Grid Checkbox",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-canvas-grid.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid-engine.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/canvas-grid-checkbox.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-canvas-grid-copy",
+      "type": "registry:lib",
+      "title": "Helpers Canvas Grid Copy",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-canvas-grid.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid-engine.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/canvas-grid-copy.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-canvas-grid-draw",
+      "type": "registry:lib",
+      "title": "Helpers Canvas Grid Draw",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-canvas-grid.json",
+        "https://splitscale.github.io/ferrite/r/helpers-canvas-grid-checkbox.json",
+        "https://splitscale.github.io/ferrite/r/helpers-canvas-grid-geometry.json",
+        "https://splitscale.github.io/ferrite/r/helpers-canvas-grid-region.json",
+        "https://splitscale.github.io/ferrite/r/helpers-canvas-grid-text.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid-engine.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/canvas-grid-draw.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-canvas-grid-geometry",
+      "type": "registry:lib",
+      "title": "Helpers Canvas Grid Geometry",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-canvas-grid.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid-engine.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/canvas-grid-geometry.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-canvas-grid-hit-test",
+      "type": "registry:lib",
+      "title": "Helpers Canvas Grid Hit Test",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid-engine.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/canvas-grid-hit-test.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-canvas-grid-keyboard",
+      "type": "registry:lib",
+      "title": "Helpers Canvas Grid Keyboard",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid-engine.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/canvas-grid-keyboard.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-canvas-grid-region",
+      "type": "registry:lib",
+      "title": "Helpers Canvas Grid Region",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid-engine.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/canvas-grid-region.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-canvas-grid-selection",
+      "type": "registry:lib",
+      "title": "Helpers Canvas Grid Selection",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid-engine.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/canvas-grid-selection.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-canvas-grid-stats",
+      "type": "registry:lib",
+      "title": "Helpers Canvas Grid Stats",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-canvas-grid.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid-engine.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/canvas-grid-stats.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-canvas-grid-text",
+      "type": "registry:lib",
+      "title": "Helpers Canvas Grid Text",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-canvas-grid.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid-engine.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/canvas-grid-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-canvas-grid-theme",
+      "type": "registry:lib",
+      "title": "Helpers Canvas Grid Theme",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-canvas-grid.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid-engine.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/canvas-grid-theme.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "cell-store",
+      "type": "registry:lib",
+      "title": "Cell Store",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-cell-store.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/cell-store.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "canvas-grid-engine",
+      "type": "registry:lib",
+      "title": "Canvas Grid Engine",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-canvas-grid.json",
+        "https://splitscale.github.io/ferrite/r/helpers-bar-chart-colors.json",
+        "https://splitscale.github.io/ferrite/r/helpers-canvas-grid-copy.json",
+        "https://splitscale.github.io/ferrite/r/helpers-canvas-grid-draw.json",
+        "https://splitscale.github.io/ferrite/r/helpers-canvas-grid-geometry.json",
+        "https://splitscale.github.io/ferrite/r/helpers-canvas-grid-hit-test.json",
+        "https://splitscale.github.io/ferrite/r/helpers-canvas-grid-keyboard.json",
+        "https://splitscale.github.io/ferrite/r/helpers-canvas-grid-region.json",
+        "https://splitscale.github.io/ferrite/r/helpers-canvas-grid-selection.json",
+        "https://splitscale.github.io/ferrite/r/helpers-canvas-grid-stats.json",
+        "https://splitscale.github.io/ferrite/r/helpers-canvas-grid-theme.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid-engine.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/canvas-grid-engine.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "canvas-grid-store",
+      "type": "registry:lib",
+      "title": "Canvas Grid Store",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-canvas-grid.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/canvas-grid-store.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "canvas-painters",
+      "type": "registry:lib",
+      "title": "Canvas Painters",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-canvas-grid.json",
+        "https://splitscale.github.io/ferrite/r/helpers-canvas-grid-text.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-painters.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/canvas-painters.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-cell-store",
+      "type": "registry:lib",
+      "title": "Types Cell Store",
       "dependencies": [],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/types/selection.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "types-region",
-      "type": "registry:lib",
-      "title": "Types Region",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/types/region.ts",
+          "path": "registry/ferrite/lib/types/cell-store.ts",
           "type": "registry:lib"
         }
       ]
@@ -2040,6 +2283,21 @@
       "files": [
         {
           "path": "registry/ferrite/lib/types/lazy-window.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-region",
+      "type": "registry:lib",
+      "title": "Types Region",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/region.ts",
           "type": "registry:lib"
         }
       ]
@@ -2076,16 +2334,16 @@
       ]
     },
     {
-      "name": "types-cell-store",
+      "name": "types-bar-chart",
       "type": "registry:lib",
-      "title": "Types Cell Store",
+      "title": "Types Bar Chart",
       "dependencies": [],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/types/cell-store.ts",
+          "path": "registry/ferrite/lib/types/bar-chart.ts",
           "type": "registry:lib"
         }
       ]
@@ -2106,16 +2364,125 @@
       ]
     },
     {
-      "name": "types-bar-chart",
+      "name": "types-selection",
       "type": "registry:lib",
-      "title": "Types Bar Chart",
+      "title": "Types Selection",
       "dependencies": [],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/types/bar-chart.ts",
+          "path": "registry/ferrite/lib/types/selection.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-visible-range",
+      "type": "registry:lib",
+      "title": "Types Visible Range",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/visible-range.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-canvas-grid-engine",
+      "type": "registry:lib",
+      "title": "Types Canvas Grid Engine",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/canvas-grid-engine.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-canvas-grid",
+      "type": "registry:lib",
+      "title": "Types Canvas Grid",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/canvas-grid.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-canvas-painters",
+      "type": "registry:lib",
+      "title": "Types Canvas Painters",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/canvas-painters.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "constants-bar-chart",
+      "type": "registry:lib",
+      "title": "Constants Bar Chart",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-bar-chart.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/constants/bar-chart.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "constants-data-grid",
+      "type": "registry:lib",
+      "title": "Constants Data Grid",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/constants/data-grid.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "constants-canvas-grid",
+      "type": "registry:lib",
+      "title": "Constants Canvas Grid",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-canvas-grid.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/constants/canvas-grid.ts",
           "type": "registry:lib"
         }
       ]
