@@ -5,7 +5,7 @@ description: Add Ferrite to a React app from npm or with the shadcn CLI.
 
 Ferrite requires React 18.3 or 19 and Tailwind CSS 4.1 or later.
 
-<Tabs items={['Package', 'shadcn registry']}>
+<Tabs items={['Package', 'CLI']}>
 <Tab value="Package">
 
 Use the npm packages to receive updates as versioned releases.
@@ -29,7 +29,7 @@ Use the npm packages to receive updates as versioned releases.
    ```
 
 </Tab>
-<Tab value="shadcn registry">
+<Tab value="CLI">
 
 Use the registry to copy component source into your app and own it.
 
@@ -45,11 +45,11 @@ Use the registry to copy component source into your app and own it.
 
 2. Add components. The CLI also installs their hooks, helpers, and npm dependencies:
 
-   ```bash
-   bun x shadcn@latest add @ferrite/button
-   ```
+   <RegistryAdd target="@ferrite/button" />
 
-   Without step 1, use full URLs instead: `bun x shadcn@latest add https://splitscale.github.io/ferrite/r/button.json`.
+   Without step 1, use the full URL:
+
+   <RegistryAdd target="https://splitscale.github.io/ferrite/r/button.json" />
 
 3. Import `styles/ferrite.css` in your global CSS file, after `@import "tailwindcss";`.
 

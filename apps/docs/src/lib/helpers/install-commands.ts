@@ -13,6 +13,6 @@ export function packagesFor(pkg: InstallPackage): readonly string[] {
   return [NPM_PACKAGES[pkg], TOKENS_PACKAGE];
 }
 
-export function registryInstallCommand(item: string): string {
-  return `bun x shadcn@latest add ${registryUrl}/${item}.json`;
+export function registryItemUrl(item: string): string {
+  return `${registryUrl}/${item}.json`;
 }
