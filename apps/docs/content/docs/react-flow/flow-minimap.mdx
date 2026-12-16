@@ -1,0 +1,26 @@
+---
+title: Flow Minimap
+description: A small overview of the whole graph that you can drag to move around.
+---
+
+import { FlowMiniMapDemo } from '@/demos/flow-minimap';
+
+<ComponentPreview name="flow-minimap" className="p-0">
+  <FlowMiniMapDemo />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="flow-minimap" />
+
+## Usage
+
+```tsx
+import { FlowMiniMap } from '@/components/flow-minimap';
+
+<FlowCanvas nodes={nodes} edges={edges}>
+  <FlowMiniMap position="bottom-right" />
+</FlowCanvas>
+```
+
+Drag or scroll inside the minimap to move around the canvas. It takes the props of React Flow's `MiniMap`, such as `position` and `nodeColor`.

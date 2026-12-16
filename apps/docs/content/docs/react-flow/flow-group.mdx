@@ -1,0 +1,46 @@
+---
+title: Flow Group
+description: A container that nodes sit inside, such as floors in a building or stages in a process.
+---
+
+import { FlowGroupDemo } from '@/demos/flow-group';
+
+<ComponentPreview name="flow-group" className="p-0">
+  <FlowGroupDemo />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="flow-group" />
+
+## Usage
+
+Make a node type that renders `FlowGroup`, give it a size, and set `parentId` on the nodes that go inside it:
+
+```tsx
+import { FlowGroup, FlowGroupHeader, FlowNodeResizer } from '@/components/flow-group';
+
+function FloorNode({ data, selected }: NodeProps) {
+  return (
+    <FlowGroup selected={selected}>
+      <FlowNodeResizer isVisible={selected} />
+      <FlowGroupHeader>{data.label}</FlowGroupHeader>
+    </FlowGroup>
+  );
+}
+
+const nodes = [
+  { id: 'floor', type: 'floor', position: { x: 0, y: 0 }, style: { width: 320, height: 200 }, data: { label: 'Floor 1' } },
+  { id: 'lobby', type: 'room', parentId: 'floor', extent: 'parent', position: { x: 16, y: 40 }, data: { label: 'Lobby' } },
+];
+```
+
+List a group before the nodes inside it. Groups can be nested.
+
+## Parts
+
+| Part | Description |
+| --- | --- |
+| `FlowGroup` | Fills the group node. `intent` tints it, and `line` is `solid` or `dashed` |
+| `FlowGroupHeader` | The label at the top, with an optional icon |
+| `FlowNodeResizer` | Resize handles, styled for Ferrite. Takes the props of React Flow's `NodeResizer` |

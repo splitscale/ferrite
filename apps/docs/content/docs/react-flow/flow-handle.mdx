@@ -1,0 +1,53 @@
+---
+title: Flow Handle
+description: A connection point that you can place anywhere on a node.
+---
+
+import { FlowHandles } from '@/demos/flow-handle';
+import { FlowHandleLabels } from '@/demos/flow-handle-labels';
+
+<ComponentPreview name="flow-handle" className="p-0">
+  <FlowHandles />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="flow-handle" />
+
+## Usage
+
+```tsx
+<FlowHandle type="target" side="left" />
+<FlowHandle type="source" side="right" id="approved" intent="success" />
+```
+
+Place it directly in `FlowNode`, in the header, or in a row. It sits on the edge of whichever one contains it. When a node has several handles of the same type, give each an `id` and use it as the `sourceHandle` or `targetHandle` of an edge.
+
+To let any handle connect to any other, set `connectionMode="loose"` on the canvas.
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `type` | `source`, `target` | Whether connections start or end here |
+| `side` | `top`, `right`, `bottom`, `left` | The edge to sit on |
+| `id` | `string` | Needed when there are several of the same type |
+| `shape` | `square`, `circle` | Defaults to `square` |
+| `intent` | `none`, `primary`, `success`, `warning`, `danger` | Color. Defaults to `none` |
+| `style` | `CSSProperties` | Set `left` or `top` to move it along the edge |
+
+It also takes the other props of the React Flow `Handle`, such as `isConnectable`.
+
+## Labels
+
+Put `FlowHandleLabel` inside a handle to name it. The label sits inside the node, next to the handle.
+
+<ComponentPreview name="flow-handle-labels" className="p-0">
+  <FlowHandleLabels />
+</ComponentPreview>
+
+```tsx
+<FlowHandle type="target" side="left" id="image">
+  <FlowHandleLabel>image</FlowHandleLabel>
+</FlowHandle>
+```

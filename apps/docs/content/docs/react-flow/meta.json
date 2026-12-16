@@ -1,0 +1,14 @@
+{
+  "title": "React Flow",
+  "pages": [
+    "index",
+    "flow-node",
+    "flow-handle",
+    "flow-edge",
+    "flow-group",
+    "flow-toolbar",
+    "flow-legend",
+    "flow-minimap",
+    "flow-palette"
+  ]
+}

@@ -1,0 +1,70 @@
+---
+title: Overview
+description: Composable parts for building node editors with React Flow.
+---
+
+import { FlowCompose } from '@/demos/flow-compose';
+import { FlowLineage } from '@/demos/flow-lineage';
+
+<ComponentPreview name="flow-compose" className="p-0">
+  <FlowCompose />
+</ComponentPreview>
+
+Every node and connection above is put together from the same few parts. The parts only handle looks: what a node does, and where its data comes from, is up to you.
+
+## Parts
+
+| Part | Use it for |
+| --- | --- |
+| `FlowCanvas` | The surface, with Ferrite colors, a dot grid and zoom buttons |
+| [`FlowNode`](/docs/react-flow/flow-node) | The card and its sections |
+| [`FlowHandle`](/docs/react-flow/flow-handle) | Connection points, on any side or row |
+| [`FlowEdge`](/docs/react-flow/flow-edge) | The connection, with an optional label |
+| [`FlowGroup`](/docs/react-flow/flow-group) | A container for other nodes |
+| [`FlowToolbar`](/docs/react-flow/flow-toolbar) | Tool bars on the canvas and on the selected node |
+| [`FlowLegend`](/docs/react-flow/flow-legend) | What the colors and lines mean |
+| [`FlowMiniMap`](/docs/react-flow/flow-minimap) | An overview of the whole graph |
+| [`FlowPalette`](/docs/react-flow/flow-palette) | Items to drag onto the canvas |
+
+## Installation
+
+The parts are copied into your app, along with the Ferrite components they use and [React Flow](https://reactflow.dev). Start with the canvas:
+
+<RegistryInstall item="flow-canvas" />
+
+## Usage
+
+```tsx
+import type { NodeProps } from '@xyflow/react';
+import { FlowCanvas } from '@/components/flow-canvas';
+import { FlowHandle } from '@/components/flow-handle';
+import { FlowNode, FlowNodeHeader, FlowNodeTitle } from '@/components/flow-node';
+
+function StepNode({ data, selected }: NodeProps) {
+  return (
+    <FlowNode selected={selected}>
+      <FlowNodeHeader>
+        <FlowHandle type="target" side="left" />
+        <FlowNodeTitle>{data.label}</FlowNodeTitle>
+        <FlowHandle type="source" side="right" />
+      </FlowNodeHeader>
+    </FlowNode>
+  );
+}
+
+const nodeTypes = { step: StepNode };
+
+<div className="h-96">
+  <FlowCanvas defaultNodes={nodes} defaultEdges={edges} nodeTypes={nodeTypes} />
+</div>
+```
+
+`FlowCanvas` takes the same props as `ReactFlow`. Keep `nodeTypes` outside your component, and give the canvas a parent with a height.
+
+## Example: data lineage
+
+Compact nodes colored by stage, with a toolbar, a legend and a minimap. Select a node to see its toolbar.
+
+<ComponentPreview name="flow-lineage" className="p-0">
+  <FlowLineage />
+</ComponentPreview>

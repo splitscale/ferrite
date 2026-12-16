@@ -1,0 +1,43 @@
+---
+title: Flow Legend
+description: Explains the colors and line styles on the canvas.
+---
+
+import { FlowLegendDemo } from '@/demos/flow-legend';
+
+<ComponentPreview name="flow-legend" className="p-0">
+  <FlowLegendDemo />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="flow-legend" />
+
+## Usage
+
+```tsx
+import { Panel } from '@xyflow/react';
+import { FlowLegend, FlowLegendCount, FlowLegendItem, FlowLegendLabel, FlowLegendSwatch } from '@/components/flow-legend';
+
+<Panel position="top-right">
+  <FlowLegend>
+    <FlowLegendItem>
+      <FlowLegendSwatch intent="primary" />
+      <FlowLegendLabel>View data</FlowLegendLabel>
+      <FlowLegendCount>87</FlowLegendCount>
+    </FlowLegendItem>
+  </FlowLegend>
+</Panel>
+```
+
+The legend floats on the canvas by default. Inside a sidebar or another panel, set `variant="plain"`.
+
+## Parts
+
+| Part | Description |
+| --- | --- |
+| `FlowLegend` | The list. `variant` is `floating` or `plain` |
+| `FlowLegendTitle` | A heading |
+| `FlowLegendItem` | One row |
+| `FlowLegendSwatch` | The color. `intent` sets it, and `shape` is `square`, `circle` or `line` |
+| `FlowLegendLabel`, `FlowLegendCount` | The name, and an optional count at the end |

@@ -1,0 +1,61 @@
+---
+title: Flow Edge
+description: A connection between two handles, with an optional label.
+---
+
+import { FlowEdges } from '@/demos/flow-edge';
+import { FlowEdgeEnds } from '@/demos/flow-edge-ends';
+
+<ComponentPreview name="flow-edge" className="p-0">
+  <FlowEdges />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="flow-edge" />
+
+## Usage
+
+Wrap `FlowEdge` to make an edge type:
+
+```tsx
+import type { EdgeProps } from '@xyflow/react';
+import { FlowEdge, FlowEdgeLabel } from '@/components/flow-edge';
+
+function RejectedEdge(props: EdgeProps) {
+  return (
+    <FlowEdge {...props} path="smooth" line="dashed" intent="danger">
+      <FlowEdgeLabel>Rejected</FlowEdgeLabel>
+    </FlowEdge>
+  );
+}
+
+const edgeTypes = { rejected: RejectedEdge };
+```
+
+The children appear at the middle of the line. They can be anything, such as a button that removes the edge.
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `path` | `curve`, `straight`, `step`, `smooth` | Shape of the line. Defaults to `curve` |
+| `line` | `solid`, `dashed`, `dotted` | Defaults to `solid` |
+| `intent` | `none`, `primary`, `success`, `warning`, `danger` | Color. Defaults to `none` |
+| `startLabel`, `endLabel` | `ReactNode` | Text next to each end, such as `1` and `many` |
+
+Arrows and animation come from React Flow: set `markerEnd` or `animated` on the edge itself.
+
+## Labels at each end
+
+Use `startLabel` and `endLabel` to show how many items are on each side of a link, as in an ontology.
+
+<ComponentPreview name="flow-edge-ends" className="p-0">
+  <FlowEdgeEnds />
+</ComponentPreview>
+
+```tsx
+<FlowEdge {...props} path="smooth" startLabel="1" endLabel="many">
+  <FlowEdgeLabel>has floors</FlowEdgeLabel>
+</FlowEdge>
+```

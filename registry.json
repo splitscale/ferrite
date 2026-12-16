@@ -2655,9 +2655,16 @@
       "name": "flow-node",
       "type": "registry:component",
       "title": "Flow Node",
-      "dependencies": [],
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
       "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/badge.json",
+        "https://splitscale.github.io/ferrite/r/constants-flow.json",
+        "https://splitscale.github.io/ferrite/r/spinner.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-flow.json",
         "https://splitscale.github.io/ferrite/r/utils.json"
       ],
       "files": [
@@ -2687,7 +2694,8 @@
       "type": "registry:lib",
       "title": "Constants Flow",
       "dependencies": [
-        "@xyflow/react@^13.1.0"
+        "@xyflow/react@^13.1.0",
+        "lucide-react@^1.93.0"
       ],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json",
@@ -2750,12 +2758,299 @@
         "@xyflow/react@^13.1.0"
       ],
       "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-flow.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
         "https://splitscale.github.io/ferrite/r/types-flow.json"
       ],
       "files": [
         {
           "path": "registry/ferrite/lib/helpers/flow-edge.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/button.json",
+        "https://splitscale.github.io/ferrite/r/constants-sidebar.json",
+        "https://splitscale.github.io/ferrite/r/contexts-sidebar.json",
+        "https://splitscale.github.io/ferrite/r/input.json",
+        "https://splitscale.github.io/ferrite/r/separator.json",
+        "https://splitscale.github.io/ferrite/r/sheet.json",
+        "https://splitscale.github.io/ferrite/r/skeleton.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/tooltip.json",
+        "https://splitscale.github.io/ferrite/r/use-sidebar-state.json",
+        "https://splitscale.github.io/ferrite/r/use-sidebar.json",
+        "https://splitscale.github.io/ferrite/r/use-skeleton-width.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "title": "Use Mobile",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-sidebar.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-sidebar",
+      "type": "registry:hook",
+      "title": "Use Sidebar",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/contexts-sidebar.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-sidebar.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-sidebar-state",
+      "type": "registry:hook",
+      "title": "Use Sidebar State",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-sidebar.json",
+        "https://splitscale.github.io/ferrite/r/helpers-sidebar.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-sidebar.json",
+        "https://splitscale.github.io/ferrite/r/use-mobile.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-sidebar-state.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-skeleton-width",
+      "type": "registry:hook",
+      "title": "Use Skeleton Width",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-sidebar.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-skeleton-width.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "types-sidebar",
+      "type": "registry:lib",
+      "title": "Types Sidebar",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/sidebar.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-sidebar",
+      "type": "registry:lib",
+      "title": "Helpers Sidebar",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-sidebar.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/sidebar.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "constants-sidebar",
+      "type": "registry:lib",
+      "title": "Constants Sidebar",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/constants/sidebar.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "contexts-sidebar",
+      "type": "registry:lib",
+      "title": "Contexts Sidebar",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/contexts/sidebar.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "flow-toolbar",
+      "type": "registry:component",
+      "title": "Flow Toolbar",
+      "dependencies": [
+        "@xyflow/react@^13.1.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/components/flow-toolbar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flow-legend",
+      "type": "registry:component",
+      "title": "Flow Legend",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/components/flow-legend.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flow-group",
+      "type": "registry:component",
+      "title": "Flow Group",
+      "dependencies": [
+        "@xyflow/react@^13.1.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/components/flow-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flow-minimap",
+      "type": "registry:component",
+      "title": "Flow Minimap",
+      "dependencies": [
+        "@xyflow/react@^13.1.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/components/flow-minimap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flow-palette",
+      "type": "registry:component",
+      "title": "Flow Palette",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-flow-drag.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/components/flow-palette.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "use-flow-drop",
+      "type": "registry:hook",
+      "title": "Use Flow Drop",
+      "dependencies": [
+        "@xyflow/react@^13.1.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/helpers-flow-drag.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-flow-drop.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "helpers-flow-drag",
+      "type": "registry:lib",
+      "title": "Helpers Flow Drag",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-flow.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/flow-drag.ts",
           "type": "registry:lib"
         }
       ]

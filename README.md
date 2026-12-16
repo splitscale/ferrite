@@ -162,6 +162,14 @@ export function Machines() {
 
 `fetchMachines` is your data loader. It must return `{ id, ...fields }` rows for the requested page and stop when `signal` aborts.
 
+## React Flow
+
+Build node editors with [React Flow](https://reactflow.dev): a themed canvas, and composable parts for your own nodes, handles, and edges. Copy them into your app with the shadcn CLI and change them freely.
+
+```bash
+bun x shadcn@latest add https://splitscale.github.io/ferrite/r/flow-node.json
+```
+
 ## Theming
 
 Ferrite has its own cool palette in OKLCH: `ink`, `steel`, and `frost` neutrals plus five-step ramps for each intent. Interactive states move along the ramp: step 3 at rest, step 2 on hover, step 1 when pressed. Minimal controls use translucent layers.
