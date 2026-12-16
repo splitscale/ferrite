@@ -1,6 +1,6 @@
 ---
 title: Time Picker
-description: Edits the hours, minutes and optional seconds of a time with segmented fields.
+description: Sets a time by typing it or choosing it from a list.
 ---
 
 import { TimePickerBasic } from '@/demos/time-picker-basic';
@@ -22,9 +22,24 @@ import { TimePicker } from '@splitscale/ferrite';
 <TimePicker value={time} onValueChange={setTime} />
 ```
 
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| Digits | Fill the current part, then move to the next one |
+| Left and Right arrow, or `:` | Move between the parts |
+| Up and Down arrow | Change the part by 1 |
+| Page Up and Page Down | Change it by a larger step |
+| Home and End | Lowest and highest value |
+| A and P | Switch between AM and PM |
+| Backspace | Clears the part, then moves back |
+| Alt+Down arrow | Opens the list |
+
+You can also paste a time, such as `14:30` or `2:30 pm`. Without a `value`, the field shows dashes. The list offers minutes in steps of 5; change that with `minuteStep`. Typing accepts any minute.
+
 ## Examples
 
-### Precision, meridiem and arrows
+### Clock, precision and step buttons
 
 <ComponentPreview name="time-picker-precision">
   <TimePickerPrecision />

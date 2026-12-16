@@ -5,13 +5,22 @@ export type TimeUnit = "hours" | "minutes" | "seconds" | "milliseconds";
 export interface StepOptions {
   date: Date;
   unit: TimeUnit;
-  direction: 1 | -1;
+  amount: number;
   useAmPm: boolean;
 }
 
-export interface TypedOptions {
-  date: Date;
+export interface UnitOptions {
   unit: TimeUnit;
-  typed: string;
   useAmPm: boolean;
+}
+
+export interface TypedDigits {
+  digits: string;
+  amount: number;
+  isComplete: boolean;
+}
+
+export interface TimeOption {
+  value: number;
+  label: string;
 }
