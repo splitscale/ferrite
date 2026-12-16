@@ -2,6 +2,7 @@ const JSON_INDENT = 2;
 
 export function prettify(value: unknown) {
   if (value === undefined) return '';
+
   try {
     return JSON.stringify(value, null, JSON_INDENT) ?? '';
   } catch {

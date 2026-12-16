@@ -4,6 +4,8 @@ import { ContextMenu as BaseContextMenu } from "@base-ui-components/react/contex
 import { Menu as BaseMenu } from "@base-ui-components/react/menu";
 import { Check, ChevronRight, Circle } from "lucide-react";
 import type * as React from "react";
+import { useIsInMenuGroup } from "@/registry/ferrite/hooks/use-is-in-menu-group";
+import { MenuGroupContext } from "@/registry/ferrite/lib/contexts/menu-group";
 import { cn } from "@/registry/ferrite/lib/utils";
 import type { Intent } from "@/registry/ferrite/lib/props";
 import {
@@ -66,15 +68,17 @@ function ContextMenuContent({
 }
 
 function ContextMenuGroup(props: React.ComponentProps<typeof BaseMenu.Group>) {
-  return <BaseMenu.Group data-slot="context-menu-group" {...props} />;
+  return (
+    <MenuGroupContext.Provider value>
+      <BaseMenu.Group data-slot="context-menu-group" {...props} />
+    </MenuGroupContext.Provider>
+  );
 }
 
-function ContextMenuLabel({
-  className,
-  ...props
-}: React.ComponentProps<typeof BaseMenu.GroupLabel>) {
+function ContextMenuLabel({ className, ...props }: React.ComponentProps<"div">) {
+  const Label = useIsInMenuGroup() ? BaseMenu.GroupLabel : "div";
   return (
-    <BaseMenu.GroupLabel
+    <Label
       data-slot="context-menu-label"
       className={cn(menuLabelStyles, className)}
       {...props}
