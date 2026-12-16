@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Toaster, useToast } from '@splitscale/ferrite';
+import { Button, useToast } from '@splitscale/ferrite';
 
 export function ToastAction() {
   const { toast } = useToast();
@@ -18,7 +18,6 @@ export function ToastAction() {
       >
         Archive dataset
       </Button>
-      <Toaster />
     </>
   );
 }
