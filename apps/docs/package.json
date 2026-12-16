@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@splitscale/ferrite": "workspace:*",
-    "@splitscale/ferrite-blocks": "workspace:*",
+    "@splitscale/ferrite-flow": "workspace:*",
     "@splitscale/ferrite-grid": "workspace:*",
     "@splitscale/ferrite-tokens": "workspace:*",
     "@xyflow/react": "^13.1.0",

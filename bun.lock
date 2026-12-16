@@ -12,7 +12,7 @@
       "name": "@splitscale/ferrite-docs",
       "dependencies": {
         "@splitscale/ferrite": "workspace:*",
-        "@splitscale/ferrite-blocks": "workspace:*",
+        "@splitscale/ferrite-flow": "workspace:*",
         "@splitscale/ferrite-grid": "workspace:*",
         "@splitscale/ferrite-tokens": "workspace:*",
         "@xyflow/react": "^13.1.0",
@@ -34,8 +34,8 @@
         "tailwindcss": "^4.1.0",
       },
     },
-    "packages/blocks": {
-      "name": "@splitscale/ferrite-blocks",
+    "packages/flow": {
+      "name": "@splitscale/ferrite-flow",
       "version": "0.1.0",
       "dependencies": {
         "@splitscale/ferrite": "workspace:*",
@@ -426,9 +426,9 @@
 
     "@splitscale/ferrite": ["@splitscale/ferrite@workspace:packages/react"],
 
-    "@splitscale/ferrite-blocks": ["@splitscale/ferrite-blocks@workspace:packages/blocks"],
-
     "@splitscale/ferrite-docs": ["@splitscale/ferrite-docs@workspace:apps/docs"],
+
+    "@splitscale/ferrite-flow": ["@splitscale/ferrite-flow@workspace:packages/flow"],
 
     "@splitscale/ferrite-grid": ["@splitscale/ferrite-grid@workspace:packages/grid"],
 

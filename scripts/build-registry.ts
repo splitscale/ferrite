@@ -6,8 +6,8 @@ const REGISTRY_NAME = "ferrite";
 const REGISTRY_HOMEPAGE = process.env.FERRITE_REGISTRY_HOMEPAGE ?? "https://splitscale.github.io/ferrite";
 const REGISTRY_URL = process.env.FERRITE_REGISTRY_URL ?? `${REGISTRY_HOMEPAGE}/r`;
 const OUTPUT_DIR = join(ROOT, "registry", REGISTRY_NAME);
-const SOURCE_PACKAGES = ["react", "grid", "blocks"] as const;
-const BLOCKS_PACKAGE = "blocks";
+const SOURCE_PACKAGES = ["react", "grid", "flow"] as const;
+const FLOW_PACKAGE = "flow";
 const LIBRARY_PACKAGE = "@splitscale/ferrite";
 const LIBRARY_DIR = join(ROOT, "packages", "react", "src");
 const PEER_PACKAGES = new Set(["react", "react-dom"]);
@@ -35,7 +35,7 @@ const FOLDER_RULES: readonly FolderRule[] = [
   { sourceFolder: "lib", registryFolder: "lib", type: "registry:lib" },
 ];
 
-const BLOCK_FOLDER_RULES: readonly FolderRule[] = [
+const FLOW_FOLDER_RULES: readonly FolderRule[] = [
   { sourceFolder: "components", registryFolder: "components", type: "registry:component" },
   { sourceFolder: "hooks", registryFolder: "hooks", type: "registry:hook" },
   { sourceFolder: "lib", registryFolder: "lib", type: "registry:lib" },
@@ -136,7 +136,7 @@ async function collectPackageSources(packageName: string): Promise<SourceFile[]>
   const manifest = await Bun.file(join(packageDir, "package.json")).json();
   const dependencyVersions = new Map(Object.entries<string>(manifest.dependencies ?? {}));
   const sourceDir = join(packageDir, "src");
-  const rules = packageName === BLOCKS_PACKAGE ? BLOCK_FOLDER_RULES : FOLDER_RULES;
+  const rules = packageName === FLOW_PACKAGE ? FLOW_FOLDER_RULES : FOLDER_RULES;
   const perRule = await Promise.all(
     rules.map(async (rule) => {
       const files = await listSourceFiles(join(sourceDir, rule.sourceFolder));
