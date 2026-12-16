@@ -8,6 +8,7 @@ export function createCellStore<T extends Record<string, unknown>>() {
   const cellListeners = new Map<string, Set<Listener>>();
   const indexListeners = new Map<number, Set<Listener>>();
   const generationListeners = new Set<Listener>();
+  const loadedListeners = new Set<Listener>();
   let generation = 0;
 
   const cellKey = (rowId: string, colId: string) => `${rowId}:${colId}`;
@@ -37,6 +38,25 @@ export function createCellStore<T extends Record<string, unknown>>() {
       return () => {
         generationListeners.delete(listener);
       };
+    },
+
+    subscribeLoaded(listener: Listener) {
+      loadedListeners.add(listener);
+      return () => {
+        loadedListeners.delete(listener);
+      };
+    },
+
+    getLoadedRowCount(): number {
+      return rowsById.size;
+    },
+
+    getLoadedRowIds(): string[] {
+      return Array.from(rowsById.keys());
+    },
+
+    isRowIdLoaded(rowId: string): boolean {
+      return rowsById.has(rowId);
     },
 
     getRowIdAt(index: number): string | undefined {
@@ -79,6 +99,7 @@ export function createCellStore<T extends Record<string, unknown>>() {
           notify(cellListeners.get(cellKey(id, colId)));
         }
       }
+      notify(loadedListeners);
     },
 
     evictDistantPages(
@@ -109,6 +130,7 @@ export function createCellStore<T extends Record<string, unknown>>() {
       }
 
       for (const index of droppedIndices) notify(indexListeners.get(index));
+      if (droppedIndices.length > 0) notify(loadedListeners);
     },
 
     clearAll() {
@@ -121,6 +143,7 @@ export function createCellStore<T extends Record<string, unknown>>() {
       for (const set of cellListeners.values()) set.forEach((l) => everyListener.add(l));
       for (const set of indexListeners.values()) set.forEach((l) => everyListener.add(l));
       generationListeners.forEach((l) => everyListener.add(l));
+      loadedListeners.forEach((l) => everyListener.add(l));
       everyListener.forEach((listener) => listener());
     },
 

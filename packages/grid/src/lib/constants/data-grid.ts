@@ -10,3 +10,4 @@ export const HEADER_Z_INDEX = 'calc(var(--frte-z-sticky) + 1)';
 export const TAB_SEPARATOR = '\t';
 export const LINE_SEPARATOR = '\n';
 export const EMPTY_ROWS: never[] = [];
+export const SELECTION_COLUMN_WIDTH = 32;

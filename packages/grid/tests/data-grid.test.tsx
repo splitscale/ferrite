@@ -295,4 +295,75 @@ describe('DataGrid', () => {
       expect(document.querySelector(flashSelector)).toBeNull();
     });
   });
+
+  describe('row selection', () => {
+    const loadedStore = () => {
+      const store = createCellStore<Row>();
+      store.hydratePage(0, 20, pageOf(0, 20));
+      return store;
+    };
+
+    const renderSelectable = (props: Partial<React.ComponentProps<typeof DataGrid<Row>>> = {}) => {
+      render(
+        <DataGrid
+          totalCount={20}
+          columns={columns}
+          store={loadedStore()}
+          fetchPage={async (page) => pageOf(page, 20)}
+          pageSize={20}
+          height={140}
+          initialRect={{ width: 400, height: 140 }}
+          enableRowSelection
+          {...props}
+        />
+      );
+    };
+
+    const rowBoxes = () => screen.getAllByLabelText('Select row') as HTMLInputElement[];
+    const headerBox = () => screen.getByLabelText('Select all rows') as HTMLInputElement;
+
+    it('toggles a row id when its checkbox is clicked', async () => {
+      const onSelectedIdsChange = vi.fn();
+      renderSelectable({ onSelectedIdsChange });
+      await act(async () => {});
+      fireEvent.click(rowBoxes()[1]!);
+      expect(onSelectedIdsChange).toHaveBeenLastCalledWith(new Set(['r1']));
+      expect(rowBoxes()[1]!.checked).toBe(true);
+      fireEvent.click(rowBoxes()[1]!);
+      expect(onSelectedIdsChange).toHaveBeenLastCalledWith(new Set());
+    });
+
+    it('selects the inclusive range of loaded rows on shift click', async () => {
+      const onSelectedIdsChange = vi.fn();
+      renderSelectable({ onSelectedIdsChange });
+      await act(async () => {});
+      fireEvent.click(rowBoxes()[1]!);
+      fireEvent.click(rowBoxes()[3]!, { shiftKey: true });
+      expect(onSelectedIdsChange).toHaveBeenLastCalledWith(new Set(['r1', 'r2', 'r3']));
+    });
+
+    it('shows the header checkbox as unchecked, indeterminate and checked', async () => {
+      renderSelectable();
+      await act(async () => {});
+      expect(headerBox().checked).toBe(false);
+      expect(headerBox().indeterminate).toBe(false);
+      fireEvent.click(rowBoxes()[0]!);
+      expect(headerBox().indeterminate).toBe(true);
+      fireEvent.click(headerBox());
+      expect(headerBox().checked).toBe(true);
+      expect(headerBox().indeterminate).toBe(false);
+      fireEvent.click(headerBox());
+      expect(headerBox().checked).toBe(false);
+    });
+
+    it('keeps data columns out of the checkbox column for focus and indexes', async () => {
+      renderSelectable();
+      await act(async () => {});
+      const grid = screen.getByRole('grid');
+      fireEvent.keyDown(grid, { key: 'ArrowRight' });
+      const active = document.querySelector('[data-active]');
+      expect(active?.getAttribute('aria-colindex')).toBe('3');
+      expect(grid.getAttribute('aria-colcount')).toBe('3');
+    });
+  });
 });
