@@ -14,7 +14,8 @@ const INDETERMINATE_ARC = 25;
 const START_ANGLE = -90;
 const RING_SIZE = 50;
 const DOT_CELL = 10;
-const DOT_RADIUS = 3.75;
+const DOT_SIZE = 7.5;
+const DOT_INSET = (DOT_CELL - DOT_SIZE) / 2;
 const DOT_CYCLE_SECONDS = 1.2;
 
 const HEAD_STROKE: Record<Intent, string> = {
@@ -72,11 +73,12 @@ function SpinnerDots({ intent, fraction, pattern }: SpinnerShapeProps & { patter
     const isAnimated = fraction === undefined && phase !== null;
     const isLit = fraction !== undefined && index < litCount;
     return (
-      <circle
+      <rect
         key={key}
-        cx={(column + 0.5) * DOT_CELL}
-        cy={(row + 0.5) * DOT_CELL}
-        r={DOT_RADIUS}
+        x={column * DOT_CELL + DOT_INSET}
+        y={row * DOT_CELL + DOT_INSET}
+        width={DOT_SIZE}
+        height={DOT_SIZE}
         className={cn(
           DOT_FILL[intent],
           isLit ? "opacity-100" : "opacity-20",
