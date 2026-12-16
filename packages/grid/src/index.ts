@@ -21,3 +21,39 @@ export type { DataGridJsonCellProps } from '@/components/data-grid-json-cell';
 export { useRenderCount } from '@/hooks/use-render-count';
 export { DataGridBarChart } from '@/components/data-grid-bar-chart';
 export type { DataGridBarChartProps } from '@/components/data-grid-bar-chart';
+export { CanvasGrid } from '@/components/canvas-grid';
+export { createCanvasGridStore } from '@/lib/canvas-grid-store';
+export {
+  paintText,
+  paintBars,
+  paintArea,
+  paintProgress,
+  paintBadge,
+  paintDelta,
+  paintStatusText,
+  paintIconButton,
+} from '@/lib/canvas-painters';
+export type {
+  PaintTextOptions,
+  PaintBarsOptions,
+  PaintAreaOptions,
+  PaintProgressOptions,
+  PaintBadgeOptions,
+  PaintDeltaOptions,
+  PaintStatusTextOptions,
+  PaintIconButtonOptions,
+} from '@/lib/types/canvas-painters';
+export type {
+  CanvasGridIntent,
+  CanvasGridTheme,
+  CanvasGridRect,
+  CanvasGridPaintContext,
+  CanvasGridColumn,
+  CanvasGridStoreOptions,
+  CanvasGridStore,
+  CanvasGridCellInfo,
+  CanvasGridFrame,
+  CanvasGridStats,
+  CanvasGridHandle,
+  CanvasGridProps,
+} from '@/lib/types/canvas-grid';
