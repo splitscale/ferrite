@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useSyncExternalStore } from 'react';
 import type { CellStore } from '@/registry/ferrite/lib/cell-store';
 import type { Listener } from '@/registry/ferrite/lib/types/cell-store';

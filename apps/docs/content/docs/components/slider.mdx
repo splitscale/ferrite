@@ -1,0 +1,31 @@
+---
+title: Slider
+description: Picks a value or a range by dragging a thumb along a track.
+---
+
+import { SliderSingle } from '@/demos/slider-single';
+import { SliderRange } from '@/demos/slider-range';
+
+<ComponentPreview name="slider-single">
+  <SliderSingle />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="slider" />
+
+## Usage
+
+```tsx
+import { Slider } from '@splitscale/ferrite';
+
+<Slider defaultValue={40} min={0} max={100} />
+```
+
+## Examples
+
+### Range
+
+<ComponentPreview name="slider-range">
+  <SliderRange />
+</ComponentPreview>

@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/registry/ferrite/ui/dialog";
 import { Kbd, KbdGroup } from "@/registry/ferrite/ui/kbd";

@@ -1,3 +1,5 @@
+"use client";
+
 import { createContext } from "react";
 import type { HotkeyConfig } from "@/registry/ferrite/lib/types/hotkeys";
 

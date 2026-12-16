@@ -1,3 +1,5 @@
+"use client";
+
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
 import { DayPicker, type ChevronProps, type DayPickerProps } from "react-day-picker";
 import { cn } from "@/lib/utils";

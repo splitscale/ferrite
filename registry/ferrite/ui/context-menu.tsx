@@ -1,3 +1,5 @@
+"use client";
+
 import { ContextMenu as BaseContextMenu } from "@base-ui-components/react/context-menu";
 import { Menu as BaseMenu } from "@base-ui-components/react/menu";
 import { Check, ChevronRight, Circle } from "lucide-react";

@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useSyncExternalStore } from 'react';
 import type { CellStore } from '@/lib/cell-store';
 import type { Listener } from '@/lib/types/cell-store';
@@ -11,6 +13,8 @@ export function useCellValue<T extends Record<string, unknown>, K extends keyof 
     (listener: Listener) => store.subscribe(rowId, String(colId), listener),
     [store, rowId, colId]
   );
+
   const getSnapshot = useCallback(() => store.getCell(rowId, colId), [store, rowId, colId]);
+
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 }

@@ -1,3 +1,5 @@
+"use client";
+
 import { useLayoutEffect, useRef, useState } from 'react';
 
 export function useIsTruncated(text: string) {
@@ -6,6 +8,7 @@ export function useIsTruncated(text: string) {
 
   useLayoutEffect(() => {
     const node = ref.current;
+
     if (node) setIsTruncated(node.scrollWidth > node.clientWidth);
   }, [text]);
 

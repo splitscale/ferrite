@@ -1,3 +1,5 @@
+"use client";
+
 import { Menu as BaseMenu } from "@base-ui-components/react/menu";
 import { Check, ChevronRight, Circle } from "lucide-react";
 import type * as React from "react";

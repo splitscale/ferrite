@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useEffect, useRef } from "react";
 import { useHotkeysContext } from "@/registry/ferrite/hooks/use-hotkeys-context";
 import { dispatchHotkeys } from "@/registry/ferrite/lib/helpers/hotkeys";

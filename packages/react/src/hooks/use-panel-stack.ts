@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { resolveOrigin } from "@/lib/helpers/panel-stack";
 import type { Panel } from "@/lib/types/panel-stack";

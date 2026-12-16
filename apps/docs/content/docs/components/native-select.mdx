@@ -1,0 +1,33 @@
+---
+title: Native Select
+description: A styled browser select for short option lists.
+---
+
+import { NativeSelectBasic } from '@/demos/native-select-basic';
+import { NativeSelectStates } from '@/demos/native-select-states';
+
+<ComponentPreview name="native-select-basic">
+  <NativeSelectBasic />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="native-select" />
+
+## Usage
+
+```tsx
+import { NativeSelect, NativeSelectOption } from '@splitscale/ferrite';
+
+<NativeSelect defaultValue="eu-west-1">
+  <NativeSelectOption value="eu-west-1">eu-west-1</NativeSelectOption>
+</NativeSelect>
+```
+
+## Examples
+
+### Sizes and states
+
+<ComponentPreview name="native-select-states">
+  <NativeSelectStates />
+</ComponentPreview>

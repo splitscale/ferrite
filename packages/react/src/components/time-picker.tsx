@@ -1,3 +1,5 @@
+"use client";
+
 import { ChevronDown, ChevronUp } from "lucide-react";
 import type * as React from "react";
 import { applyTypedValue, isAfternoon, padUnit, readUnit, stepUnit, toDisplayHour, toggleMeridiem } from "@/lib/helpers/time";

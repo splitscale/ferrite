@@ -1,0 +1,34 @@
+---
+title: Toggle Group
+description: Groups toggles to act as a segmented control or a multi-select.
+---
+
+import { ToggleGroupSegmented } from '@/demos/toggle-group-segmented';
+import { ToggleGroupMultiple } from '@/demos/toggle-group-multiple';
+
+<ComponentPreview name="toggle-group-segmented">
+  <ToggleGroupSegmented />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="toggle-group" />
+
+## Usage
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from '@splitscale/ferrite';
+
+<ToggleGroup defaultValue={["24h"]} variant="outline">
+  <ToggleGroupItem value="1h">1h</ToggleGroupItem>
+  <ToggleGroupItem value="24h">24h</ToggleGroupItem>
+</ToggleGroup>
+```
+
+## Examples
+
+### Multiple selection
+
+<ComponentPreview name="toggle-group-multiple">
+  <ToggleGroupMultiple />
+</ComponentPreview>

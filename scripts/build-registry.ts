@@ -3,8 +3,8 @@ import { dirname, join, relative } from "node:path";
 
 const ROOT = join(import.meta.dir, "..");
 const REGISTRY_NAME = "ferrite";
-const REGISTRY_NAMESPACE = "@ferrite";
-const REGISTRY_HOMEPAGE = process.env.FERRITE_REGISTRY_HOMEPAGE ?? "https://github.com/splitscale/ferrite";
+const REGISTRY_HOMEPAGE = process.env.FERRITE_REGISTRY_HOMEPAGE ?? "https://splitscale.github.io/ferrite";
+const REGISTRY_URL = process.env.FERRITE_REGISTRY_URL ?? `${REGISTRY_HOMEPAGE}/r`;
 const OUTPUT_DIR = join(ROOT, "registry", REGISTRY_NAME);
 const SOURCE_PACKAGES = ["react", "grid"] as const;
 const PEER_PACKAGES = new Set(["react", "react-dom"]);
@@ -187,7 +187,7 @@ function npmDependencies({ specifiers, versions }: { specifiers: readonly string
 
 function registryDependencies(specifiers: readonly string[]): string[] {
   const localNames = specifiers.filter(isLocalSpecifier).map((specifier) => itemName(specifier.slice(LOCAL_ALIAS.length)));
-  return [...new Set([TOKENS_ITEM, ...localNames])].map((name) => `${REGISTRY_NAMESPACE}/${name}`).sort();
+  return [...new Set([TOKENS_ITEM, ...localNames])].map((name) => `${REGISTRY_URL}/${name}.json`).sort();
 }
 
 async function writeOutput(path: string, contents: string): Promise<void> {

@@ -1,0 +1,29 @@
+---
+title: Hotkeys
+description: Register keyboard shortcuts and list them in a dialog.
+---
+
+import { HotkeysDefault } from '@/demos/hotkeys-default';
+
+<ComponentPreview name="hotkeys-default">
+  <HotkeysDefault />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="hotkeys" />
+
+## Usage
+
+```tsx
+import { HotkeysDialog, HotkeysProvider, useHotkeys } from '@splitscale/ferrite';
+
+const { handleKeyDown } = useHotkeys([
+  { combo: 'mod+r', label: 'Re-run pipeline', group: 'Pipelines', global: true, onKeyDown: run },
+]);
+
+<HotkeysProvider>
+  <div onKeyDown={handleKeyDown} />
+  <HotkeysDialog />
+</HotkeysProvider>
+```

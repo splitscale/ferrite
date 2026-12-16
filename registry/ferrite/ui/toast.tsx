@@ -1,3 +1,5 @@
+"use client";
+
 import { Toast as BaseToast } from "@base-ui-components/react/toast";
 import { cva } from "class-variance-authority";
 import { X } from "lucide-react";

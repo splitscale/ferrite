@@ -1,6 +1,6 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+@theme static {
   --font-sans: "Roboto Flex", Roboto, "Noto Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   --text-2xs: 11px;

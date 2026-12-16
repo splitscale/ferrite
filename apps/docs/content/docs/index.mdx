@@ -1,0 +1,39 @@
+---
+title: Introduction
+description: A dense React component system for data-heavy desktop tools.
+---
+
+Ferrite is the Splitscale design system. It is built for screens where people review, compare, and act on many records at once: operations consoles, analyst workbenches, and ERP back offices.
+
+## Principles
+
+- **Density by default.** Controls are 28 px tall and table rows are 28 px. Comfortable density is opt-in.
+- **Task over data.** Components support what a person does next: review, approve, assign.
+- **One source of truth.** Every value comes from `--frte-*` CSS variables. Components never use raw palette values.
+- **Behavior from Base UI.** Focus management, keyboard navigation, and overlays come from [Base UI](https://base-ui.com).
+- **Status is never color alone.** Intent colors are always paired with an icon or a label.
+
+## Packages
+
+| Package | Contents |
+| --- | --- |
+| `@splitscale/ferrite` | Components, hooks, and the `cn` utility |
+| `@splitscale/ferrite-grid` | `DataGrid`, a virtualized grid with per-cell updates |
+| `@splitscale/ferrite-tokens` | `ferrite.css`: palette, semantic tokens, density, and dark mode |
+
+## Conventions
+
+Ferrite follows shadcn naming. Components are compound (`Dialog`, `DialogContent`, `DialogTitle`), and every part has a `data-slot` attribute. Two props set appearance:
+
+- `variant` sets the weight: `default`, `outline`, `ghost`, or `link`.
+- `intent` sets the meaning: `none`, `primary`, `success`, `warning`, or `danger`.
+
+Polymorphic parts use the Base UI `render` prop:
+
+```tsx
+<DialogTrigger render={<Button intent="primary">Open</Button>} />
+```
+
+## Status
+
+Ferrite is experimental, at version `0.1.0`. APIs can change between minor versions.

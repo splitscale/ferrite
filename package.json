@@ -3,16 +3,20 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
   "scripts": {
     "build": "bun run --filter './packages/*' build",
     "typecheck": "bun run --filter './packages/*' typecheck",
     "test": "bun run --filter './packages/*' test",
-    "registry": "bun scripts/build-registry.ts && bun x shadcn@latest build registry.json --output public/r"
+    "registry": "bun scripts/build-registry.ts && bun x shadcn@latest build registry.json --output apps/docs/public/r",
+    "dev": "bun run --filter './packages/*' build && bun run --filter './packages/*' --filter '@splitscale/ferrite-docs' dev",
+    "docs:build": "bun run build && bun run registry && bun run --filter '@splitscale/ferrite-docs' build"
   },
   "devDependencies": {
     "typescript": "^5.9.0"
   },
-  "packageManager": "bun@1.3.3"
+  "packageManager": "bun@1.3.3",
+  "license": "Apache-2.0"
 }

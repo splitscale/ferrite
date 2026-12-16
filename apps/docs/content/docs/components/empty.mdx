@@ -1,0 +1,36 @@
+---
+title: Empty
+description: Placeholder shown when a view has no content yet.
+---
+
+import { EmptyBasic } from '@/demos/empty-basic';
+import { EmptyPlain } from '@/demos/empty-plain';
+
+<ComponentPreview name="empty-basic">
+  <EmptyBasic />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="empty" />
+
+## Usage
+
+```tsx
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@splitscale/ferrite';
+
+<Empty>
+  <EmptyHeader>
+    <EmptyTitle>No datasets</EmptyTitle>
+    <EmptyDescription>Connect a source.</EmptyDescription>
+  </EmptyHeader>
+</Empty>
+```
+
+## Examples
+
+### Plain media
+
+<ComponentPreview name="empty-plain">
+  <EmptyPlain />
+</ComponentPreview>

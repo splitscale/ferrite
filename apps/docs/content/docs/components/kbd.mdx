@@ -1,0 +1,34 @@
+---
+title: Kbd
+description: Displays a keyboard key or shortcut.
+---
+
+import { KbdBasic } from '@/demos/kbd-basic';
+import { KbdGroupCombos } from '@/demos/kbd-group';
+
+<ComponentPreview name="kbd-basic">
+  <KbdBasic />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="kbd" />
+
+## Usage
+
+```tsx
+import { Kbd, KbdGroup } from '@splitscale/ferrite';
+
+<KbdGroup>
+  <Kbd>Ctrl</Kbd>
+  <Kbd>K</Kbd>
+</KbdGroup>
+```
+
+## Examples
+
+### Key combinations
+
+<ComponentPreview name="kbd-group">
+  <KbdGroupCombos />
+</ComponentPreview>

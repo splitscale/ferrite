@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { isAbortError } from '@/registry/ferrite/lib/helpers/error';
 import type { FetchPage, InFlightPage, UseLazyWindowOptions } from '@/registry/ferrite/lib/types/lazy-window';

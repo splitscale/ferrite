@@ -1,0 +1,51 @@
+---
+title: Breadcrumb
+description: Shows the current location within a hierarchy.
+---
+
+import { BreadcrumbBasic } from '@/demos/breadcrumb-basic';
+import { BreadcrumbCollapsed } from '@/demos/breadcrumb-ellipsis';
+import { BreadcrumbCustomSeparator } from '@/demos/breadcrumb-separator';
+
+<ComponentPreview name="breadcrumb-basic">
+  <BreadcrumbBasic />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="breadcrumb" />
+
+## Usage
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@splitscale/ferrite';
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem><BreadcrumbLink href="#">Workspace</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem><BreadcrumbPage>ingest-orders</BreadcrumbPage></BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+## Examples
+
+### Collapsed with ellipsis
+
+<ComponentPreview name="breadcrumb-ellipsis">
+  <BreadcrumbCollapsed />
+</ComponentPreview>
+
+### Custom separator
+
+<ComponentPreview name="breadcrumb-separator">
+  <BreadcrumbCustomSeparator />
+</ComponentPreview>

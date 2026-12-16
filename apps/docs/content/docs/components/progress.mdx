@@ -1,0 +1,31 @@
+---
+title: Progress
+description: Shows how far a task has advanced, or that it is running.
+---
+
+import { ProgressIntents } from '@/demos/progress-intents';
+import { ProgressStates } from '@/demos/progress-states';
+
+<ComponentPreview name="progress-intents">
+  <ProgressIntents />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="progress" />
+
+## Usage
+
+```tsx
+import { Progress } from '@splitscale/ferrite';
+
+<Progress value={64} intent="primary" />
+```
+
+## Examples
+
+### Stripes, animation and indeterminate
+
+<ComponentPreview name="progress-states">
+  <ProgressStates />
+</ComponentPreview>

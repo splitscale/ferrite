@@ -1,0 +1,36 @@
+---
+title: Context Menu
+description: A menu of actions that opens on right-click over an area.
+---
+
+import { ContextMenuDefault } from '@/demos/context-menu-default';
+import { ContextMenuSubmenu } from '@/demos/context-menu-submenu';
+
+<ComponentPreview name="context-menu-default">
+  <ContextMenuDefault />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="context-menu" />
+
+## Usage
+
+```tsx
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from '@splitscale/ferrite';
+
+<ContextMenu>
+  <ContextMenuTrigger>Right-click here</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>Item</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+## Examples
+
+### Submenu
+
+<ComponentPreview name="context-menu-submenu">
+  <ContextMenuSubmenu />
+</ComponentPreview>

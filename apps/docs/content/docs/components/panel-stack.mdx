@@ -1,0 +1,27 @@
+---
+title: Panel Stack
+description: A drill-down navigation stack where panels slide over one another with a back button.
+---
+
+import { PanelStackDefault } from '@/demos/panel-stack-default';
+
+<ComponentPreview name="panel-stack-default">
+  <PanelStackDefault />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="panel-stack" />
+
+## Usage
+
+```tsx
+import { PanelStack, type Panel } from '@splitscale/ferrite';
+
+const root: Panel = {
+  title: 'Root',
+  renderPanel: ({ openPanel }) => <button onClick={() => openPanel(child)}>Open</button>,
+};
+
+<PanelStack initialPanel={root} />
+```

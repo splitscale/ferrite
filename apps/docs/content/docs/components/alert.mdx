@@ -1,0 +1,34 @@
+---
+title: Alert
+description: Calls out a message with an intent-colored icon.
+---
+
+import { AlertIntents } from '@/demos/alert-intents';
+import { AlertTitleOnly } from '@/demos/alert-title-only';
+
+<ComponentPreview name="alert-intents">
+  <AlertIntents />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="alert" />
+
+## Usage
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from '@splitscale/ferrite';
+
+<Alert intent="warning">
+  <AlertTitle>Quota nearly reached</AlertTitle>
+  <AlertDescription>412 GB of 500 GB used.</AlertDescription>
+</Alert>
+```
+
+## Examples
+
+### Title only
+
+<ComponentPreview name="alert-title-only">
+  <AlertTitleOnly />
+</ComponentPreview>

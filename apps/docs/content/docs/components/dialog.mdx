@@ -1,0 +1,45 @@
+---
+title: Dialog
+description: A modal window that focuses attention on a single task.
+---
+
+import { DialogDefault } from '@/demos/dialog-default';
+import { DialogSizes } from '@/demos/dialog-sizes';
+
+<ComponentPreview name="dialog-default">
+  <DialogDefault />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="dialog" />
+
+## Usage
+
+```tsx
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@splitscale/ferrite';
+
+<Dialog>
+  <DialogTrigger render={<Button />}>Open</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Title</DialogTitle>
+    </DialogHeader>
+  </DialogContent>
+</Dialog>
+```
+
+## Examples
+
+### Sizes
+
+<ComponentPreview name="dialog-sizes">
+  <DialogSizes />
+</ComponentPreview>

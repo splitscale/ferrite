@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef } from 'react';
 
 type EnvironmentGlobal = { process?: { env?: Record<string, string | undefined> } };

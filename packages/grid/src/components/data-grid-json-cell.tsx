@@ -1,3 +1,5 @@
+"use client";
+
 import { prettify } from '@/lib/helpers/format';
 import { useIsTruncated } from '@/hooks/use-is-truncated';
 

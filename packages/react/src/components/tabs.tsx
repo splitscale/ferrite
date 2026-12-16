@@ -1,3 +1,5 @@
+"use client";
+
 import { Tabs as TabsPrimitive } from "@base-ui-components/react/tabs";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";

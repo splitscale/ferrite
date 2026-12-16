@@ -1,3 +1,5 @@
+"use client";
+
 import { useRender } from "@base-ui-components/react/use-render";
 import { ChevronRight, Ellipsis } from "lucide-react";
 import type { ComponentProps } from "react";

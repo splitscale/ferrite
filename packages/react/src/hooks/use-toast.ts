@@ -1,3 +1,5 @@
+"use client";
+
 import { resolveTimeout, toastManager } from "@/lib/helpers/toast";
 import type { ToastOptions } from "@/lib/types/toast";
 

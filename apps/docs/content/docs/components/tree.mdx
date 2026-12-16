@@ -1,0 +1,40 @@
+---
+title: Tree
+description: Displays hierarchical data as nested, expandable rows.
+---
+
+import { TreeNested } from '@/demos/tree-nested';
+import { TreeControlled } from '@/demos/tree-controlled';
+
+<ComponentPreview name="tree-nested">
+  <TreeNested />
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs item="tree" />
+
+## Usage
+
+```tsx
+import { Tree, TreeGroup, TreeItem, TreeItemLabel } from '@splitscale/ferrite';
+
+<Tree>
+  <TreeItem expanded>
+    <TreeItemLabel>pipelines</TreeItemLabel>
+    <TreeGroup>
+      <TreeItem>
+        <TreeItemLabel>orders.sql</TreeItemLabel>
+      </TreeItem>
+    </TreeGroup>
+  </TreeItem>
+</Tree>
+```
+
+## Examples
+
+### Controlled expansion
+
+<ComponentPreview name="tree-controlled">
+  <TreeControlled />
+</ComponentPreview>

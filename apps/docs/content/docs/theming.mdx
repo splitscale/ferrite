@@ -1,0 +1,74 @@
+---
+title: Theming
+description: Ferrite is themed with CSS variables, so palette, density and dark mode are changed in CSS.
+---
+
+import { ThemingPalette } from '@/demos/theming-palette';
+import { ThemingShading } from '@/demos/theming-shading';
+import { ThemingDensity } from '@/demos/theming-density';
+
+## Palette
+
+The raw palette lives in `@splitscale/ferrite-tokens` as `--color-*` variables. Neutrals (ink, steel, frost) and four intent ramps (primary, success, warning, danger) each have steps 1 to 5.
+
+<ComponentPreview name="theming-palette">
+  <ThemingPalette />
+</ComponentPreview>
+
+## Shading strategy
+
+Solid controls use step 3 at rest, step 2 on hover and step 1 when active. Minimal controls (outline and ghost) use translucent subtle layers of step 3 instead. Borders are alpha-based, so they work on any surface.
+
+<ComponentPreview name="theming-shading">
+  <ThemingShading />
+</ComponentPreview>
+
+## Semantic tokens
+
+Components read only `--frte-*` tokens, never the raw palette.
+
+| Token | Purpose |
+| --- | --- |
+| `--frte-surface` | App background |
+| `--frte-surface-raised` | Cards and panels |
+| `--frte-surface-overlay` | Popovers, menus and dialogs |
+| `--frte-surface-hover` | Hover layer for neutral controls |
+| `--frte-surface-active` | Pressed layer for neutral controls |
+| `--frte-surface-selected` | Selected rows and items |
+| `--frte-border` | Default alpha border |
+| `--frte-border-strong` | Control and emphasized borders |
+| `--frte-text` | Primary text |
+| `--frte-text-muted` | Secondary text |
+| `--frte-text-disabled` | Disabled text |
+| `--frte-focus-ring` | Focus outline color |
+| `--frte-on-intent` | Text on solid intent fills |
+| `--frte-on-warning` | Text on the solid warning fill |
+| `--frte-intent-{name}` | Solid fill at rest (step 3) |
+| `--frte-intent-{name}-hover` | Solid fill on hover (step 2) |
+| `--frte-intent-{name}-active` | Solid fill when pressed (step 1) |
+| `--frte-intent-{name}-text` | Intent-colored text |
+| `--frte-intent-{name}-subtle` | Translucent intent layer |
+| `--frte-intent-{name}-subtle-active` | Stronger translucent layer when pressed |
+| `--frte-control-height-sm`, `-md`, `-lg` | Control heights |
+| `--frte-table-row-height` | Table row height |
+| `--frte-panel-padding` | Panel padding |
+| `--frte-gap` | Default gap between controls |
+| `--frte-body-size`, `--frte-body-line-height` | Body text metrics |
+
+`{name}` is one of `primary`, `success`, `warning` or `danger`.
+
+## Density
+
+Ferrite is compact by default. Set `data-density="comfortable"` on any element to enlarge control heights, row height, padding, gap and body text for everything inside it.
+
+<ComponentPreview name="theming-density">
+  <ThemingDensity />
+</ComponentPreview>
+
+## Dark mode
+
+Add the `.dark` class to an ancestor, usually `html`. It redefines the semantic tokens for surfaces, borders, text, focus and intent text. Components never branch on the mode, so no component code changes.
+
+```html
+<html class="dark">
+```
