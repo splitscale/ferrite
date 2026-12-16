@@ -1,7 +1,7 @@
 import { Menu as BaseMenu } from "@base-ui-components/react/menu";
 import { Check, ChevronRight, Circle } from "lucide-react";
 import type * as React from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
+import { cn } from "@/registry/ferrite/lib/utils";
 import type { Intent } from "@/registry/ferrite/lib/props";
 import {
   itemStyles,
@@ -13,7 +13,7 @@ import {
   menuShortcutStyles,
   popupMotion,
   popupSurface,
-} from "./popup-styles";
+} from "@/registry/ferrite/lib/popup-styles";
 
 const DEFAULT_SIDE_OFFSET = 4;
 

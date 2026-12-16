@@ -1,8 +1,8 @@
 import { NumberField as NumberFieldPrimitive } from "@base-ui-components/react/number-field";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import type { ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
-import { inputGroupVariants } from "./input-group";
+import { cn } from "@/registry/ferrite/lib/utils";
+import { inputGroupVariants } from "@/registry/ferrite/ui/input-group";
 import type { VariantProps } from "class-variance-authority";
 
 export function NumberField({ className, ...props }: ComponentProps<typeof NumberFieldPrimitive.Root>) {

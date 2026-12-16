@@ -1,48 +1,9 @@
 import { ChevronRight } from "lucide-react";
-import { createContext, use, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from "react";
+import { useState, type ComponentProps, type KeyboardEvent, type ReactNode } from "react";
+import { useTreeItem } from "@/hooks/use-tree-item";
+import { DepthContext, ItemContext } from "@/lib/contexts/tree";
+import { BASE_PADDING_PX, findTarget, handleHorizontal, INDENT_PX, listItems } from "@/lib/helpers/tree";
 import { cn } from "@/lib/utils";
-
-const INDENT_PX = 16;
-const BASE_PADDING_PX = 4;
-const ITEM_SELECTOR = "[role=treeitem]:not([aria-disabled=true])";
-const TOGGLE_SELECTOR = "[data-slot=tree-item-toggle]";
-
-type ItemContextValue = {
-  expanded: boolean | undefined;
-};
-
-const ItemContext = createContext<ItemContextValue>({ expanded: undefined });
-const DepthContext = createContext(0);
-
-function listItems(tree: HTMLElement) {
-  return Array.from(tree.querySelectorAll<HTMLElement>(ITEM_SELECTOR));
-}
-
-function findParentItem(item: HTMLElement) {
-  return item.closest("[role=group]")?.parentElement?.querySelector<HTMLElement>(":scope > [role=treeitem]") ?? null;
-}
-
-function findTarget(key: string, tree: HTMLElement, current: HTMLElement) {
-  const items = listItems(tree);
-  const index = items.indexOf(current);
-  if (key === "ArrowDown") return items[index + 1];
-  if (key === "ArrowUp") return items[index - 1];
-  if (key === "Home") return items[0];
-  if (key === "End") return items[items.length - 1];
-  return undefined;
-}
-
-function handleHorizontal(key: string, current: HTMLElement, tree: HTMLElement) {
-  const expanded = current.getAttribute("aria-expanded");
-  const toggle = current.querySelector<HTMLElement>(TOGGLE_SELECTOR);
-  if (key === "ArrowRight") {
-    if (expanded === "false") toggle?.click();
-    else if (expanded === "true") findTarget("ArrowDown", tree, current)?.focus();
-    return;
-  }
-  if (expanded === "true") toggle?.click();
-  else findParentItem(current)?.focus();
-}
 
 export function Tree({ className, onKeyDown, onFocus, onBlur, ...props }: ComponentProps<"ul">) {
   const [hasFocus, setHasFocus] = useState(false);
@@ -119,8 +80,7 @@ export function TreeItemLabel({
   style,
   ...props
 }: TreeItemLabelProps) {
-  const { expanded } = use(ItemContext);
-  const depth = use(DepthContext);
+  const { expanded, depth } = useTreeItem();
   const hasCaret = expanded !== undefined;
   return (
     <div
@@ -166,8 +126,7 @@ export function TreeItemLabel({
 }
 
 export function TreeGroup({ className, ...props }: ComponentProps<"ul">) {
-  const { expanded } = use(ItemContext);
-  const depth = use(DepthContext);
+  const { expanded, depth } = useTreeItem();
   if (expanded === false) return null;
   return (
     <DepthContext value={depth + 1}>

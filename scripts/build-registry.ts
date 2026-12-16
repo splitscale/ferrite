@@ -1,30 +1,33 @@
 import { mkdir, readdir, rm } from "node:fs/promises";
-import { basename, dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 
 const ROOT = join(import.meta.dir, "..");
 const REGISTRY_NAME = "ferrite";
 const REGISTRY_NAMESPACE = "@ferrite";
 const REGISTRY_HOMEPAGE = process.env.FERRITE_REGISTRY_HOMEPAGE ?? "https://github.com/splitscale/ferrite";
 const OUTPUT_DIR = join(ROOT, "registry", REGISTRY_NAME);
+const SOURCE_PACKAGES = ["react", "grid"] as const;
 const PEER_PACKAGES = new Set(["react", "react-dom"]);
-const SOURCE_EXTENSION = /\.tsx?$/;
-const TEST_FILE = /\.test\.tsx?$/;
-const IMPORT_SPECIFIER = /from\s+["']([^"']+)["']/g;
 const LOCAL_ALIAS = "@/";
-const REGISTRY_ALIAS = `@/registry/${REGISTRY_NAME}`;
-const REACT_ALIASES: AliasRewrites = [
-  [/(["'])@\/components\//g, `$1${REGISTRY_ALIAS}/ui/`],
-  [/(["'])@\/lib\//g, `$1${REGISTRY_ALIAS}/lib/`],
-];
-const GRID_ALIASES: AliasRewrites = [[/(["'])@\/(?!registry\/)/g, `$1${REGISTRY_ALIAS}/ui/`]];
-
-const REACT_DIR = join(ROOT, "packages", "react", "src");
-const GRID_DIR = join(ROOT, "packages", "grid", "src");
+const TOKENS_ITEM = "tokens";
+const SOURCE_EXTENSION = /\.tsx?$/;
+const IMPORT_SPECIFIER = /from\s+["']([^"']+)["']/g;
 const TOKENS_FILE = join(ROOT, "packages", "tokens", "src", "ferrite.css");
+const TOKENS_DOCS = "Import styles/ferrite.css in your global CSS right after @import \"tailwindcss\";";
 
-type AliasRewrites = ReadonlyArray<readonly [RegExp, string]>;
+type ItemType = "registry:ui" | "registry:hook" | "registry:lib" | "registry:file";
 
-type ItemType = "registry:ui" | "registry:lib" | "registry:file";
+interface FolderRule {
+  readonly sourceFolder: string;
+  readonly registryFolder: string;
+  readonly type: ItemType;
+}
+
+const FOLDER_RULES: readonly FolderRule[] = [
+  { sourceFolder: "components", registryFolder: "ui", type: "registry:ui" },
+  { sourceFolder: "hooks", registryFolder: "hooks", type: "registry:hook" },
+  { sourceFolder: "lib", registryFolder: "lib", type: "registry:lib" },
+];
 
 interface RegistryFile {
   readonly path: string;
@@ -42,19 +45,18 @@ interface RegistryItem {
   readonly docs?: string;
 }
 
-interface SourceUnit {
-  readonly name: string;
-  readonly type: ItemType;
-  readonly sourceFiles: readonly string[];
-  readonly outputSubdir: string;
-  readonly aliases: AliasRewrites;
+interface SourceFile {
+  readonly absolutePath: string;
+  readonly modulePath: string;
+  readonly rule: FolderRule;
+  readonly dependencyVersions: ReadonlyMap<string, string>;
 }
 
-const versions = await collectDependencyVersions();
 await rm(OUTPUT_DIR, { recursive: true, force: true });
 
-const units = [...(await libUnits()), ...(await componentUnits()), await gridUnit()];
-const items = [await tokensItem(), ...(await Promise.all(units.map(buildItem)))];
+const sources = (await Promise.all(SOURCE_PACKAGES.map(collectPackageSources))).flat();
+assertUniqueItemNames(sources);
+const items = [await buildTokensItem(), ...(await Promise.all(sources.map(buildItem)))];
 
 await Bun.write(
   join(ROOT, "registry.json"),
@@ -67,20 +69,44 @@ await Bun.write(
 
 console.log(`registry.json: ${items.length} items`);
 
-async function collectDependencyVersions(): Promise<ReadonlyMap<string, string>> {
-  const manifests = await Promise.all(
-    ["react", "grid"].map((pkg) => Bun.file(join(ROOT, "packages", pkg, "package.json")).json()),
+async function collectPackageSources(packageName: string): Promise<SourceFile[]> {
+  const packageDir = join(ROOT, "packages", packageName);
+  const manifest = await Bun.file(join(packageDir, "package.json")).json();
+  const dependencyVersions = new Map(Object.entries<string>(manifest.dependencies ?? {}));
+  const sourceDir = join(packageDir, "src");
+  const perRule = await Promise.all(
+    FOLDER_RULES.map(async (rule) => {
+      const files = await listSourceFiles(join(sourceDir, rule.sourceFolder));
+      return files.map((absolutePath) => ({
+        absolutePath,
+        modulePath: relative(sourceDir, absolutePath).replace(SOURCE_EXTENSION, ""),
+        rule,
+        dependencyVersions,
+      }));
+    }),
   );
-  return new Map(manifests.flatMap((manifest) => Object.entries<string>(manifest.dependencies ?? {})));
+  return perRule.flat();
 }
 
-async function listSources(dir: string): Promise<string[]> {
-  const entries = await readdir(dir);
-  return entries.filter((entry) => SOURCE_EXTENSION.test(entry) && !TEST_FILE.test(entry)).map((entry) => join(dir, entry));
+async function listSourceFiles(dir: string): Promise<string[]> {
+  const entries = await readdir(dir, { recursive: true, withFileTypes: true }).catch(() => []);
+  return entries
+    .filter((entry) => entry.isFile() && SOURCE_EXTENSION.test(entry.name))
+    .map((entry) => join(entry.parentPath, entry.name));
 }
 
-function stripExtension(file: string): string {
-  return basename(file).replace(SOURCE_EXTENSION, "");
+function assertUniqueItemNames(files: readonly SourceFile[]): void {
+  const names = files.map((file) => itemName(file.modulePath));
+  const duplicates = names.filter((name, index) => names.indexOf(name) !== index);
+  if (duplicates.length > 0) {
+    throw new Error(`Duplicate registry item names: ${[...new Set(duplicates)].join(", ")}`);
+  }
+}
+
+function itemName(modulePath: string): string {
+  const [folder = "", ...rest] = modulePath.split("/");
+  const isTopLevelFolder = FOLDER_RULES.some((rule) => rule.sourceFolder === folder);
+  return (isTopLevelFolder ? rest : [folder, ...rest]).join("-");
 }
 
 function titleCase(name: string): string {
@@ -90,93 +116,78 @@ function titleCase(name: string): string {
     .join(" ");
 }
 
-async function libUnits(): Promise<SourceUnit[]> {
-  const files = await listSources(join(REACT_DIR, "lib"));
-  return files.map((file) => ({ name: stripExtension(file), type: "registry:lib", sourceFiles: [file], outputSubdir: "lib", aliases: REACT_ALIASES }));
-}
-
-async function componentUnits(): Promise<SourceUnit[]> {
-  const files = await listSources(join(REACT_DIR, "components"));
-  return files.map((file) => ({ name: stripExtension(file), type: "registry:ui", sourceFiles: [file], outputSubdir: "ui", aliases: REACT_ALIASES }));
-}
-
-async function gridUnit(): Promise<SourceUnit> {
-  const files = await listSources(GRID_DIR);
-  const sourceFiles = files.filter((file) => stripExtension(file) !== "index");
-  return { name: "data-grid", type: "registry:ui", sourceFiles, outputSubdir: "ui", aliases: GRID_ALIASES };
-}
-
-async function tokensItem(): Promise<RegistryItem> {
+async function buildTokensItem(): Promise<RegistryItem> {
   const outputPath = join(OUTPUT_DIR, "styles", "ferrite.css");
   await writeOutput(outputPath, await Bun.file(TOKENS_FILE).text());
   return {
-    name: "tokens",
+    name: TOKENS_ITEM,
     type: "registry:file",
     title: "Ferrite Tokens",
-    files: [{ path: relativeToRoot(outputPath), type: "registry:file", target: "~/styles/ferrite.css" }],
-    docs: 'Import the tokens after Tailwind in your global CSS: @import "tailwindcss"; @import "./styles/ferrite.css";',
+    files: [{ path: relative(ROOT, outputPath), type: "registry:file", target: "~/styles/ferrite.css" }],
+    docs: TOKENS_DOCS,
   };
 }
 
-async function buildItem(unit: SourceUnit): Promise<RegistryItem> {
-  const sources = await Promise.all(unit.sourceFiles.map((file) => Bun.file(file).text()));
-  const ownNames = new Set(unit.sourceFiles.map(stripExtension));
-  const specifiers = sources.flatMap(importSpecifiers);
-  const files = await Promise.all(
-    unit.sourceFiles.map((file, index) => writeUnitFile({ unit, file, source: sources[index] ?? "" })),
-  );
+async function buildItem(file: SourceFile): Promise<RegistryItem> {
+  const source = await Bun.file(file.absolutePath).text();
+  const specifiers = importSpecifiers(source);
+  const outputPath = join(OUTPUT_DIR, registryModulePath(file.modulePath) + extensionOf(file.absolutePath));
+  await writeOutput(outputPath, rewriteLocalImports(source));
+  const name = itemName(file.modulePath);
   return {
-    name: unit.name,
-    type: unit.type,
-    title: titleCase(unit.name),
-    dependencies: npmDependencies(specifiers),
-    registryDependencies: registryDependencies({ specifiers, ownNames }),
-    files,
+    name,
+    type: file.rule.type,
+    title: titleCase(name),
+    dependencies: npmDependencies({ specifiers, versions: file.dependencyVersions }),
+    registryDependencies: registryDependencies(specifiers),
+    files: [{ path: relative(ROOT, outputPath), type: file.rule.type }],
   };
 }
 
-async function writeUnitFile({ unit, file, source }: { unit: SourceUnit; file: string; source: string }): Promise<RegistryFile> {
-  const outputPath = join(OUTPUT_DIR, unit.outputSubdir, basename(file));
-  await writeOutput(outputPath, rewriteAliases({ source, aliases: unit.aliases }));
-  return { path: relativeToRoot(outputPath), type: unit.type };
+function extensionOf(path: string): string {
+  return path.match(SOURCE_EXTENSION)?.[0] ?? "";
+}
+
+function registryModulePath(modulePath: string): string {
+  const rule = FOLDER_RULES.find((candidate) => modulePath.startsWith(`${candidate.sourceFolder}/`));
+  if (!rule) {
+    throw new Error(`No registry folder rule for ${modulePath}`);
+  }
+  return `${rule.registryFolder}${modulePath.slice(rule.sourceFolder.length)}`;
 }
 
 function importSpecifiers(source: string): string[] {
   return [...source.matchAll(IMPORT_SPECIFIER)].map((match) => match[1] ?? "");
 }
 
-function rewriteAliases({ source, aliases }: { source: string; aliases: AliasRewrites }): string {
-  return aliases.reduce((rewritten, [pattern, replacement]) => rewritten.replace(pattern, replacement), source);
+function isLocalSpecifier(specifier: string): boolean {
+  return specifier.startsWith(LOCAL_ALIAS);
+}
+
+function rewriteLocalImports(source: string): string {
+  return source.replace(IMPORT_SPECIFIER, (statement, specifier: string) =>
+    isLocalSpecifier(specifier)
+      ? statement.replace(specifier, `@/registry/${REGISTRY_NAME}/${registryModulePath(specifier.slice(LOCAL_ALIAS.length))}`)
+      : statement,
+  );
 }
 
 function packageRoot(specifier: string): string {
-  const segments = specifier.split("/");
   const rootSegmentCount = specifier.startsWith("@") ? 2 : 1;
-  return segments.slice(0, rootSegmentCount).join("/");
+  return specifier.split("/").slice(0, rootSegmentCount).join("/");
 }
 
-function isBareSpecifier(specifier: string): boolean {
-  return !specifier.startsWith(LOCAL_ALIAS);
-}
-
-function npmDependencies(specifiers: readonly string[]): string[] {
-  const roots = new Set(specifiers.filter(isBareSpecifier).map(packageRoot));
+function npmDependencies({ specifiers, versions }: { specifiers: readonly string[]; versions: ReadonlyMap<string, string> }): string[] {
+  const roots = new Set(specifiers.filter((specifier) => !isLocalSpecifier(specifier)).map(packageRoot));
   return [...roots]
     .filter((root) => !PEER_PACKAGES.has(root))
     .map((root) => `${root}@${versions.get(root) ?? "latest"}`)
     .sort();
 }
 
-function registryDependencies({ specifiers, ownNames }: { specifiers: readonly string[]; ownNames: ReadonlySet<string> }): string[] {
-  const localNames = specifiers
-    .filter((specifier) => !isBareSpecifier(specifier))
-    .map((specifier) => basename(specifier))
-    .filter((name) => !ownNames.has(name));
-  return [...new Set(["tokens", ...localNames])].map((name) => `${REGISTRY_NAMESPACE}/${name}`).sort();
-}
-
-function relativeToRoot(path: string): string {
-  return path.slice(ROOT.length + 1);
+function registryDependencies(specifiers: readonly string[]): string[] {
+  const localNames = specifiers.filter(isLocalSpecifier).map((specifier) => itemName(specifier.slice(LOCAL_ALIAS.length)));
+  return [...new Set([TOKENS_ITEM, ...localNames])].map((name) => `${REGISTRY_NAMESPACE}/${name}`).sort();
 }
 
 async function writeOutput(path: string, contents: string): Promise<void> {

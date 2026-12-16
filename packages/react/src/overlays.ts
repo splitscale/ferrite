@@ -8,3 +8,5 @@ export * from "@/components/context-menu";
 export * from "@/components/toast";
 export * from "@/components/hotkeys";
 export * from "@/components/panel-stack";
+export * from "@/hooks/use-hotkeys";
+export * from "@/hooks/use-toast";

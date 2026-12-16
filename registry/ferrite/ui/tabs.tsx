@@ -1,6 +1,6 @@
 import { Tabs as TabsPrimitive } from "@base-ui-components/react/tabs";
 import type { ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
+import { cn } from "@/registry/ferrite/lib/utils";
 
 export function Tabs({ className, ...props }: ComponentProps<typeof TabsPrimitive.Root>) {
   return (

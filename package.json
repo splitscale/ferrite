@@ -9,7 +9,7 @@
     "build": "bun run --filter './packages/*' build",
     "typecheck": "bun run --filter './packages/*' typecheck",
     "test": "bun run --filter './packages/*' test",
-    "registry": "bun scripts/build-registry.ts && bunx shadcn@latest build registry.json --output public/r"
+    "registry": "bun scripts/build-registry.ts && bun x shadcn@latest build registry.json --output public/r"
   },
   "devDependencies": {
     "typescript": "^5.9.0"

@@ -1,10 +1,10 @@
 import { AlertDialog as BaseAlertDialog } from "@base-ui-components/react/alert-dialog";
 import { cva, type VariantProps } from "class-variance-authority";
 import type * as React from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
+import { cn } from "@/registry/ferrite/lib/utils";
 import type { Intent } from "@/registry/ferrite/lib/props";
-import { buttonVariants } from "./button";
-import { overlayBackdropStyles } from "./popup-styles";
+import { buttonVariants } from "@/registry/ferrite/ui/button";
+import { overlayBackdropStyles } from "@/registry/ferrite/lib/popup-styles";
 
 export const alertDialogMediaVariants = cva(
   "inline-flex size-10 shrink-0 items-center justify-center rounded-full [&>svg]:size-5",

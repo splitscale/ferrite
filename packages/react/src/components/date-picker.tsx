@@ -1,32 +1,25 @@
-import { endOfDay, format, isAfter, isBefore, isValid, parse, startOfDay } from "date-fns";
+import { isBefore } from "date-fns";
 import { CalendarIcon } from "lucide-react";
-import { useEffect, useState } from "react";
 import { Calendar } from "@/components/calendar";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/input-group";
+import { useSyncedText } from "@/hooks/use-synced-text";
+import { RANGE_SEPARATOR, disabledMatchers, formatDate, formatRange, parseBoundedDate } from "@/lib/helpers/date";
+import type { DateBounds, DateRangeValue } from "@/lib/types/date";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/popover";
 
 const DEFAULT_FORMAT = "yyyy-MM-dd";
 const DEFAULT_PLACEHOLDER = "Select date";
 const DEFAULT_RANGE_PLACEHOLDER = "Select date range";
-const RANGE_SEPARATOR = " – ";
 const RANGE_MONTHS = 2;
 const SINGLE_MONTHS = 1;
-
-export interface DateRangeValue {
-  from?: Date;
-  to?: Date;
-}
-
-interface DateBounds {
-  minDate?: Date;
-  maxDate?: Date;
-}
 
 interface PickerBaseProps extends DateBounds {
   placeholder?: string;
   formatStr?: string;
   disabled?: boolean;
 }
+
+export type { DateRangeValue };
 
 export interface DatePickerProps extends PickerBaseProps {
   value?: Date;
@@ -41,37 +34,6 @@ export interface DateRangePickerProps extends PickerBaseProps {
 interface ParseOptions extends DateBounds {
   text: string;
   formatStr: string;
-}
-
-function isWithinBounds(date: Date, { minDate, maxDate }: DateBounds) {
-  const belowMin = minDate !== undefined && isBefore(date, startOfDay(minDate));
-  const aboveMax = maxDate !== undefined && isAfter(date, endOfDay(maxDate));
-  return !belowMin && !aboveMax;
-}
-
-function parseBoundedDate({ text, formatStr, ...bounds }: ParseOptions) {
-  const parsed = parse(text.trim(), formatStr, new Date());
-  return isValid(parsed) && isWithinBounds(parsed, bounds) ? parsed : undefined;
-}
-
-function formatDate(date: Date | undefined, formatStr: string) {
-  return date ? format(date, formatStr) : "";
-}
-
-function formatRange(value: DateRangeValue | undefined, formatStr: string) {
-  if (!value?.from) return "";
-  const start = formatDate(value.from, formatStr);
-  return value.to ? `${start}${RANGE_SEPARATOR}${formatDate(value.to, formatStr)}` : start;
-}
-
-function disabledMatchers({ minDate, maxDate }: DateBounds) {
-  return [...(minDate ? [{ before: minDate }] : []), ...(maxDate ? [{ after: maxDate }] : [])];
-}
-
-function useSyncedText(formatted: string) {
-  const [text, setText] = useState(formatted);
-  useEffect(() => setText(formatted), [formatted]);
-  return [text, setText] as const;
 }
 
 interface PickerShellProps {

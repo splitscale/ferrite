@@ -1,24 +1,7 @@
-import { createContext, use, useEffect, useRef, useState, type ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
-
-interface EditableContextValue {
-  value: string;
-  editing: boolean;
-  placeholder: string;
-  disabled: boolean;
-  start: () => void;
-  commit: () => void;
-  cancel: () => void;
-  setDraft: (draft: string) => void;
-}
-
-const EditableContext = createContext<EditableContextValue | null>(null);
-
-function useEditable() {
-  const context = use(EditableContext);
-  if (!context) throw new Error("Editable parts must be rendered inside Editable");
-  return context;
-}
+import { useEffect, useRef, useState, type ComponentProps } from "react";
+import { useEditable } from "@/registry/ferrite/hooks/use-editable";
+import { EditableContext } from "@/registry/ferrite/lib/contexts/editable";
+import { cn } from "@/registry/ferrite/lib/utils";
 
 export interface EditableProps extends Omit<ComponentProps<"div">, "defaultValue" | "onChange"> {
   value?: string;

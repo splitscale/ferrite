@@ -1,34 +1,15 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import {
-  createContext,
-  use,
   useState,
   type ClipboardEvent,
   type ComponentProps,
   type KeyboardEvent,
 } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
-
-const DEFAULT_SEPARATOR = /[,\n\r]/;
-
-interface TagsInputContextValue {
-  values: readonly string[];
-  disabled: boolean;
-  separator: RegExp;
-  addOnBlur: boolean;
-  addOnPaste: boolean;
-  add: (items: readonly string[]) => void;
-  remove: (index: number) => void;
-}
-
-const TagsInputContext = createContext<TagsInputContextValue | null>(null);
-
-function useTagsInput() {
-  const context = use(TagsInputContext);
-  if (!context) throw new Error("TagsInput parts must be rendered inside TagsInput");
-  return context;
-}
+import { useTagsInput } from "@/registry/ferrite/hooks/use-tags-input";
+import { DEFAULT_SEPARATOR } from "@/registry/ferrite/lib/helpers/tags-input";
+import { TagsInputContext } from "@/registry/ferrite/lib/contexts/tags-input";
+import { cn } from "@/registry/ferrite/lib/utils";
 
 export const tagsInputVariants = cva(
   "flex min-h-[var(--frte-control-height-md)] w-full min-w-0 items-center rounded-sm border bg-surface-raised px-1 py-0.5 text-body text-fg transition-colors duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-focus aria-disabled:cursor-not-allowed aria-disabled:opacity-50",

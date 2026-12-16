@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, ReactNode } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
-import { Label } from "./label";
+import { cn } from "@/registry/ferrite/lib/utils";
+import { Label } from "@/registry/ferrite/ui/label";
 
 export function FieldSet({ className, ...props }: ComponentProps<"fieldset">) {
   return (

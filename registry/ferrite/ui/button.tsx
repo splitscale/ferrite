@@ -1,8 +1,8 @@
 import { Button as ButtonPrimitive } from "@base-ui-components/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
-import { Spinner } from "./spinner";
+import { cn } from "@/registry/ferrite/lib/utils";
+import { Spinner } from "@/registry/ferrite/ui/spinner";
 
 export const buttonVariants = cva(
   "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border text-body font-medium no-underline transition-colors duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50 disabled:text-fg-disabled data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[disabled]:text-fg-disabled aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",

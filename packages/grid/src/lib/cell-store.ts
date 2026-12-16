@@ -1,6 +1,4 @@
-import { useCallback, useSyncExternalStore } from 'react';
-
-type Listener = () => void;
+import type { Listener } from '@/lib/types/cell-store';
 type PageEntry = { index: number; id: string };
 
 export function createCellStore<T extends Record<string, unknown>>() {
@@ -138,28 +136,3 @@ export function createCellStore<T extends Record<string, unknown>>() {
 }
 
 export type CellStore<T extends Record<string, unknown>> = ReturnType<typeof createCellStore<T>>;
-
-export function useCellValue<T extends Record<string, unknown>, K extends keyof T>(
-  store: CellStore<T>,
-  rowId: string | undefined,
-  colId: K
-): T[K] | undefined {
-  const subscribe = useCallback(
-    (listener: Listener) => store.subscribe(rowId, String(colId), listener),
-    [store, rowId, colId]
-  );
-  const getSnapshot = useCallback(() => store.getCell(rowId, colId), [store, rowId, colId]);
-  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
-}
-
-export function useRowIdAt<T extends Record<string, unknown>>(
-  store: CellStore<T>,
-  index: number
-): string | undefined {
-  const subscribe = useCallback(
-    (listener: Listener) => store.subscribeRowIndex(index, listener),
-    [store, index]
-  );
-  const getSnapshot = useCallback(() => store.getRowIdAt(index), [store, index]);
-  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
-}

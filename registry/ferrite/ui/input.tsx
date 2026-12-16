@@ -1,7 +1,7 @@
 import { Input as InputPrimitive } from "@base-ui-components/react/input";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
+import { cn } from "@/registry/ferrite/lib/utils";
 
 export const inputVariants = cva(
   "w-full min-w-0 rounded-sm border bg-surface-raised text-body text-fg transition-colors duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] outline-none placeholder:text-fg-muted file:mr-2 file:border-0 file:bg-transparent file:text-body file:font-medium focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50 disabled:text-fg-disabled read-only:bg-transparent aria-invalid:border-danger",

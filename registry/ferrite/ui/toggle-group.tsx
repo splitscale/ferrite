@@ -1,12 +1,10 @@
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui-components/react/toggle-group";
 import type { VariantProps } from "class-variance-authority";
-import { createContext, use, type ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
-import { Toggle, type toggleVariants } from "./toggle";
-
-type ToggleGroupContextValue = VariantProps<typeof toggleVariants>;
-
-const ToggleGroupContext = createContext<ToggleGroupContextValue>({});
+import type { ComponentProps } from "react";
+import { useToggleGroup } from "@/registry/ferrite/hooks/use-toggle-group";
+import { ToggleGroupContext, type ToggleGroupContextValue } from "@/registry/ferrite/lib/contexts/toggle-group";
+import { cn } from "@/registry/ferrite/lib/utils";
+import { Toggle, type toggleVariants } from "@/registry/ferrite/ui/toggle";
 
 export function ToggleGroup({
   className,
@@ -35,7 +33,7 @@ export function ToggleGroupItem({
   size,
   ...props
 }: ComponentProps<typeof Toggle>) {
-  const context = use(ToggleGroupContext);
+  const context = useToggleGroup();
   return (
     <Toggle
       data-slot="toggle-group-item"

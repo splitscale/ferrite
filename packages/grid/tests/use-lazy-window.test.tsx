@@ -1,7 +1,7 @@
 import { renderHook, act } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { createCellStore } from '@/cell-store';
-import { useLazyWindow } from '@/use-lazy-window';
+import { createCellStore } from '@/lib/cell-store';
+import { useLazyWindow } from '@/hooks/use-lazy-window';
 
 type Row = { name: string };
 

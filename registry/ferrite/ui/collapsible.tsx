@@ -1,6 +1,6 @@
 import { Collapsible as CollapsiblePrimitive } from "@base-ui-components/react/collapsible";
 import type { ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
+import { cn } from "@/registry/ferrite/lib/utils";
 
 export function Collapsible(props: ComponentProps<typeof CollapsiblePrimitive.Root>) {
   return <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />;

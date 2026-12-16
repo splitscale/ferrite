@@ -1,24 +1,7 @@
-import { createContext, use, useEffect, useRef, useState, type ComponentProps } from "react";
+import { useEffect, useRef, useState, type ComponentProps } from "react";
+import { useEditable } from "@/hooks/use-editable";
+import { EditableContext } from "@/lib/contexts/editable";
 import { cn } from "@/lib/utils";
-
-interface EditableContextValue {
-  value: string;
-  editing: boolean;
-  placeholder: string;
-  disabled: boolean;
-  start: () => void;
-  commit: () => void;
-  cancel: () => void;
-  setDraft: (draft: string) => void;
-}
-
-const EditableContext = createContext<EditableContextValue | null>(null);
-
-function useEditable() {
-  const context = use(EditableContext);
-  if (!context) throw new Error("Editable parts must be rendered inside Editable");
-  return context;
-}
 
 export interface EditableProps extends Omit<ComponentProps<"div">, "defaultValue" | "onChange"> {
   value?: string;

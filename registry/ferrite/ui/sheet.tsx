@@ -2,9 +2,9 @@ import { Dialog as BaseSheet } from "@base-ui-components/react/dialog";
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import type * as React from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
-import { dialogCloseStyles } from "./dialog";
-import { overlayBackdropStyles } from "./popup-styles";
+import { cn } from "@/registry/ferrite/lib/utils";
+import { dialogCloseStyles } from "@/registry/ferrite/ui/dialog";
+import { overlayBackdropStyles } from "@/registry/ferrite/lib/popup-styles";
 
 export const sheetContentVariants = cva(
   "fixed z-[var(--frte-z-modal)] flex flex-col overflow-hidden border-border bg-surface-overlay text-fg shadow-lg outline-none transition-transform duration-[var(--frte-duration-overlay)] ease-[var(--frte-ease)]",

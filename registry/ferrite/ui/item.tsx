@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
-import { Separator } from "./separator";
+import { cn } from "@/registry/ferrite/lib/utils";
+import { Separator } from "@/registry/ferrite/ui/separator";
 
 export const itemVariants = cva(
   "flex flex-wrap items-center gap-3 rounded-md border border-transparent text-body outline-none transition-colors duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus [a&]:hover:bg-surface-hover [a&]:cursor-pointer",

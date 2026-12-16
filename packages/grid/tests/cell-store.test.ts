@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createCellStore } from '@/cell-store';
+import { createCellStore } from '@/lib/cell-store';
 
 type Row = { name: string; value: number };
 

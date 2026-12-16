@@ -10,13 +10,30 @@ import {
   type Updater,
 } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { useCellValue, useRowIdAt, type CellStore } from '@/cell-store';
-import { useLazyWindow, type FetchPage } from '@/use-lazy-window';
-
-export interface SelectionRegion {
-  rows: [number, number];
-  cols: [number, number];
-}
+import { useCellValue } from '@/hooks/use-cell-value';
+import { useRowIdAt } from '@/hooks/use-row-id-at';
+import { useLazyWindow } from '@/hooks/use-lazy-window';
+import type { CellStore } from '@/lib/cell-store';
+import {
+  DENSITY_ROW_HEIGHT,
+  DEFAULT_COLUMN_WIDTH,
+  DEFAULT_MIN_COLUMN_WIDTH,
+  DEFAULT_HEIGHT,
+  DEFAULT_PAGE_SIZE,
+  DEFAULT_KEEP_RADIUS_PAGES,
+  PRIMARY_MOUSE_BUTTON,
+  HEADER_Z_INDEX,
+  TAB_SEPARATOR,
+  LINE_SEPARATOR,
+  EMPTY_ROWS,
+} from '@/lib/constants/data-grid';
+import { isPrintableKey } from '@/lib/helpers/keyboard';
+import { frozenStyle } from '@/lib/helpers/layout';
+import { normalizeRegion, regionContains } from '@/lib/helpers/region';
+import type { EditState } from '@/lib/types/edit';
+import type { ColumnLayout } from '@/lib/types/layout';
+import type { FetchPage } from '@/lib/types/lazy-window';
+import type { CellPosition, SelectionRegion } from '@/lib/types/region';
 
 export interface CellContextMenuInfo {
   rowIndex: number;
@@ -62,56 +79,6 @@ export interface DataGridProps<T extends Record<string, unknown>> {
   onSelection?: (regions: SelectionRegion[]) => void;
   onCellEdit?: (rowId: string, columnId: string, nextValue: string) => void;
   onCellContextMenu?: (event: ReactMouseEvent<HTMLElement>, info: CellContextMenuInfo) => void;
-}
-
-interface CellPosition {
-  row: number;
-  col: number;
-}
-
-interface ColumnLayout {
-  width: number;
-  left: number;
-  isFrozen: boolean;
-  isLastFrozen: boolean;
-}
-
-interface EditState extends CellPosition {
-  initial: string | undefined;
-}
-
-const DENSITY_ROW_HEIGHT = { compact: 28, comfortable: 36 } as const;
-const DEFAULT_COLUMN_WIDTH = 150;
-const DEFAULT_MIN_COLUMN_WIDTH = 40;
-const DEFAULT_HEIGHT = 480;
-const DEFAULT_PAGE_SIZE = 100;
-const DEFAULT_KEEP_RADIUS_PAGES = 5;
-const PRIMARY_MOUSE_BUTTON = 0;
-const STICKY_Z_INDEX = 'var(--frte-z-sticky)';
-const HEADER_Z_INDEX = 'calc(var(--frte-z-sticky) + 1)';
-const TAB_SEPARATOR = '\t';
-const LINE_SEPARATOR = '\n';
-const EMPTY_ROWS: never[] = [];
-
-function normalizeRegion(first: CellPosition, second: CellPosition): SelectionRegion {
-  return {
-    rows: [Math.min(first.row, second.row), Math.max(first.row, second.row)],
-    cols: [Math.min(first.col, second.col), Math.max(first.col, second.col)],
-  };
-}
-
-function regionContains(region: SelectionRegion, { row, col }: CellPosition) {
-  return (
-    row >= region.rows[0] && row <= region.rows[1] && col >= region.cols[0] && col <= region.cols[1]
-  );
-}
-
-function isPrintableKey(event: KeyboardEvent<HTMLElement>) {
-  return event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey;
-}
-
-function frozenStyle(layout: ColumnLayout): React.CSSProperties {
-  return layout.isFrozen ? { position: 'sticky', left: layout.left, zIndex: STICKY_Z_INDEX } : {};
 }
 
 interface EditHandlers {

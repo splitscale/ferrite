@@ -1,7 +1,7 @@
 import { Progress as ProgressPrimitive } from "@base-ui-components/react/progress";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
+import { cn } from "@/registry/ferrite/lib/utils";
 
 export const progressIndicatorVariants = cva("h-full transition-[width] duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)]", {
   variants: {

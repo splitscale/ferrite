@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
+import { cn } from "@/registry/ferrite/lib/utils";
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
   return (

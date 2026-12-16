@@ -1,13 +1,10 @@
-import { useIsTruncated } from '@/use-is-truncated';
+import { useIsTruncated } from '@/hooks/use-is-truncated';
+import { toText } from '@/lib/helpers/format';
 
 export interface DataGridTruncatedCellProps {
   value: unknown;
   detectTruncation?: boolean;
   className?: string;
-}
-
-function toText(value: unknown) {
-  return value === undefined || value === null ? '' : String(value);
 }
 
 export function DataGridTruncatedCell({

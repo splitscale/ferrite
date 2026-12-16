@@ -1,8 +1,8 @@
 import { render, screen, act, fireEvent } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
-import { createCellStore } from '@/cell-store';
-import { DataGrid, type DataGridColumn } from '@/data-grid';
+import { createCellStore } from '@/lib/cell-store';
+import { DataGrid, type DataGridColumn } from '@/components/data-grid';
 
 type Row = { name: string; value: number };
 

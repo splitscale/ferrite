@@ -1,7 +1,7 @@
 import { Separator } from "@base-ui-components/react/separator";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
+import { cn } from "@/registry/ferrite/lib/utils";
 
 export const buttonGroupVariants = cva(
   "inline-flex w-fit items-stretch [&>*]:relative [&>*:focus-visible]:z-10",

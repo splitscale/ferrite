@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
+import { countFittingItems, listAncestors } from "@/registry/ferrite/lib/helpers/overflow-list";
+import { cn } from "@/registry/ferrite/lib/utils";
 
 export type OverflowCollapseFrom = "start" | "end";
 
@@ -12,37 +13,6 @@ export type OverflowListProps<Item> = {
   observeParents?: boolean;
   className?: string;
 };
-
-type Measurement = {
-  available: number;
-  gap: number;
-  overflowWidth: number;
-  itemWidths: ReadonlyArray<number>;
-};
-
-function countFittingItems({ available, gap, overflowWidth, itemWidths }: Measurement) {
-  const total = itemWidths.reduce((sum, width, index) => sum + width + (index > 0 ? gap : 0), 0);
-  if (total <= available) return itemWidths.length;
-  const budget = available - overflowWidth - gap;
-  const fitting = itemWidths.reduce(
-    (state, width) => {
-      const next = state.used + width + (state.count > 0 ? gap : 0);
-      return state.done || next > budget ? { ...state, done: true } : { used: next, count: state.count + 1, done: false };
-    },
-    { used: 0, count: 0, done: false },
-  );
-  return fitting.count;
-}
-
-function listAncestors(element: HTMLElement) {
-  const ancestors: HTMLElement[] = [];
-  let current = element.parentElement;
-  while (current) {
-    ancestors.push(current);
-    current = current.parentElement;
-  }
-  return ancestors;
-}
 
 export function OverflowList<Item>({
   items,

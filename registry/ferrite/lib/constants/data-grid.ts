@@ -1,0 +1,12 @@
+export const DENSITY_ROW_HEIGHT = { compact: 28, comfortable: 36 } as const;
+export const DEFAULT_COLUMN_WIDTH = 150;
+export const DEFAULT_MIN_COLUMN_WIDTH = 40;
+export const DEFAULT_HEIGHT = 480;
+export const DEFAULT_PAGE_SIZE = 100;
+export const DEFAULT_KEEP_RADIUS_PAGES = 5;
+export const PRIMARY_MOUSE_BUTTON = 0;
+export const STICKY_Z_INDEX = 'var(--frte-z-sticky)';
+export const HEADER_Z_INDEX = 'calc(var(--frte-z-sticky) + 1)';
+export const TAB_SEPARATOR = '\t';
+export const LINE_SEPARATOR = '\n';
+export const EMPTY_ROWS: never[] = [];

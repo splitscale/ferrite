@@ -1,7 +1,7 @@
 import { useRender } from "@base-ui-components/react/use-render";
 import { ChevronRight, Ellipsis } from "lucide-react";
 import type { ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
+import { cn } from "@/registry/ferrite/lib/utils";
 
 export function Breadcrumb(props: ComponentProps<"nav">) {
   return <nav data-slot="breadcrumb" aria-label="Breadcrumb" {...props} />;

@@ -1,7 +1,7 @@
 import { Popover as BasePopover } from "@base-ui-components/react/popover";
 import type * as React from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
-import { popupMotion, popupSurface } from "./popup-styles";
+import { cn } from "@/registry/ferrite/lib/utils";
+import { popupMotion, popupSurface } from "@/registry/ferrite/lib/popup-styles";
 
 const DEFAULT_SIDE_OFFSET = 6;
 

@@ -1,19 +1,12 @@
 import { ChevronLeft } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { usePanelStack } from "@/hooks/use-panel-stack";
+import { BACK_LABEL, MIN_STACK_SIZE } from "@/lib/helpers/panel-stack";
+import type { Panel, PanelActions, SlideOrigin } from "@/lib/types/panel-stack";
 import { cn } from "@/lib/utils";
 
-const MIN_STACK_SIZE = 1;
-const BACK_LABEL = "Back";
+export type { Panel, PanelActions } from "@/lib/types/panel-stack";
 
-export interface PanelActions {
-  openPanel: (panel: Panel) => void;
-  closePanel: () => void;
-}
-
-export interface Panel {
-  title?: ReactNode;
-  renderPanel: (actions: PanelActions) => ReactNode;
-}
 
 export interface PanelStackProps {
   stack?: ReadonlyArray<Panel>;
@@ -23,28 +16,6 @@ export interface PanelStackProps {
   renderActivePanelOnly?: boolean;
   showPanelHeader?: boolean;
   className?: string;
-}
-
-type SlideOrigin = "right" | "left" | "none";
-
-function resolveOrigin({ previous, current }: { previous: number; current: number }): SlideOrigin {
-  if (current === previous) return "none";
-  return current > previous ? "right" : "left";
-}
-
-function usePanelStack({ stack, initialPanel }: Pick<PanelStackProps, "stack" | "initialPanel">) {
-  const [internalStack, setInternalStack] = useState<ReadonlyArray<Panel>>(
-    initialPanel ? [initialPanel] : [],
-  );
-  const panels = stack ?? internalStack;
-  const previousLength = useRef(panels.length);
-  const origin = resolveOrigin({ previous: previousLength.current, current: panels.length });
-
-  useEffect(() => {
-    previousLength.current = panels.length;
-  }, [panels.length]);
-
-  return { panels, origin, setInternalStack, isControlled: stack !== undefined };
 }
 
 function PanelLayer({

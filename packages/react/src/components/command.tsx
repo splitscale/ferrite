@@ -103,9 +103,8 @@ function CommandShortcut({ className, ...props }: React.ComponentProps<typeof Kb
   return <Kbd data-slot="command-shortcut" className={cn("ml-auto", className)} {...props} />;
 }
 
-type CommandDialogProps = React.ComponentProps<typeof BaseDialog.Root> & {
-  className?: string;
-};
+type CommandDialogProps = Omit<React.ComponentProps<typeof BaseDialog.Root>, "children"> &
+  Pick<React.ComponentProps<"div">, "className" | "children">;
 
 function CommandDialog({ className, children, ...props }: CommandDialogProps) {
   return (

@@ -1,19 +1,9 @@
-import { useIsTruncated } from './use-is-truncated';
+import { prettify } from '@/registry/ferrite/lib/helpers/format';
+import { useIsTruncated } from '@/registry/ferrite/hooks/use-is-truncated';
 
 export interface DataGridJsonCellProps {
   value: unknown;
   detectTruncation?: boolean;
-}
-
-const JSON_INDENT = 2;
-
-function prettify(value: unknown) {
-  if (value === undefined) return '';
-  try {
-    return JSON.stringify(value, null, JSON_INDENT) ?? '';
-  } catch {
-    return String(value);
-  }
 }
 
 export function DataGridJsonCell({ value, detectTruncation = true }: DataGridJsonCellProps) {

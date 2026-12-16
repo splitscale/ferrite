@@ -1,7 +1,7 @@
 import { Checkbox as CheckboxPrimitive } from "@base-ui-components/react/checkbox";
 import { Check, Minus } from "lucide-react";
 import type { ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
+import { cn } from "@/registry/ferrite/lib/utils";
 
 export function Checkbox({
   className,

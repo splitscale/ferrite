@@ -1,31 +1,12 @@
 import { Toast as BaseToast } from "@base-ui-components/react/toast";
 import { cva } from "class-variance-authority";
 import { X } from "lucide-react";
-import type * as React from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
+import { cn } from "@/registry/ferrite/lib/utils";
+import { TOAST_LIMIT, toastManager } from "@/registry/ferrite/lib/helpers/toast";
 import type { Intent } from "@/registry/ferrite/lib/props";
+import type { ToastPosition } from "@/registry/ferrite/lib/types/toast";
 
-const DEFAULT_TIMEOUT_MS = 5000;
-const NO_AUTO_DISMISS_MS = 0;
-const TOAST_LIMIT = 5;
-
-export type ToastPosition =
-  | "top"
-  | "top-left"
-  | "top-right"
-  | "bottom"
-  | "bottom-left"
-  | "bottom-right";
-
-export interface ToastOptions {
-  title?: React.ReactNode;
-  description?: React.ReactNode;
-  intent?: Intent;
-  action?: { label: React.ReactNode; onClick: () => void };
-  timeout?: number;
-}
-
-const toastManager = BaseToast.createToastManager();
+export type { ToastOptions, ToastPosition } from "@/registry/ferrite/lib/types/toast";
 
 export const toastVariants = cva(
   "pointer-events-auto flex w-full items-start gap-2 rounded-lg border p-3 text-body shadow-md transition-[opacity,transform] duration-[var(--frte-duration-overlay)] ease-[var(--frte-ease)] data-[starting-style]:translate-y-2 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0",
@@ -59,26 +40,6 @@ export const toasterVariants = cva(
     defaultVariants: { position: "top" },
   },
 );
-
-function resolveTimeout({ intent, timeout }: Pick<ToastOptions, "intent" | "timeout">) {
-  if (timeout !== undefined) return timeout;
-  return intent === "danger" ? NO_AUTO_DISMISS_MS : DEFAULT_TIMEOUT_MS;
-}
-
-function useToast() {
-  return {
-    toast: ({ title, description, intent = "none", action, timeout }: ToastOptions) =>
-      toastManager.add({
-        title,
-        description,
-        type: intent,
-        timeout: resolveTimeout({ intent, timeout }),
-        priority: intent === "danger" ? "high" : "low",
-        actionProps: action ? { children: action.label, onClick: action.onClick } : undefined,
-      }),
-    dismiss: (id: string) => toastManager.close(id),
-  };
-}
 
 function ToastList() {
   const { toasts } = BaseToast.useToastManager();
@@ -132,4 +93,4 @@ function Toaster({
   );
 }
 
-export { Toaster, useToast };
+export { Toaster };

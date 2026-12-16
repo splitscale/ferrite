@@ -1,7 +1,7 @@
 import { Switch as SwitchPrimitive } from "@base-ui-components/react/switch";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
+import { cn } from "@/registry/ferrite/lib/utils";
 
 export const switchVariants = cva(
   "peer inline-flex shrink-0 cursor-pointer items-center rounded-full border border-border-strong bg-surface-active p-px outline-none transition-colors duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus data-[checked]:border-transparent data-[checked]:bg-primary data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",

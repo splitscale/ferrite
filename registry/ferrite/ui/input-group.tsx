@@ -1,9 +1,9 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
-import { Button, type ButtonProps } from "./button";
-import { Input } from "./input";
-import { Textarea } from "./textarea";
+import { cn } from "@/registry/ferrite/lib/utils";
+import { Button, type ButtonProps } from "@/registry/ferrite/ui/button";
+import { Input } from "@/registry/ferrite/ui/input";
+import { Textarea } from "@/registry/ferrite/ui/textarea";
 
 const FOCUS_RING =
   "has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-1 has-[[data-slot=input-group-control]:focus-visible]:outline-focus";

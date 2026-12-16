@@ -2,8 +2,8 @@ import { Dialog as BaseDialog } from "@base-ui-components/react/dialog";
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import type * as React from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
-import { overlayBackdropStyles } from "./popup-styles";
+import { cn } from "@/registry/ferrite/lib/utils";
+import { overlayBackdropStyles } from "@/registry/ferrite/lib/popup-styles";
 
 export const dialogContentVariants = cva(
   "fixed left-1/2 top-1/2 z-[var(--frte-z-modal)] flex max-h-[calc(100vh-2rem)] w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg border border-border bg-surface-overlay text-fg shadow-lg outline-none transition-[opacity,transform] duration-[var(--frte-duration-overlay)] ease-[var(--frte-ease)] data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0",

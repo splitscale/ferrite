@@ -1,10 +1,8 @@
 import { Slider as SliderPrimitive } from "@base-ui-components/react/slider";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
-import { cn } from "@/registry/ferrite/lib/cn";
-
-const DEFAULT_MIN = 0;
-const DEFAULT_MAX = 100;
+import { DEFAULT_MAX, DEFAULT_MIN, toThumbCount } from "@/registry/ferrite/lib/helpers/slider";
+import { cn } from "@/registry/ferrite/lib/utils";
 
 export const sliderRangeVariants = cva("rounded-full", {
   variants: {
@@ -18,11 +16,6 @@ export const sliderRangeVariants = cva("rounded-full", {
   },
   defaultVariants: { intent: "primary" },
 });
-
-function toThumbCount(value: unknown, defaultValue: unknown) {
-  const source = value ?? defaultValue;
-  return Array.isArray(source) ? source.length : 1;
-}
 
 export function Slider({
   className,

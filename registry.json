@@ -14,23 +14,1144 @@
           "target": "~/styles/ferrite.css"
         }
       ],
-      "docs": "Import the tokens after Tailwind in your global CSS: @import \"tailwindcss\"; @import \"./styles/ferrite.css\";"
+      "docs": "Import styles/ferrite.css in your global CSS right after @import \"tailwindcss\";"
     },
     {
-      "name": "cn",
-      "type": "registry:lib",
-      "title": "Cn",
-      "dependencies": [
-        "clsx@^2.1.1",
-        "tailwind-merge@^3.3.0"
+      "name": "hotkeys",
+      "type": "registry:ui",
+      "title": "Hotkeys",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/contexts-hotkeys",
+        "@ferrite/dialog",
+        "@ferrite/helpers-hotkeys",
+        "@ferrite/kbd",
+        "@ferrite/tokens",
+        "@ferrite/types-hotkeys",
+        "@ferrite/use-hotkeys-context"
       ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/hotkeys.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "dependencies": [
+        "date-fns@^4.4.0",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/calendar",
+        "@ferrite/helpers-date",
+        "@ferrite/input-group",
+        "@ferrite/popover",
+        "@ferrite/tokens",
+        "@ferrite/types-date",
+        "@ferrite/use-synced-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timezone-select",
+      "type": "registry:ui",
+      "title": "Timezone Select",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/combobox",
+        "@ferrite/helpers-timezone",
+        "@ferrite/tokens",
+        "@ferrite/types-timezone"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/timezone-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/spinner",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/dialog",
+        "@ferrite/popup-styles",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/label",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "overflow-list",
+      "type": "registry:ui",
+      "title": "Overflow List",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/helpers-overflow-list",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/overflow-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tags-input",
+      "type": "registry:ui",
+      "title": "Tags Input",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/contexts-tags-input",
+        "@ferrite/helpers-tags-input",
+        "@ferrite/tokens",
+        "@ferrite/use-tags-input",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/tags-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/helpers-toast",
+        "@ferrite/props",
+        "@ferrite/tokens",
+        "@ferrite/types-toast",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/popup-styles",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/separator",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/kbd",
+        "@ferrite/popup-styles",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/contexts-toggle-group",
+        "@ferrite/toggle",
+        "@ferrite/tokens",
+        "@ferrite/use-toggle-group",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/input",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "editable",
+      "type": "registry:ui",
+      "title": "Editable",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/contexts-editable",
+        "@ferrite/tokens",
+        "@ferrite/use-editable",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/editable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/button",
+        "@ferrite/input",
+        "@ferrite/textarea",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/props",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/helpers-slider",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/popup-styles",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/button",
+        "@ferrite/popup-styles",
+        "@ferrite/props",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/popup-styles",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navbar",
+      "type": "registry:ui",
+      "title": "Navbar",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/navbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/input-group",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/props",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/input",
+        "@ferrite/popup-styles",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "dependencies": [
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/contexts-tree",
+        "@ferrite/helpers-tree",
+        "@ferrite/tokens",
+        "@ferrite/use-tree-item",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/tree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/popup-styles",
+        "@ferrite/props",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time Picker",
+      "dependencies": [
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/helpers-time",
+        "@ferrite/tokens",
+        "@ferrite/types-time",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "dependencies": [
+        "lucide-react@^1.93.0",
+        "react-day-picker@^10.0.3"
+      ],
+      "registryDependencies": [
+        "@ferrite/button",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "dependencies": [
+        "@base-ui-components/react@1.0.0-rc.0",
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/popup-styles",
+        "@ferrite/props",
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "panel-stack",
+      "type": "registry:ui",
+      "title": "Panel Stack",
+      "dependencies": [
+        "lucide-react@^1.93.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/helpers-panel-stack",
+        "@ferrite/tokens",
+        "@ferrite/types-panel-stack",
+        "@ferrite/use-panel-stack",
+        "@ferrite/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/panel-stack.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-synced-text",
+      "type": "registry:hook",
+      "title": "Use Synced Text",
+      "dependencies": [],
       "registryDependencies": [
         "@ferrite/tokens"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/cn.ts",
-          "type": "registry:lib"
+          "path": "registry/ferrite/hooks/use-synced-text.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-editable",
+      "type": "registry:hook",
+      "title": "Use Editable",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/contexts-editable",
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-editable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-tags-input",
+      "type": "registry:hook",
+      "title": "Use Tags Input",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/contexts-tags-input",
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-tags-input.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-toggle-group",
+      "type": "registry:hook",
+      "title": "Use Toggle Group",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/contexts-toggle-group",
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-toggle-group.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-tree-item",
+      "type": "registry:hook",
+      "title": "Use Tree Item",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/contexts-tree",
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-tree-item.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-panel-stack",
+      "type": "registry:hook",
+      "title": "Use Panel Stack",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/helpers-panel-stack",
+        "@ferrite/tokens",
+        "@ferrite/types-panel-stack"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-panel-stack.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-toast",
+      "type": "registry:hook",
+      "title": "Use Toast",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/helpers-toast",
+        "@ferrite/tokens",
+        "@ferrite/types-toast"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-toast.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-hotkeys-context",
+      "type": "registry:hook",
+      "title": "Use Hotkeys Context",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/contexts-hotkeys",
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-hotkeys-context.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-hotkeys",
+      "type": "registry:hook",
+      "title": "Use Hotkeys",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/helpers-hotkeys",
+        "@ferrite/tokens",
+        "@ferrite/types-hotkeys",
+        "@ferrite/use-hotkeys-context"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-hotkeys.ts",
+          "type": "registry:hook"
         }
       ]
     },
@@ -50,66 +1171,26 @@
       ]
     },
     {
-      "name": "button",
-      "type": "registry:ui",
-      "title": "Button",
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
       "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "class-variance-authority@^0.7.1"
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.3.0"
       ],
       "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/spinner",
         "@ferrite/tokens"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/button.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "checkbox",
-      "type": "registry:ui",
-      "title": "Checkbox",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/checkbox.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "switch",
-      "type": "registry:ui",
-      "title": "Switch",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/switch.tsx",
-          "type": "registry:ui"
+          "path": "registry/ferrite/lib/utils.ts",
+          "type": "registry:lib"
         }
       ]
     },
     {
       "name": "popup-styles",
-      "type": "registry:ui",
+      "type": "registry:lib",
       "title": "Popup Styles",
       "dependencies": [
         "class-variance-authority@^0.7.1"
@@ -119,795 +1200,338 @@
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/popup-styles.ts",
-          "type": "registry:ui"
+          "path": "registry/ferrite/lib/popup-styles.ts",
+          "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "select",
-      "type": "registry:ui",
-      "title": "Select",
+      "name": "helpers-date",
+      "type": "registry:lib",
+      "title": "Helpers Date",
+      "dependencies": [
+        "date-fns@^4.4.0"
+      ],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/types-date"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/date.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-time",
+      "type": "registry:lib",
+      "title": "Helpers Time",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/types-time"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/time.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-timezone",
+      "type": "registry:lib",
+      "title": "Helpers Timezone",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/types-timezone"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/timezone.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-tags-input",
+      "type": "registry:lib",
+      "title": "Helpers Tags Input",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/tags-input.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-tree",
+      "type": "registry:lib",
+      "title": "Helpers Tree",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/tree.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-slider",
+      "type": "registry:lib",
+      "title": "Helpers Slider",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/slider.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-overflow-list",
+      "type": "registry:lib",
+      "title": "Helpers Overflow List",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/overflow-list.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-panel-stack",
+      "type": "registry:lib",
+      "title": "Helpers Panel Stack",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/types-panel-stack"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/panel-stack.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-toast",
+      "type": "registry:lib",
+      "title": "Helpers Toast",
       "dependencies": [
         "@base-ui-components/react@1.0.0-rc.0"
       ],
       "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/popup-styles",
-        "@ferrite/tokens"
+        "@ferrite/tokens",
+        "@ferrite/types-toast"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/select.tsx",
-          "type": "registry:ui"
+          "path": "registry/ferrite/lib/helpers/toast.ts",
+          "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "tabs",
-      "type": "registry:ui",
-      "title": "Tabs",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/tabs.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "input-group",
-      "type": "registry:ui",
-      "title": "Input Group",
-      "dependencies": [
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/button",
-        "@ferrite/cn",
-        "@ferrite/input",
-        "@ferrite/textarea",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/input-group.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "button-group",
-      "type": "registry:ui",
-      "title": "Button Group",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/button-group.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "slider",
-      "type": "registry:ui",
-      "title": "Slider",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/slider.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "card",
-      "type": "registry:ui",
-      "title": "Card",
+      "name": "helpers-hotkeys",
+      "type": "registry:lib",
+      "title": "Helpers Hotkeys",
       "dependencies": [],
       "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
+        "@ferrite/tokens",
+        "@ferrite/types-hotkeys"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/card.tsx",
-          "type": "registry:ui"
+          "path": "registry/ferrite/lib/helpers/hotkeys.ts",
+          "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "skeleton",
-      "type": "registry:ui",
-      "title": "Skeleton",
+      "name": "contexts-editable",
+      "type": "registry:lib",
+      "title": "Contexts Editable",
       "dependencies": [],
       "registryDependencies": [
-        "@ferrite/cn",
         "@ferrite/tokens"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/skeleton.tsx",
-          "type": "registry:ui"
+          "path": "registry/ferrite/lib/contexts/editable.ts",
+          "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "spinner",
-      "type": "registry:ui",
-      "title": "Spinner",
-      "dependencies": [
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/props",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/spinner.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "input",
-      "type": "registry:ui",
-      "title": "Input",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/input.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "label",
-      "type": "registry:ui",
-      "title": "Label",
+      "name": "contexts-tags-input",
+      "type": "registry:lib",
+      "title": "Contexts Tags Input",
       "dependencies": [],
       "registryDependencies": [
-        "@ferrite/cn",
         "@ferrite/tokens"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/label.tsx",
-          "type": "registry:ui"
+          "path": "registry/ferrite/lib/contexts/tags-input.ts",
+          "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "textarea",
-      "type": "registry:ui",
-      "title": "Textarea",
+      "name": "contexts-tree",
+      "type": "registry:lib",
+      "title": "Contexts Tree",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/contexts/tree.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "contexts-toggle-group",
+      "type": "registry:lib",
+      "title": "Contexts Toggle Group",
       "dependencies": [
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/textarea.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "dialog",
-      "type": "registry:ui",
-      "title": "Dialog",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/popup-styles",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/dialog.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "sheet",
-      "type": "registry:ui",
-      "title": "Sheet",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/dialog",
-        "@ferrite/popup-styles",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/sheet.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "field",
-      "type": "registry:ui",
-      "title": "Field",
-      "dependencies": [
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/label",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/field.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "number-field",
-      "type": "registry:ui",
-      "title": "Number Field",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/input-group",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/number-field.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "radio-group",
-      "type": "registry:ui",
-      "title": "Radio Group",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/radio-group.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "toggle",
-      "type": "registry:ui",
-      "title": "Toggle",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/toggle.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "toggle-group",
-      "type": "registry:ui",
-      "title": "Toggle Group",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
         "@ferrite/toggle",
         "@ferrite/tokens"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/toggle-group.tsx",
-          "type": "registry:ui"
+          "path": "registry/ferrite/lib/contexts/toggle-group.ts",
+          "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "native-select",
-      "type": "registry:ui",
-      "title": "Native Select",
-      "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.93.0"
-      ],
+      "name": "contexts-hotkeys",
+      "type": "registry:lib",
+      "title": "Contexts Hotkeys",
+      "dependencies": [],
       "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/input",
+        "@ferrite/tokens",
+        "@ferrite/types-hotkeys"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/contexts/hotkeys.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-date",
+      "type": "registry:lib",
+      "title": "Types Date",
+      "dependencies": [],
+      "registryDependencies": [
         "@ferrite/tokens"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/native-select.tsx",
-          "type": "registry:ui"
+          "path": "registry/ferrite/lib/types/date.ts",
+          "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "dropdown-menu",
-      "type": "registry:ui",
-      "title": "Dropdown Menu",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "lucide-react@^1.93.0"
-      ],
+      "name": "types-time",
+      "type": "registry:lib",
+      "title": "Types Time",
+      "dependencies": [],
       "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/popup-styles",
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/time.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-timezone",
+      "type": "registry:lib",
+      "title": "Types Timezone",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/timezone.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-panel-stack",
+      "type": "registry:lib",
+      "title": "Types Panel Stack",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/panel-stack.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-toast",
+      "type": "registry:lib",
+      "title": "Types Toast",
+      "dependencies": [],
+      "registryDependencies": [
         "@ferrite/props",
         "@ferrite/tokens"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/dropdown-menu.tsx",
-          "type": "registry:ui"
+          "path": "registry/ferrite/lib/types/toast.ts",
+          "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "popover",
-      "type": "registry:ui",
-      "title": "Popover",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/popup-styles",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/popover.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "tooltip",
-      "type": "registry:ui",
-      "title": "Tooltip",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/tooltip.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "badge",
-      "type": "registry:ui",
-      "title": "Badge",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/badge.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "item",
-      "type": "registry:ui",
-      "title": "Item",
-      "dependencies": [
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/separator",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/item.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "separator",
-      "type": "registry:ui",
-      "title": "Separator",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/separator.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "collapsible",
-      "type": "registry:ui",
-      "title": "Collapsible",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/collapsible.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "alert",
-      "type": "registry:ui",
-      "title": "Alert",
-      "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/props",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/alert.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "empty",
-      "type": "registry:ui",
-      "title": "Empty",
-      "dependencies": [
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/empty.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "progress",
-      "type": "registry:ui",
-      "title": "Progress",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/progress.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "table",
-      "type": "registry:ui",
-      "title": "Table",
+      "name": "types-hotkeys",
+      "type": "registry:lib",
+      "title": "Types Hotkeys",
       "dependencies": [],
       "registryDependencies": [
-        "@ferrite/cn",
         "@ferrite/tokens"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/table.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "kbd",
-      "type": "registry:ui",
-      "title": "Kbd",
-      "dependencies": [],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/kbd.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "breadcrumb",
-      "type": "registry:ui",
-      "title": "Breadcrumb",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/breadcrumb.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "navbar",
-      "type": "registry:ui",
-      "title": "Navbar",
-      "dependencies": [
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/navbar.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "context-menu",
-      "type": "registry:ui",
-      "title": "Context Menu",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/popup-styles",
-        "@ferrite/props",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/context-menu.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "toast",
-      "type": "registry:ui",
-      "title": "Toast",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/props",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/toast.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "editable",
-      "type": "registry:ui",
-      "title": "Editable",
-      "dependencies": [],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/editable.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "tags-input",
-      "type": "registry:ui",
-      "title": "Tags Input",
-      "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/tags-input.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "overflow-list",
-      "type": "registry:ui",
-      "title": "Overflow List",
-      "dependencies": [],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/overflow-list.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "tree",
-      "type": "registry:ui",
-      "title": "Tree",
-      "dependencies": [
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/tree.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "hotkeys",
-      "type": "registry:ui",
-      "title": "Hotkeys",
-      "dependencies": [],
-      "registryDependencies": [
-        "@ferrite/dialog",
-        "@ferrite/kbd",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/hotkeys.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "panel-stack",
-      "type": "registry:ui",
-      "title": "Panel Stack",
-      "dependencies": [
-        "lucide-react@^1.93.0"
-      ],
-      "registryDependencies": [
-        "@ferrite/cn",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/panel-stack.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "alert-dialog",
-      "type": "registry:ui",
-      "title": "Alert Dialog",
-      "dependencies": [
-        "@base-ui-components/react@1.0.0-rc.0",
-        "class-variance-authority@^0.7.1"
-      ],
-      "registryDependencies": [
-        "@ferrite/button",
-        "@ferrite/cn",
-        "@ferrite/popup-styles",
-        "@ferrite/props",
-        "@ferrite/tokens"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/ui/alert-dialog.tsx",
-          "type": "registry:ui"
+          "path": "registry/ferrite/lib/types/hotkeys.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -920,36 +1544,326 @@
         "@tanstack/react-virtual@^3.13.0"
       ],
       "registryDependencies": [
+        "@ferrite/cell-store",
+        "@ferrite/constants-data-grid",
+        "@ferrite/helpers-keyboard",
+        "@ferrite/helpers-layout",
+        "@ferrite/helpers-region",
+        "@ferrite/tokens",
+        "@ferrite/types-edit",
+        "@ferrite/types-layout",
+        "@ferrite/types-lazy-window",
+        "@ferrite/types-region",
+        "@ferrite/use-cell-value",
+        "@ferrite/use-lazy-window",
+        "@ferrite/use-row-id-at"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/data-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-json-cell",
+      "type": "registry:ui",
+      "title": "Data Grid Json Cell",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/helpers-format",
+        "@ferrite/tokens",
+        "@ferrite/use-is-truncated"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/data-grid-json-cell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-truncated-cell",
+      "type": "registry:ui",
+      "title": "Data Grid Truncated Cell",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/helpers-format",
+        "@ferrite/tokens",
+        "@ferrite/use-is-truncated"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/ui/data-grid-truncated-cell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-is-truncated",
+      "type": "registry:hook",
+      "title": "Use Is Truncated",
+      "dependencies": [],
+      "registryDependencies": [
         "@ferrite/tokens"
       ],
       "files": [
         {
-          "path": "registry/ferrite/ui/cell-store.ts",
-          "type": "registry:ui"
-        },
+          "path": "registry/ferrite/hooks/use-is-truncated.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-lazy-window",
+      "type": "registry:hook",
+      "title": "Use Lazy Window",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/cell-store",
+        "@ferrite/helpers-error",
+        "@ferrite/tokens",
+        "@ferrite/types-lazy-window"
+      ],
+      "files": [
         {
-          "path": "registry/ferrite/ui/use-lazy-window.ts",
-          "type": "registry:ui"
-        },
+          "path": "registry/ferrite/hooks/use-lazy-window.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-render-count",
+      "type": "registry:hook",
+      "title": "Use Render Count",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens"
+      ],
+      "files": [
         {
-          "path": "registry/ferrite/ui/use-render-count.ts",
-          "type": "registry:ui"
-        },
+          "path": "registry/ferrite/hooks/use-render-count.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-cell-value",
+      "type": "registry:hook",
+      "title": "Use Cell Value",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/cell-store",
+        "@ferrite/tokens",
+        "@ferrite/types-cell-store"
+      ],
+      "files": [
         {
-          "path": "registry/ferrite/ui/use-is-truncated.ts",
-          "type": "registry:ui"
-        },
+          "path": "registry/ferrite/hooks/use-cell-value.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-row-id-at",
+      "type": "registry:hook",
+      "title": "Use Row Id At",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/cell-store",
+        "@ferrite/tokens",
+        "@ferrite/types-cell-store"
+      ],
+      "files": [
         {
-          "path": "registry/ferrite/ui/data-grid-truncated-cell.tsx",
-          "type": "registry:ui"
-        },
+          "path": "registry/ferrite/hooks/use-row-id-at.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "cell-store",
+      "type": "registry:lib",
+      "title": "Cell Store",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/types-cell-store"
+      ],
+      "files": [
         {
-          "path": "registry/ferrite/ui/data-grid-json-cell.tsx",
-          "type": "registry:ui"
-        },
+          "path": "registry/ferrite/lib/cell-store.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "constants-data-grid",
+      "type": "registry:lib",
+      "title": "Constants Data Grid",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens"
+      ],
+      "files": [
         {
-          "path": "registry/ferrite/ui/data-grid.tsx",
-          "type": "registry:ui"
+          "path": "registry/ferrite/lib/constants/data-grid.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-error",
+      "type": "registry:lib",
+      "title": "Helpers Error",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/error.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-format",
+      "type": "registry:lib",
+      "title": "Helpers Format",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/format.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-region",
+      "type": "registry:lib",
+      "title": "Helpers Region",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/types-region"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/region.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-keyboard",
+      "type": "registry:lib",
+      "title": "Helpers Keyboard",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/keyboard.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "helpers-layout",
+      "type": "registry:lib",
+      "title": "Helpers Layout",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/constants-data-grid",
+        "@ferrite/tokens",
+        "@ferrite/types-layout"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/helpers/layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-cell-store",
+      "type": "registry:lib",
+      "title": "Types Cell Store",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/cell-store.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-lazy-window",
+      "type": "registry:lib",
+      "title": "Types Lazy Window",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/cell-store",
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/lazy-window.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-region",
+      "type": "registry:lib",
+      "title": "Types Region",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/region.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-layout",
+      "type": "registry:lib",
+      "title": "Types Layout",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-edit",
+      "type": "registry:lib",
+      "title": "Types Edit",
+      "dependencies": [],
+      "registryDependencies": [
+        "@ferrite/tokens",
+        "@ferrite/types-region"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/edit.ts",
+          "type": "registry:lib"
         }
       ]
     }

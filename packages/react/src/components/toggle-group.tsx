@@ -1,12 +1,10 @@
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui-components/react/toggle-group";
 import type { VariantProps } from "class-variance-authority";
-import { createContext, use, type ComponentProps } from "react";
+import type { ComponentProps } from "react";
+import { useToggleGroup } from "@/hooks/use-toggle-group";
+import { ToggleGroupContext, type ToggleGroupContextValue } from "@/lib/contexts/toggle-group";
 import { cn } from "@/lib/utils";
 import { Toggle, type toggleVariants } from "@/components/toggle";
-
-type ToggleGroupContextValue = VariantProps<typeof toggleVariants>;
-
-const ToggleGroupContext = createContext<ToggleGroupContextValue>({});
 
 export function ToggleGroup({
   className,
@@ -35,7 +33,7 @@ export function ToggleGroupItem({
   size,
   ...props
 }: ComponentProps<typeof Toggle>) {
-  const context = use(ToggleGroupContext);
+  const context = useToggleGroup();
   return (
     <Toggle
       data-slot="toggle-group-item"
