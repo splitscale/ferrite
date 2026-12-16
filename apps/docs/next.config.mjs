@@ -4,7 +4,7 @@ const withMDX = createMDX();
 
 const config = {
   reactStrictMode: true,
-  output: 'export',
+  output: process.env.NODE_ENV === 'production' ? 'export' : undefined,
   trailingSlash: true,
   basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? '',
   images: { unoptimized: true },
