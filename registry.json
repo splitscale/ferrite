@@ -1808,138 +1808,32 @@
       ]
     },
     {
-      "name": "types-visible-range",
+      "name": "constants-data-grid",
       "type": "registry:lib",
-      "title": "Types Visible Range",
+      "title": "Constants Data Grid",
       "dependencies": [],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/types/visible-range.ts",
+          "path": "registry/ferrite/lib/constants/data-grid.ts",
           "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "types-selection",
+      "name": "constants-bar-chart",
       "type": "registry:lib",
-      "title": "Types Selection",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/types/selection.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "types-region",
-      "type": "registry:lib",
-      "title": "Types Region",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/types/region.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "types-lazy-window",
-      "type": "registry:lib",
-      "title": "Types Lazy Window",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/cell-store.json",
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/types/lazy-window.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "types-layout",
-      "type": "registry:lib",
-      "title": "Types Layout",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/types/layout.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "types-edit",
-      "type": "registry:lib",
-      "title": "Types Edit",
+      "title": "Constants Bar Chart",
       "dependencies": [],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-region.json"
+        "https://splitscale.github.io/ferrite/r/types-bar-chart.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/types/edit.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "types-cell-store",
-      "type": "registry:lib",
-      "title": "Types Cell Store",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/types/cell-store.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "types-cell-flash",
-      "type": "registry:lib",
-      "title": "Types Cell Flash",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/types/cell-flash.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "types-bar-chart",
-      "type": "registry:lib",
-      "title": "Types Bar Chart",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrite/lib/types/bar-chart.ts",
+          "path": "registry/ferrite/lib/constants/bar-chart.ts",
           "type": "registry:lib"
         }
       ]
@@ -2090,32 +1984,138 @@
       ]
     },
     {
-      "name": "constants-data-grid",
+      "name": "types-visible-range",
       "type": "registry:lib",
-      "title": "Constants Data Grid",
+      "title": "Types Visible Range",
       "dependencies": [],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/constants/data-grid.ts",
+          "path": "registry/ferrite/lib/types/visible-range.ts",
           "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "constants-bar-chart",
+      "name": "types-selection",
       "type": "registry:lib",
-      "title": "Constants Bar Chart",
+      "title": "Types Selection",
       "dependencies": [],
       "registryDependencies": [
-        "https://splitscale.github.io/ferrite/r/tokens.json",
-        "https://splitscale.github.io/ferrite/r/types-bar-chart.json"
+        "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
       "files": [
         {
-          "path": "registry/ferrite/lib/constants/bar-chart.ts",
+          "path": "registry/ferrite/lib/types/selection.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-region",
+      "type": "registry:lib",
+      "title": "Types Region",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/region.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-lazy-window",
+      "type": "registry:lib",
+      "title": "Types Lazy Window",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/cell-store.json",
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/lazy-window.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-layout",
+      "type": "registry:lib",
+      "title": "Types Layout",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-edit",
+      "type": "registry:lib",
+      "title": "Types Edit",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-region.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/edit.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-cell-store",
+      "type": "registry:lib",
+      "title": "Types Cell Store",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/cell-store.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-cell-flash",
+      "type": "registry:lib",
+      "title": "Types Cell Flash",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/cell-flash.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "types-bar-chart",
+      "type": "registry:lib",
+      "title": "Types Bar Chart",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/lib/types/bar-chart.ts",
           "type": "registry:lib"
         }
       ]

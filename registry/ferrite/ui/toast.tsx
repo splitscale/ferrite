@@ -4,14 +4,14 @@ import { Toast as BaseToast } from "@base-ui/react/toast";
 import { cva } from "class-variance-authority";
 import { X } from "lucide-react";
 import { cn } from "@/registry/ferrite/lib/utils";
-import { TOAST_LIMIT, toastManager } from "@/registry/ferrite/lib/helpers/toast";
+import { DEFAULT_TOAST_POSITION, TOAST_LIMIT, TOAST_POSITIONS, getToastEdge, toastManager } from "@/registry/ferrite/lib/helpers/toast";
 import type { Intent } from "@/registry/ferrite/lib/props";
-import type { ToastPosition } from "@/registry/ferrite/lib/types/toast";
+import type { ToastData, ToastPosition } from "@/registry/ferrite/lib/types/toast";
 
 export type { ToastOptions, ToastPosition } from "@/registry/ferrite/lib/types/toast";
 
 export const toastVariants = cva(
-  "pointer-events-auto flex w-full items-start gap-2 rounded-lg border p-3 text-body shadow-md transition-[opacity,transform] duration-[var(--frte-duration-overlay)] ease-[var(--frte-ease)] data-[starting-style]:translate-y-2 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0",
+  "pointer-events-auto flex w-full items-start gap-2 rounded-lg border p-3 text-body shadow-md transition-[opacity,transform] duration-[var(--frte-duration-overlay)] ease-[var(--frte-ease)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0",
   {
     variants: {
       intent: {
@@ -21,8 +21,12 @@ export const toastVariants = cva(
         warning: "border-transparent bg-warning text-on-warning",
         danger: "border-transparent bg-danger text-on-intent",
       },
+      edge: {
+        top: "data-[starting-style]:-translate-y-2",
+        bottom: "data-[starting-style]:translate-y-2",
+      },
     },
-    defaultVariants: { intent: "none" },
+    defaultVariants: { intent: "none", edge: "top" },
   },
 );
 
@@ -43,15 +47,22 @@ export const toasterVariants = cva(
   },
 );
 
-function ToastList() {
-  const { toasts } = BaseToast.useToastManager();
+function ToastList({
+  position,
+  defaultPosition,
+}: {
+  position: ToastPosition;
+  defaultPosition: ToastPosition;
+}) {
+  const { toasts } = BaseToast.useToastManager<ToastData>();
+  const placed = toasts.filter((item) => (item.data?.position ?? defaultPosition) === position);
 
-  return toasts.map((item) => (
+  return placed.map((item) => (
     <BaseToast.Root
       key={item.id}
       toast={item}
       data-slot="toast"
-      className={toastVariants({ intent: item.type as Intent })}
+      className={toastVariants({ intent: item.type as Intent, edge: getToastEdge(position) })}
     >
       <BaseToast.Content className="flex min-w-0 flex-1 flex-col gap-1">
         <BaseToast.Title data-slot="toast-title" className="font-semibold" />
@@ -75,7 +86,7 @@ function ToastList() {
 }
 
 function Toaster({
-  position,
+  position = DEFAULT_TOAST_POSITION,
   className,
 }: {
   position?: ToastPosition;
@@ -84,11 +95,17 @@ function Toaster({
   return (
     <BaseToast.Provider toastManager={toastManager} limit={TOAST_LIMIT}>
       <BaseToast.Portal>
-        <BaseToast.Viewport
-          data-slot="toaster"
-          className={cn(toasterVariants({ position }), className)}
-        >
-          <ToastList />
+        <BaseToast.Viewport data-slot="toaster">
+          {TOAST_POSITIONS.map((region) => (
+            <div
+              key={region}
+              data-slot="toaster-region"
+              data-position={region}
+              className={cn(toasterVariants({ position: region }), className)}
+            >
+              <ToastList position={region} defaultPosition={position} />
+            </div>
+          ))}
         </BaseToast.Viewport>
       </BaseToast.Portal>
     </BaseToast.Provider>

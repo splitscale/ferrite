@@ -9,10 +9,15 @@ export type ToastPosition =
   | "bottom-left"
   | "bottom-right";
 
+export interface ToastData {
+  position?: ToastPosition;
+}
+
 export interface ToastOptions {
   title?: React.ReactNode;
   description?: React.ReactNode;
   intent?: Intent;
   action?: { label: React.ReactNode; onClick: () => void };
   timeout?: number;
+  position?: ToastPosition;
 }
