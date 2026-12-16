@@ -1,4 +1,4 @@
-import { Toast as BaseToast } from "@base-ui-components/react/toast";
+import { Toast as BaseToast } from "@base-ui/react/toast";
 import type { ToastOptions } from "@/registry/ferrite/lib/types/toast";
 
 const DEFAULT_TIMEOUT_MS = 5000;

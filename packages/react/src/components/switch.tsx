@@ -1,6 +1,6 @@
 "use client";
 
-import { Switch as SwitchPrimitive } from "@base-ui-components/react/switch";
+import { Switch as SwitchPrimitive } from "@base-ui/react/switch";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";

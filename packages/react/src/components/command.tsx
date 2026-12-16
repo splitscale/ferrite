@@ -1,7 +1,7 @@
 "use client";
 
-import { Autocomplete as BaseAutocomplete } from "@base-ui-components/react/autocomplete";
-import { Dialog as BaseDialog } from "@base-ui-components/react/dialog";
+import { Autocomplete as BaseAutocomplete } from "@base-ui/react/autocomplete";
+import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Search } from "lucide-react";
 import type * as React from "react";
 import { cn } from "@/lib/utils";

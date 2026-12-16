@@ -1,6 +1,6 @@
 "use client";
 
-import { Toggle as TogglePrimitive } from "@base-ui-components/react/toggle";
+import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { cn } from "@/registry/ferrite/lib/utils";

@@ -1,6 +1,6 @@
 "use client";
 
-import { Separator as SeparatorPrimitive } from "@base-ui-components/react/separator";
+import { Separator as SeparatorPrimitive } from "@base-ui/react/separator";
 import type { ComponentProps } from "react";
 import { cn } from "@/registry/ferrite/lib/utils";
 
