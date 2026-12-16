@@ -5,6 +5,8 @@ description: A composable, collapsible sidebar for navigation and tool panels.
 
 import { SidebarDemo } from '@/demos/sidebar-demo';
 import { SidebarFloating } from '@/demos/sidebar-floating';
+import { SidebarCanvas } from '@/demos/sidebar-canvas';
+import { SidebarApp } from '@/demos/sidebar-app';
 
 <ComponentPreview name="sidebar-demo">
   <SidebarDemo />
@@ -101,4 +103,20 @@ With `collapsible="header"`, closing it leaves only the header, with its title a
 
 <ComponentPreview name="sidebar-floating">
   <SidebarFloating />
+</ComponentPreview>
+
+### Left and right
+
+Nest a second contained provider to put a panel on each side. Here the left panel lists object types and collapses to its header. The right panel holds tools and options for the selected node, and collapses to a strip of tool icons.
+
+<ComponentPreview name="sidebar-canvas" className="p-0">
+  <SidebarCanvas />
+</ComponentPreview>
+
+### App with a canvas
+
+An app sidebar that collapses to icons, with a canvas and its own floating panel in the main area. Each provider controls only the sidebars inside it, so the two open and close separately. In a full-page app, leave `contained` off the outer provider.
+
+<ComponentPreview name="sidebar-app" className="p-0">
+  <SidebarApp />
 </ComponentPreview>
