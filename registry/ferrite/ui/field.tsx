@@ -51,11 +51,11 @@ export function FieldGroup({ className, ...props }: ComponentProps<"div">) {
 export const fieldVariants = cva("group/field flex w-full gap-1.5 data-[invalid=true]:text-danger-text", {
   variants: {
     orientation: {
-      vertical: "flex-col [&>*]:w-full",
+      vertical: "flex-col",
       horizontal:
         "flex-row items-center [&>[data-slot=field-label]]:flex-auto has-[>[data-slot=field-content]]:items-start",
       responsive:
-        "flex-col [&>*]:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:[&>*]:w-auto",
+        "flex-col @md/field-group:flex-row @md/field-group:items-center @md/field-group:[&>*]:w-auto",
     },
   },
   defaultVariants: { orientation: "vertical" },
