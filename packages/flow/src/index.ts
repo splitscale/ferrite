@@ -12,3 +12,5 @@ export { FLOW_ANIMATIONS, FLOW_DIRECTIONS, FLOW_EDGE_DEFAULTS, FLOW_LINES, FLOW_
 export type * from "@/lib/types/flow";
 export * from "@/hooks/use-flow-context-menu";
 export * from "@/hooks/use-flow-edges";
+export * from "@/hooks/use-flow-connect-intent";
+export * from "@/hooks/use-flow-handle-count";

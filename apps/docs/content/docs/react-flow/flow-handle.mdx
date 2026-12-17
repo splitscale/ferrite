@@ -43,7 +43,14 @@ It also takes the other props of the React Flow `Handle`, such as `isConnectable
 
 ## Connection limits
 
-A handle accepts any number of connections. Set `maxConnections` to limit it. When the handle is full, it fades and refuses new connections. Delete a connection to free it again. When a node has several handles of the same type, give each an `id` so that each is counted on its own.
+A handle accepts any number of connections. Set `maxConnections` to limit it.
+
+- Its outline fills like a progress bar, one segment for each connection.
+- An input with a limit of 1 is filled solid.
+- While you drag a connection, the next segment of each handle that can take it pulses. Over the handle, the segment shows solid.
+- When the handle is full, it fades and refuses new connections. Delete a connection to free it again.
+
+When a node has several handles of the same type, give each an `id` so that each is counted on its own. In the demo, max 1 is full and max 3 has two of three. Delete a connection, or drag a new one from A, B or C.
 
 <ComponentPreview name="flow-handle-limit" className="p-0">
   <FlowHandleLimit />
@@ -52,6 +59,16 @@ A handle accepts any number of connections. Set `maxConnections` to limit it. Wh
 ```tsx
 <FlowHandle type="target" side="left" id="one" maxConnections={1} />
 ```
+
+## States while connecting
+
+Output handles show a plus. While you drag a connection, every handle that cannot take it gets a danger border and shows an X. A handle cannot take a connection when:
+
+- it has the same type as the handle you drag from, and `connectionMode` is `strict` (the default),
+- it is full,
+- or the canvas `isValidConnection` returns `false` for it.
+
+`isValidConnection` runs for each handle as the pointer moves, so keep it fast.
 
 ## Labels
 
