@@ -14,6 +14,7 @@ export * from "@/hooks/use-flow-context-menu";
 export * from "@/hooks/use-flow-edges";
 export * from "@/hooks/use-flow-connect-intent";
 export * from "@/hooks/use-flow-handle-count";
+export * from "@/hooks/use-flow-handle-drop-zone";
 export * from "@/hooks/use-flow-handle-pickup";
 export * from "@/components/flow-anchor";
 export * from "@/hooks/use-flow-connections";

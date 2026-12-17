@@ -1,4 +1,4 @@
-import { ConnectionMode, type Connection, type ConnectionState, type HandleBounds, type HandleType, type IsValidConnection } from "@xyflow/react";
+import { ConnectionMode, Position, type Connection, type ConnectionState, type HandleBounds, type HandleType, type InternalNode, type IsValidConnection } from "@xyflow/react";
 import type { MouseEvent as ReactMouseEvent } from "react";
 import { EDGE_UPDATER_SELECTOR, PRIMARY_BUTTON, PRIMARY_BUTTONS } from "@/lib/constants/flow";
 import type { FlowConnectIntent } from "@/lib/types/flow";
@@ -85,4 +85,27 @@ export function pickUpEdgeEnd({
     }),
   );
   return true;
+}
+
+function getDropSpan({ own, others, size }: { own: number; others: readonly number[]; size: number }): readonly [number, number] {
+  const before = others.filter((other) => other < own);
+  const after = others.filter((other) => other > own);
+  const start = before.length > 0 ? (Math.max(...before) + own) / 2 : 0;
+  const end = after.length > 0 ? (Math.min(...after) + own) / 2 : size;
+  return [Math.min(start, own), Math.max(end, own)];
+}
+
+export function getDropInset({ node, type, id }: { node: InternalNode | undefined; type: HandleType; id: string | null }): string | undefined {
+  const { width, height } = node?.measured ?? {};
+  const handles = node?.internals.handleBounds?.[type];
+  const own = handles?.find((handle) => (handle.id ?? null) === id);
+  if (!handles || !own || !width || !height) return undefined;
+  const center = ({ x, y, width: handleWidth, height: handleHeight }: HandleBounds) => ({ x: x + handleWidth / 2, y: y + handleHeight / 2 });
+  const ownCenter = center(own);
+  const centers = handles.filter((handle) => handle !== own).map(center);
+  const isColumn = own.position === Position.Left || own.position === Position.Right;
+  const [left, right] = isColumn ? [0, width] : getDropSpan({ own: ownCenter.x, others: centers.map(({ x }) => x), size: width });
+  const [top, bottom] = isColumn ? getDropSpan({ own: ownCenter.y, others: centers.map(({ y }) => y), size: height }) : [0, height];
+  const insets = [top - own.y, own.x + own.width - right, own.y + own.height - bottom, left - own.x];
+  return insets.map((inset) => `${Math.min(inset, 0)}px`).join(" ");
 }
