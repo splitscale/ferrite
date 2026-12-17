@@ -3,8 +3,19 @@ import type { MapCoordinates, MapLineLayout } from "@/lib/types/map";
 
 export const MAP_STYLES = {
   light: "https://tiles.openfreemap.org/styles/positron",
-  dark: "https://tiles.openfreemap.org/styles/dark",
+  dark: "https://tiles.openfreemap.org/styles/positron",
 } as const;
+
+export const DIM_STYLE = {
+  sourceFloor: 0.55,
+  floor: 0.17,
+  ceiling: 0.4,
+  curve: 1.6,
+  saturation: 0.3,
+  textLightness: 0.98,
+  textContrast: 0.45,
+  haloLightness: 0.2,
+};
 
 export const MAP_WORKER_URL = "https://unpkg.com/maplibre-gl@{version}/dist/maplibre-gl-worker.mjs";
 

@@ -9,6 +9,7 @@ import { useMapTheme } from "@/hooks/use-map-theme";
 import { BLANK_GLOBE_STYLE, BLANK_STYLE, MAP_STYLES } from "@/lib/constants/map";
 import { MAP_THEME_CLASS } from "@/lib/constants/map-styles";
 import { MapContext, type MapContextValue } from "@/lib/contexts/map";
+import { dimStyle } from "@/lib/helpers/map-dim";
 import { resolveColors } from "@/lib/helpers/map-theme";
 import type { MapColors, MapRef, MapStyleOption, MapTheme, MapViewport } from "@/lib/types/map";
 
@@ -43,7 +44,9 @@ export function Map({
   const isGlobe = projection?.type === "globe";
   const blankStyle = isGlobe ? BLANK_GLOBE_STYLE : BLANK_STYLE;
   const style = styles?.[resolvedTheme] ?? (blank ? blankStyle : MAP_STYLES[resolvedTheme]);
-  const { map, mapLib, isLoaded } = useMapInstance({ containerRef, options, style, viewport, onViewportChange });
+  const isDimmed = resolvedTheme === "dark" && !blank && !styles?.dark;
+  const transformStyle = isDimmed ? dimStyle : undefined;
+  const { map, mapLib, isLoaded } = useMapInstance({ containerRef, options, style, transformStyle, viewport, onViewportChange });
 
   useImperativeHandle<MapRef | null, MapRef | null>(ref, () => map, [map]);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Map as MapLibreMap, MapOptions } from "maplibre-gl";
+import type { Map as MapLibreMap, MapOptions, TransformStyleFunction } from "maplibre-gl";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { useMapLatest } from "@/hooks/use-map-latest";
 import { loadMapLibre } from "@/lib/helpers/maplibre";
@@ -9,25 +9,29 @@ import type { MapLibreModule, MapStyleOption, MapViewport } from "@/lib/types/ma
 
 type MapState = { map: MapLibreMap; mapLib: MapLibreModule };
 
+type RequestedStyle = { style: MapStyleOption; transformStyle: TransformStyleFunction | undefined };
+
 export function useMapInstance({
   containerRef,
   options,
   style,
+  transformStyle,
   viewport,
   onViewportChange,
 }: {
   containerRef: RefObject<HTMLDivElement | null>;
   options: Omit<MapOptions, "container" | "style">;
   style: MapStyleOption;
+  transformStyle?: TransformStyleFunction;
   viewport?: Partial<MapViewport>;
   onViewportChange?: (viewport: MapViewport) => void;
 }) {
   const [state, setState] = useState<MapState | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
-  const [loadedStyle, setLoadedStyle] = useState<MapStyleOption | null>(null);
-  const [requestedStyle, setRequestedStyle] = useState<MapStyleOption>(style);
+  const [loadedStyle, setLoadedStyle] = useState<RequestedStyle | null>(null);
+  const [requestedStyle, setRequestedStyle] = useState<RequestedStyle>({ style, transformStyle });
   const isSyncing = useRef(false);
-  const latest = useMapLatest({ options, style, viewport, onViewportChange });
+  const latest = useMapLatest({ options, style, transformStyle, viewport, onViewportChange });
   const map = state?.map ?? null;
 
   useEffect(() => {
@@ -38,18 +42,20 @@ export function useMapInstance({
       const mapLib = await loadMapLibre();
       const container = containerRef.current;
       if (isCancelled || !container) return;
-      const { options: initialOptions, style: initialStyle, viewport: initialViewport } = latest.current;
+      const { options: initialOptions, style: initialStyle, transformStyle: initialTransform, viewport: initialViewport } = latest.current;
+      const initial = { style: initialStyle, transformStyle: initialTransform };
       const instance = new mapLib.Map({
         container,
         style: initialStyle,
+        transformStyle: initialTransform,
         renderWorldCopies: false,
         attributionControl: { compact: true },
         ...initialOptions,
         ...initialViewport,
       });
       created = instance;
-      setRequestedStyle(initialStyle);
-      instance.once("style.load", () => setLoadedStyle(initialStyle));
+      setRequestedStyle(initial);
+      instance.once("style.load", () => setLoadedStyle(initial));
       instance.on("load", () => setIsLoaded(true));
       instance.on("move", () => {
         if (!isSyncing.current) latest.current.onViewportChange?.(getViewport(instance));
@@ -83,16 +89,17 @@ export function useMapInstance({
   }, [map, viewport]);
 
   useEffect(() => {
-    if (!map || isSameStyle({ current: requestedStyle, next: style })) return;
+    const isSame = requestedStyle.transformStyle === transformStyle && isSameStyle({ current: requestedStyle.style, next: style });
+    if (!map || isSame) return;
     setLoadedStyle(null);
-    setRequestedStyle(style);
-  }, [map, requestedStyle, style]);
+    setRequestedStyle({ style, transformStyle });
+  }, [map, requestedStyle, style, transformStyle]);
 
   useEffect(() => {
     if (!map || !isLoaded || loadedStyle !== null) return;
     const onStyleLoad = () => setLoadedStyle(requestedStyle);
     map.once("style.load", onStyleLoad);
-    map.setStyle(requestedStyle, { diff: false });
+    map.setStyle(requestedStyle.style, { diff: false, transformStyle: requestedStyle.transformStyle });
     return () => {
       map.off("style.load", onStyleLoad);
     };
