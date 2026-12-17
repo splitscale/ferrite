@@ -63,6 +63,18 @@ export const ARC_HIT_MIN_WIDTH_PX = 12;
 export const ARC_HIT_PADDING_PX = 6;
 
 export const OUTLINE_WIDTH_PX = 1;
+export const SELECTED_OUTLINE_WIDTH_PX = 3;
+export const SELECTED_CASING_PX = 4;
+export const ZONE_OPACITY = 0.25;
+export const TRACK_DIMMED_OPACITY = 0.5;
+export const TRACK_VERTEX_RADIUS_PX = 2.5;
+export const TRACK_VERTEX_STROKE_PX = 1;
+
+export const EARTH_RADIUS_KM = 6371.0088;
+export const CIRCLE_SIDES = 64;
+export const POLYGON_MIN_POINTS = 3;
+export const SCALE_MAX_WIDTH_PX = 96;
+export const PLAYBACK_INTERVAL_MS = 600;
 
 export const CLUSTER_MAX_ZOOM = 14;
 export const CLUSTER_RADIUS_PX = 50;

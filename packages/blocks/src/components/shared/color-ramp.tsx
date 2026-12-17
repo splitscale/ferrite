@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import { cn } from "@splitscale/ferrite";
+import { MapLegendRamp } from "@splitscale/ferrite-map";
 
 export type ColorRampProps = ComponentProps<"div"> & {
   title: string;
@@ -16,11 +17,7 @@ export function ColorRamp({ title, colors, low = "Low", high = "High", className
       {...props}
     >
       <p className="text-body-sm font-medium">{title}</p>
-      <div className="mt-2 h-2" style={{ backgroundImage: `linear-gradient(to right, ${colors.join(", ")})` }} />
-      <div className="mt-1 flex justify-between text-2xs text-fg-muted">
-        <span>{low}</span>
-        <span>{high}</span>
-      </div>
+      <MapLegendRamp colors={colors} low={low} high={high} className="mt-2" />
     </div>
   );
 }
