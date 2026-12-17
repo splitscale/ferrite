@@ -12,13 +12,9 @@ import {
 } from "@xyflow/react";
 import { Maximize, Minus, Plus } from "lucide-react";
 import { Button, ButtonGroup, cn } from "@splitscale/ferrite";
+import { GRID_DOT_SIZE_PX, GRID_GAP_PX, SNAP_GRID, ZOOM_DURATION_MS } from "@/lib/constants/flow";
+import { CANVAS_THEME_CLASS } from "@/lib/constants/flow-styles";
 import "@xyflow/react/dist/base.css";
-
-const GRID_GAP = 16;
-const ZOOM_DURATION_MS = 150;
-
-const CANVAS_THEME =
-  "bg-surface [--xy-background-color:var(--frte-surface)] [--xy-background-pattern-color:var(--frte-border-strong)] [--xy-edge-stroke:var(--frte-text-muted)] [--xy-edge-stroke-selected:var(--frte-intent-primary)] [--xy-connectionline-stroke:var(--frte-intent-primary)] [--xy-attribution-background-color:transparent] [--xy-selection-background-color:var(--frte-intent-primary-subtle)] [--xy-selection-border:1px_solid_var(--frte-intent-primary)]";
 
 export function FlowControls({ className }: { className?: string }) {
   const { zoomIn, zoomOut, fitView } = useReactFlow();
@@ -45,9 +41,9 @@ export function FlowCanvas<NodeType extends Node = Node, EdgeType extends Edge =
   ...props
 }: ReactFlowProps<NodeType, EdgeType>) {
   return (
-    <div data-slot="flow-canvas" className={cn("h-full w-full", CANVAS_THEME, className)}>
-      <ReactFlow<NodeType, EdgeType> fitView snapToGrid snapGrid={[GRID_GAP / 2, GRID_GAP / 2]} {...props}>
-        <Background variant={BackgroundVariant.Dots} gap={GRID_GAP} size={1} />
+    <div data-slot="flow-canvas" className={cn("h-full w-full", CANVAS_THEME_CLASS, className)}>
+      <ReactFlow<NodeType, EdgeType> fitView snapToGrid snapGrid={SNAP_GRID} {...props}>
+        <Background variant={BackgroundVariant.Dots} gap={GRID_GAP_PX} size={GRID_DOT_SIZE_PX} />
         <FlowControls />
         {children}
       </ReactFlow>

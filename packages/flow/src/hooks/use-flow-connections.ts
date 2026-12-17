@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  reconnectEdge,
   useReactFlow,
   type Connection,
   type Edge,
@@ -14,7 +13,7 @@ import { createElement, useCallback, useMemo, useRef, useState } from "react";
 import { FlowConnectionLine, type FlowEdgeStyle } from "@/components/flow-edge";
 import { useFlowEdges } from "@/hooks/use-flow-edges";
 import { useFlowHistory } from "@/hooks/use-flow-history";
-import { KEEP_EDGE_ID, RECONNECT_RADIUS_PX } from "@/lib/constants/flow";
+import { RECONNECT_RADIUS_PX } from "@/lib/constants/flow";
 import {
   createAnchor,
   createParkedEdge,
@@ -25,6 +24,7 @@ import {
   isAnchorId,
   parkEdgeEnd,
   createGhostEdge,
+  excludeGhostEdges,
   isGhostEdgeId,
   isParkedEdge,
 } from "@/lib/helpers/flow-parking";
@@ -34,11 +34,13 @@ export function useFlowConnections<EdgeType extends Edge = Edge>(
   initialEdges: EdgeType[],
   { newEdge }: { newEdge?: Partial<Edge> } = {},
 ) {
-  const [edges, setEdges, base] = useFlowEdges<EdgeType>(initialEdges, { newEdge });
+  const [edges, setEdges, { onEdgesChange, onConnect: connect, onReconnect: reconnect }] = useFlowEdges<EdgeType>(initialEdges, {
+    newEdge,
+  });
   const { getNodes, getEdges, setNodes, screenToFlowPosition } = useReactFlow();
 
   const read = useCallback(
-    (): FlowSnapshot => ({ nodes: getNodes(), edges: getEdges().filter((edge) => !isGhostEdgeId(edge.id)) }),
+    (): FlowSnapshot => ({ nodes: getNodes(), edges: excludeGhostEdges(getEdges()) }),
     [getNodes, getEdges],
   );
   const restore = useCallback(
@@ -48,7 +50,7 @@ export function useFlowConnections<EdgeType extends Edge = Edge>(
     },
     [setNodes, setEdges],
   );
-  const history = useFlowHistory({ read, restore });
+  const { record, undo, redo, onPointerDownCapture } = useFlowHistory({ read, restore });
   const newEdgeStyle = newEdge?.data as FlowEdgeStyle | undefined;
   const [lineStyle, setLineStyle] = useState<FlowEdgeStyle | undefined>(newEdgeStyle);
   const connectionLineComponent = useMemo(
@@ -70,7 +72,7 @@ export function useFlowConnections<EdgeType extends Edge = Edge>(
     [setEdges],
   );
   const removeGhosts = useCallback(
-    () => setEdges((current) => current.filter((edge) => !isGhostEdgeId(edge.id))),
+    () => setEdges((current) => excludeGhostEdges(current)),
     [setEdges],
   );
 
@@ -85,32 +87,40 @@ export function useFlowConnections<EdgeType extends Edge = Edge>(
 
   const onConnect = useCallback(
     (connection: Connection) => {
-      history.record();
-      base.onConnect(connection);
+      record();
+      connect(connection);
     },
-    [history, base],
+    [record, connect],
+  );
+
+  const placeAnchor = useCallback(
+    (event: MouseEvent | TouchEvent) => {
+      const anchor = createAnchor(screenToFlowPosition(getClientPoint(event)));
+      record();
+      setNodes((current) => [...current, anchor]);
+      return anchor.id;
+    },
+    [record, screenToFlowPosition, setNodes],
   );
 
   const onConnectEnd = useCallback(
     (event: MouseEvent | TouchEvent, state: FinalConnectionState) => {
-      if (reconnecting.current || state.isValid || !state.fromNode) return;
-      const anchor = createAnchor(screenToFlowPosition(getClientPoint(event)));
-      const edge = createParkedEdge({ state, anchorId: anchor.id, newEdge });
-      if (!edge) return;
-      history.record();
-      setNodes((current) => [...current, anchor]);
+      const { fromNode, fromHandle } = state;
+      if (reconnecting.current || state.isValid || !fromNode || !fromHandle) return;
+      const anchorId = placeAnchor(event);
+      const edge = createParkedEdge({ fromNode, fromHandle, anchorId, newEdge });
       setEdges((current) => [...current, edge as EdgeType]);
     },
-    [history, newEdge, screenToFlowPosition, setNodes, setEdges],
+    [placeAnchor, newEdge, setEdges],
   );
 
   const onReconnect = useCallback(
     (oldEdge: EdgeType, connection: Connection) => {
-      history.record();
-      setEdges((current) => reconnectEdge(oldEdge, connection, current, KEEP_EDGE_ID));
+      record();
+      reconnect(oldEdge, connection);
       removeAnchors(getReleasedAnchors({ oldEdge, connection }));
     },
-    [history, setEdges, removeAnchors],
+    [record, reconnect, removeAnchors],
   );
 
   const onReconnectEnd = useCallback(
@@ -121,20 +131,18 @@ export function useFlowConnections<EdgeType extends Edge = Edge>(
       removeGhosts();
       if (state.isValid) return;
       const end = getMovedEnd(fixedEnd);
-      const anchor = createAnchor(screenToFlowPosition(getClientPoint(event)));
       const previous = end === "source" ? edge.source : edge.target;
-      history.record();
-      setNodes((current) => [...current, anchor]);
-      setEdges((current) => current.map((item) => (item.id === edge.id ? parkEdgeEnd({ edge: item, end, anchorId: anchor.id }) : item)));
-      if (isAnchorId(previous)) removeAnchors([previous]);
+      const anchorId = placeAnchor(event);
+      setEdges((current) => current.map((item) => (item.id === edge.id ? parkEdgeEnd({ edge: item, end, anchorId }) : item)));
+      removeAnchors([previous].filter(isAnchorId));
     },
-    [history, screenToFlowPosition, setNodes, setEdges, removeAnchors, removeGhosts],
+    [placeAnchor, setEdges, removeAnchors, removeGhosts],
   );
 
   const onBeforeDelete = useCallback(async () => {
-    history.record();
+    record();
     return true;
-  }, [history]);
+  }, [record]);
 
   const onDelete = useCallback<OnDelete>(
     ({ edges: deleted }) => removeAnchors(getAnchorEnds(deleted)),
@@ -145,7 +153,7 @@ export function useFlowConnections<EdgeType extends Edge = Edge>(
     edges,
     setEdges,
     {
-      onEdgesChange: base.onEdgesChange,
+      onEdgesChange,
       onConnect,
       onConnectStart,
       onConnectEnd,
@@ -154,10 +162,10 @@ export function useFlowConnections<EdgeType extends Edge = Edge>(
       onReconnectEnd,
       onBeforeDelete,
       onDelete,
-      onPointerDownCapture: history.onPointerDownCapture,
+      onPointerDownCapture,
       reconnectRadius: RECONNECT_RADIUS_PX,
       connectionLineComponent,
     },
-    { undo: history.undo, redo: history.redo },
+    { undo, redo },
   ] as const;
 }

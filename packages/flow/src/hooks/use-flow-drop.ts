@@ -1,13 +1,9 @@
 "use client";
 
-import { useReactFlow, type XYPosition } from "@xyflow/react";
+import { useReactFlow } from "@xyflow/react";
 import { useCallback, type DragEvent } from "react";
 import { hasDragType, readDragType } from "@/lib/helpers/flow-drag";
-
-export type FlowDrop = {
-  readonly type: string;
-  readonly position: XYPosition;
-};
+import type { FlowDrop } from "@/lib/types/flow";
 
 export function useFlowDrop(onDropType: (drop: FlowDrop) => void) {
   const { screenToFlowPosition } = useReactFlow();

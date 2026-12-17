@@ -1,5 +1,20 @@
-import { getBezierPath, getSmoothStepPath, getStraightPath, Position, type HandleType, type InternalNode } from "@xyflow/react";
-import { END_LABEL_DISTANCE_PX, END_LABEL_SHIFT_PX, NODE_CENTER_RATIO, POSITION_DIRECTION } from "@/lib/constants/flow";
+import {
+  getBezierPath,
+  getSmoothStepPath,
+  getStraightPath,
+  Position,
+  type HandleType,
+  type InternalNode,
+  type XYPosition,
+} from "@xyflow/react";
+import {
+  CENTER_RATIO,
+  END_LABEL_DISTANCE_PX,
+  END_LABEL_SHIFT_PX,
+  MARKER_ID_UNSAFE,
+  OPPOSITE_POSITION,
+  POSITION_DIRECTION,
+} from "@/lib/constants/flow";
 import type { FlowFloatingPoints, FlowPath } from "@/lib/types/flow";
 
 type EdgePoints = FlowFloatingPoints;
@@ -22,21 +37,19 @@ export function getEdgeGeometry({ path, points }: { path: FlowPath; points: Edge
   return { path: edgePath, labelX, labelY };
 }
 
-interface EndPoint {
+interface EdgeEnd {
   readonly x: number;
   readonly y: number;
   readonly position: Position;
 }
 
-export function getEndLabelPoint({ x, y, position }: EndPoint): { x: number; y: number } {
+export function getEndLabelPoint({ x, y, position }: EdgeEnd): { x: number; y: number } {
   const [dx, dy] = POSITION_DIRECTION[position];
   return {
     x: x + dx * END_LABEL_DISTANCE_PX + Math.abs(dy) * END_LABEL_SHIFT_PX,
     y: y + dy * END_LABEL_DISTANCE_PX - Math.abs(dx) * END_LABEL_SHIFT_PX,
   };
 }
-
-const MARKER_ID_UNSAFE = /[^a-zA-Z0-9-]/g;
 
 export function getMarkerId(base: string): string {
   return `flow-arrow-${base.replace(MARKER_ID_UNSAFE, "")}`;
@@ -60,40 +73,41 @@ interface FloatingEdgeNodes {
   readonly target: FloatingNode;
 }
 
-export function getFloatingEdgePoints({ source, target }: FloatingEdgeNodes): FlowFloatingPoints {
-  const sourceCenterX = source.x + source.width * NODE_CENTER_RATIO;
-  const sourceCenterY = source.y + source.height * NODE_CENTER_RATIO;
-  const targetCenterX = target.x + target.width * NODE_CENTER_RATIO;
-  const targetCenterY = target.y + target.height * NODE_CENTER_RATIO;
-  const dx = targetCenterX - sourceCenterX;
-  const dy = targetCenterY - sourceCenterY;
-  const vertical = Math.abs(dy) / Math.max(source.height, target.height) >= Math.abs(dx) / Math.max(source.width, target.width);
-  if (vertical) {
-    const down = dy >= 0;
-    return {
-      sourceX: sourceCenterX,
-      sourceY: down ? source.y + source.height : source.y,
-      targetX: targetCenterX,
-      targetY: down ? target.y : target.y + target.height,
-      sourcePosition: down ? Position.Bottom : Position.Top,
-      targetPosition: down ? Position.Top : Position.Bottom,
-    };
-  }
-  const right = dx >= 0;
+function getNodeCenter(node: FloatingNode): XYPosition {
+  return { x: node.x + node.width * CENTER_RATIO, y: node.y + node.height * CENTER_RATIO };
+}
+
+function getSidePoint({ node, position }: { node: FloatingNode; position: Position }): XYPosition {
+  const [dx, dy] = POSITION_DIRECTION[position];
   return {
-    sourceX: right ? source.x + source.width : source.x,
-    sourceY: sourceCenterY,
-    targetX: right ? target.x : target.x + target.width,
-    targetY: targetCenterY,
-    sourcePosition: right ? Position.Right : Position.Left,
-    targetPosition: right ? Position.Left : Position.Right,
+    x: node.x + node.width * (CENTER_RATIO + dx * CENTER_RATIO),
+    y: node.y + node.height * (CENTER_RATIO + dy * CENTER_RATIO),
   };
 }
 
-interface LineEnd {
-  readonly x: number;
-  readonly y: number;
-  readonly position: Position;
+function getFacingPosition({ source, target }: FloatingEdgeNodes): Position {
+  const sourceCenter = getNodeCenter(source);
+  const targetCenter = getNodeCenter(target);
+  const dx = targetCenter.x - sourceCenter.x;
+  const dy = targetCenter.y - sourceCenter.y;
+  const vertical = Math.abs(dy) / Math.max(source.height, target.height) >= Math.abs(dx) / Math.max(source.width, target.width);
+  if (vertical) return dy >= 0 ? Position.Bottom : Position.Top;
+  return dx >= 0 ? Position.Right : Position.Left;
+}
+
+export function getFloatingEdgePoints(nodes: FloatingEdgeNodes): FlowFloatingPoints {
+  const sourcePosition = getFacingPosition(nodes);
+  const targetPosition = OPPOSITE_POSITION[sourcePosition];
+  const sourcePoint = getSidePoint({ node: nodes.source, position: sourcePosition });
+  const targetPoint = getSidePoint({ node: nodes.target, position: targetPosition });
+  return {
+    sourceX: sourcePoint.x,
+    sourceY: sourcePoint.y,
+    targetX: targetPoint.x,
+    targetY: targetPoint.y,
+    sourcePosition,
+    targetPosition,
+  };
 }
 
 export function getConnectionLinePoints({
@@ -101,8 +115,8 @@ export function getConnectionLinePoints({
   to,
   fromType,
 }: {
-  from: LineEnd;
-  to: LineEnd;
+  from: EdgeEnd;
+  to: EdgeEnd;
   fromType: HandleType;
 }): FlowFloatingPoints {
   const [source, target] = fromType === "source" ? [from, to] : [to, from];

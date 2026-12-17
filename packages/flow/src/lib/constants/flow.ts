@@ -1,6 +1,9 @@
 import { Position } from "@xyflow/react";
+import type { Intent } from "@splitscale/ferrite";
 import { CircleCheck, CircleDashed, CircleX, TriangleAlert, type LucideIcon } from "lucide-react";
 import type { FlowDirection, FlowSide, FlowStatus } from "@/lib/types/flow";
+
+export const CENTER_RATIO = 0.5;
 
 export const SIDE_POSITION: Readonly<Record<FlowSide, Position>> = {
   top: Position.Top,
@@ -11,7 +14,7 @@ export const SIDE_POSITION: Readonly<Record<FlowSide, Position>> = {
 
 type StatusMeta = {
   readonly label: string;
-  readonly intent: "none" | "primary" | "success" | "warning" | "danger";
+  readonly intent: Intent;
   readonly icon: LucideIcon | null;
 };
 
@@ -31,6 +34,13 @@ export const POSITION_DIRECTION: Readonly<Record<Position, readonly [number, num
   [Position.Right]: [1, 0],
   [Position.Bottom]: [0, 1],
   [Position.Left]: [-1, 0],
+};
+
+export const OPPOSITE_POSITION: Readonly<Record<Position, Position>> = {
+  [Position.Top]: Position.Bottom,
+  [Position.Right]: Position.Left,
+  [Position.Bottom]: Position.Top,
+  [Position.Left]: Position.Right,
 };
 
 export const FLOW_DRAG_TYPE = "application/x-ferrite-flow";
@@ -56,10 +66,14 @@ export const DOT_COUNT = 3;
 
 export const FLOW_HANDLE_KIND_LABEL = { target: "Input", source: "Output" } as const;
 
+const VIEW_BOX_SIZE = 10;
+
+export const UNIT_VIEW_BOX = `0 0 ${VIEW_BOX_SIZE} ${VIEW_BOX_SIZE}`;
+
 export const ARROW_SIZE_PX = 8;
-export const ARROW_VIEW_BOX = "0 0 10 10";
-export const ARROW_PATH = "M 0 0 L 10 5 L 0 10 z";
-export const ARROW_TIP = { x: 10, y: 5 } as const;
+export const ARROW_TIP = { x: VIEW_BOX_SIZE, y: VIEW_BOX_SIZE * CENTER_RATIO } as const;
+export const ARROW_PATH = `M 0 0 L ${ARROW_TIP.x} ${ARROW_TIP.y} L 0 ${VIEW_BOX_SIZE} z`;
+export const NO_INTERACTION_WIDTH = 0;
 
 export const DIRECTION_MARKERS: Readonly<Record<FlowDirection, { readonly start: boolean; readonly end: boolean }>> = {
   none: { start: false, end: false },
@@ -68,24 +82,39 @@ export const DIRECTION_MARKERS: Readonly<Record<FlowDirection, { readonly start:
   both: { start: true, end: true },
 };
 
-export const HANDLE_METER_VIEW_BOX = "0 0 10 10";
-export const HANDLE_METER_CENTER = 5;
+export const HANDLE_METER_CENTER = VIEW_BOX_SIZE * CENTER_RATIO;
 export const HANDLE_METER_INSET = 0.5;
-export const HANDLE_METER_SIZE = 9;
+export const HANDLE_METER_SIZE = VIEW_BOX_SIZE - 2 * HANDLE_METER_INSET;
 export const HANDLE_METER_RADIUS = 1.5;
-export const HANDLE_METER_CIRCLE_RADIUS = 4.5;
+export const HANDLE_METER_CIRCLE_RADIUS = HANDLE_METER_SIZE * CENTER_RATIO;
 export const HANDLE_METER_START_ANGLE = -90;
 export const HANDLE_PLUS_STROKE_WIDTH = 3;
 export const SINGLE_CONNECTION = 1;
 
-export const NODE_CENTER_RATIO = 0.5;
-
 export const FLOW_ANCHOR_TYPE = "flow-anchor";
+export const ANCHOR_HANDLES = [
+  { type: "target", position: Position.Left },
+  { type: "source", position: Position.Right },
+] as const;
 export const RECONNECT_RADIUS_PX = 8;
 export const GHOST_EDGE_PREFIX = "ghost-";
+export const PARKED_EDGE_PREFIX = "parked-";
 export const GHOST_EDGE_CLASS = "pointer-events-none opacity-50";
 export const HISTORY_LIMIT = 50;
 export const UNDO_KEY = "z";
 export const REDO_KEY = "y";
+
+export const EDITABLE_TAGS: readonly string[] = ["INPUT", "TEXTAREA", "SELECT"];
+
+export const PRIMARY_BUTTON = 0;
+export const PRIMARY_BUTTONS = 1;
+export const EDGE_UPDATER_TARGET_SELECTOR = ".react-flow__edgeupdater-target";
+
+export const MARKER_ID_UNSAFE = /[^a-zA-Z0-9-]/g;
+
+export const GRID_GAP_PX = 16;
+export const SNAP_GRID: [number, number] = [GRID_GAP_PX * CENTER_RATIO, GRID_GAP_PX * CENTER_RATIO];
+export const GRID_DOT_SIZE_PX = 1;
+export const ZOOM_DURATION_MS = 150;
 
 export const KEEP_EDGE_ID = { shouldReplaceId: false } as const;
