@@ -13,7 +13,7 @@ export const CANVAS_THEME_CLASS =
 export const EDGE_FILL_CLASS = "[fill:var(--xy-edge-stroke)] [.selected_&]:[fill:var(--xy-edge-stroke-selected)]";
 
 export const EDGE_GRAB_CLASS =
-  "[&_[class*=edgeupdater]]:!cursor-grab [&_[aria-roledescription=edge]:has([data-loose-start])_[class*=edgeupdater-source]]:[translate:-10px_0] [&_[aria-roledescription=edge]:has([data-loose-end])_[class*=edgeupdater-target]]:[translate:10px_0] [&_[aria-roledescription=edge]:has([data-loose-start=arrow])_[class*=edgeupdater-source]]:[r:18px] [&_[aria-roledescription=edge]:has([data-loose-end=arrow])_[class*=edgeupdater-target]]:[r:18px]";
+  "[&_[class*=edgeupdater]]:!cursor-default [&_.draggable[class*=pane]:not(.dragging)]:before:!cursor-default [&_[aria-roledescription=edge]:has([data-loose-start])_[class*=edgeupdater-source]]:[translate:-10px_0] [&_[aria-roledescription=edge]:has([data-loose-end])_[class*=edgeupdater-target]]:[translate:10px_0] [&_[aria-roledescription=edge]:has([data-loose-start=arrow])_[class*=edgeupdater-source]]:[r:18px] [&_[aria-roledescription=edge]:has([data-loose-end=arrow])_[class*=edgeupdater-target]]:[r:18px]";
 
 export const MINIMAP_THEME_CLASS =
   "[--xy-minimap-background-color:var(--frte-surface-raised)] [--xy-minimap-mask-background-color:color-mix(in_oklab,var(--frte-surface)_70%,transparent)] [--xy-minimap-mask-stroke-color:var(--frte-intent-primary)] [--xy-minimap-mask-stroke-width:1] [--xy-minimap-node-background-color:var(--frte-border-strong)] [--xy-minimap-node-stroke-color:transparent]";

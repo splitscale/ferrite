@@ -1,5 +1,4 @@
 import {
-  getBezierPath,
   getSmoothStepPath,
   getStraightPath,
   Position,
@@ -15,6 +14,7 @@ import {
   OPPOSITE_POSITION,
   POSITION_DIRECTION,
 } from "@/lib/constants/flow";
+import { getCurvePath } from "@/lib/helpers/flow-curve";
 import type { FlowFloatingPoints, FlowLooseLook, FlowPath } from "@/lib/types/flow";
 
 type EdgePoints = FlowFloatingPoints;
@@ -26,7 +26,7 @@ interface EdgeGeometry {
 }
 
 const PATH_BUILDERS = {
-  curve: getBezierPath,
+  curve: getCurvePath,
   straight: getStraightPath,
   step: (points: EdgePoints) => getSmoothStepPath({ ...points, borderRadius: 0 }),
   smooth: getSmoothStepPath,

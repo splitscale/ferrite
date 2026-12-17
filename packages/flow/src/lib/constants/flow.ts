@@ -120,3 +120,8 @@ export const GRID_DOT_SIZE_PX = 1;
 export const ZOOM_DURATION_MS = 150;
 
 export const KEEP_EDGE_ID = { shouldReplaceId: false } as const;
+
+export const CURVE_RADIUS_PX = 64;
+export const CURVE_STUB_PX = ARROW_SIZE_PX + LOOSE_DOT_RADIUS_PX;
+export const CURVE_SCAN_RATIO = 1 / 16;
+export const CURVE_SEARCH_STEPS = 8;
