@@ -24,7 +24,7 @@ test.describe('click to connect', () => {
     await expect(start).toHaveClass(/clickconnecting/);
   });
 
-  test.fixme('a pending click connection marks compatible handles as candidates (bug: data-connect stays idle)', async ({ page }) => {
+  test('a pending click connection marks compatible handles as candidates', async ({ page }) => {
     const canvas = await Canvas.open({ page, path: PATH });
 
     await canvas.handle({ node: 'filter', type: 'source' }).click();

@@ -1,5 +1,5 @@
 import type { Connection, Edge, HandleBounds, HandleType, Node, NodeConnection, XYPosition } from "@xyflow/react";
-import { FLOW_ANCHOR_TYPE, GHOST_EDGE_CLASS, GHOST_EDGE_PREFIX, PARKED_EDGE_PREFIX } from "@/lib/constants/flow";
+import { FLOW_ANCHOR_TYPE, GHOST_EDGE_CLASS, GHOST_EDGE_PREFIX, PARKED_EDGE_PREFIX, RECONNECT_RADIUS_PX } from "@/lib/constants/flow";
 
 export function getClientPoint(event: MouseEvent | TouchEvent): XYPosition {
   const point = "changedTouches" in event ? event.changedTouches[0] : event;
@@ -96,4 +96,8 @@ export function getAnchorEnds(edges: readonly Edge[]): string[] {
 export function getReleasedAnchors({ oldEdge, connection }: { oldEdge: Edge; connection: Connection }): string[] {
   const kept = new Set([connection.source, connection.target]);
   return getAnchorEnds([oldEdge]).filter((id) => !kept.has(id));
+}
+
+export function isNearPoint({ point, origin }: { point: XYPosition; origin: XYPosition }): boolean {
+  return Math.hypot(point.x - origin.x, point.y - origin.y) < RECONNECT_RADIUS_PX;
 }

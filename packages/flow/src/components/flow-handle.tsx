@@ -204,7 +204,7 @@ export function FlowNodeHandles({ acceptsConnections = true }: { acceptsConnecti
         position={Position.Top}
         isConnectableStart={false}
         isConnectableEnd={acceptsConnections}
-        className={cn(COLLAPSED_HANDLE_CLASS, "!size-full !translate-x-0 !translate-y-0 !rounded-none !bg-transparent data-[connecting]:!pointer-events-auto")}
+        className={cn(COLLAPSED_HANDLE_CLASS, "!size-full !transform-none !rounded-none !bg-transparent data-[connecting]:!pointer-events-auto")}
       />
       <Handle
         data-slot="flow-node-handle"

@@ -8,6 +8,7 @@ import {
   type HandleType,
   type ConnectionLineComponentProps,
   type OnDelete,
+  type XYPosition,
 } from "@xyflow/react";
 import { createElement, useCallback, useMemo, useRef, useState } from "react";
 import { FlowConnectionLine, type FlowEdgeStyle } from "@/components/flow-edge";
@@ -26,6 +27,7 @@ import {
   createGhostEdge,
   excludeGhostEdges,
   isGhostEdgeId,
+  isNearPoint,
   isParkedEdge,
 } from "@/lib/helpers/flow-parking";
 import type { FlowSnapshot } from "@/lib/types/flow";
@@ -94,24 +96,26 @@ export function useFlowConnections<EdgeType extends Edge = Edge>(
   );
 
   const placeAnchor = useCallback(
-    (event: MouseEvent | TouchEvent) => {
-      const anchor = createAnchor(screenToFlowPosition(getClientPoint(event)));
+    (position: XYPosition) => {
+      const anchor = createAnchor(position);
       record();
       setNodes((current) => [...current, anchor]);
       return anchor.id;
     },
-    [record, screenToFlowPosition, setNodes],
+    [record, setNodes],
   );
 
   const onConnectEnd = useCallback(
     (event: MouseEvent | TouchEvent, state: FinalConnectionState) => {
       const { fromNode, fromHandle } = state;
       if (reconnecting.current || state.isValid || !fromNode || !fromHandle) return;
-      const anchorId = placeAnchor(event);
+      const position = screenToFlowPosition(getClientPoint(event));
+      if (isNearPoint({ point: position, origin: state.from })) return;
+      const anchorId = placeAnchor(position);
       const edge = createParkedEdge({ fromNode, fromHandle, anchorId, newEdge });
       setEdges((current) => [...current, edge as EdgeType]);
     },
-    [placeAnchor, newEdge, setEdges],
+    [placeAnchor, newEdge, setEdges, screenToFlowPosition],
   );
 
   const onReconnect = useCallback(
@@ -132,11 +136,11 @@ export function useFlowConnections<EdgeType extends Edge = Edge>(
       if (state.isValid) return;
       const end = getMovedEnd(fixedEnd);
       const previous = end === "source" ? edge.source : edge.target;
-      const anchorId = placeAnchor(event);
+      const anchorId = placeAnchor(screenToFlowPosition(getClientPoint(event)));
       setEdges((current) => current.map((item) => (item.id === edge.id ? parkEdgeEnd({ edge: item, end, anchorId }) : item)));
       removeAnchors([previous].filter(isAnchorId));
     },
-    [placeAnchor, setEdges, removeAnchors, removeGhosts],
+    [placeAnchor, setEdges, removeAnchors, removeGhosts, screenToFlowPosition],
   );
 
   const onBeforeDelete = useCallback(async () => {

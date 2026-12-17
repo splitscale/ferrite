@@ -65,7 +65,7 @@ test.describe('connecting', () => {
     await expect(canvas.edgeBetween({ from: 'b', to: 'a' })).toHaveCount(0);
   });
 
-  test.fixme('releasing a connection on its own start handle creates nothing (bug: parks a zero-length edge)', async ({ page }) => {
+  test('releasing a connection on its own start handle creates nothing', async ({ page }) => {
     const canvas = await Canvas.open({ page, path: CONNECTIONS });
     const handle = canvas.handle({ node: 'filter', type: 'source' });
 
