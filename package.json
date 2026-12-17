@@ -8,7 +8,7 @@
   ],
   "scripts": {
     "build": "bun run --filter './packages/*' build",
-    "typecheck": "bun run --filter './packages/*' typecheck",
+    "typecheck": "bun run build && bun run --filter './packages/*' typecheck",
     "test": "bun run --filter './packages/*' test",
     "registry": "bun scripts/build-registry.ts && bun x shadcn@latest build registry.json --output apps/docs/public/r",
     "dev": "bun run --filter './packages/*' build && bun run --filter './packages/*' --filter '@splitscale/ferrite-docs' dev",
