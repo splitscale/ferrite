@@ -34,6 +34,7 @@ import {
   getFloatingNode,
   getMarkerId,
 } from "@/lib/helpers/flow-edge";
+import { getLooseEnds } from "@/lib/helpers/flow-parking";
 import type { FlowAnimation, FlowDirection, FlowLine, FlowPath } from "@/lib/types/flow";
 
 export const flowEdgeVariants = cva("", {
@@ -151,6 +152,7 @@ type FlowEdgeShapeProps = Omit<FlowEdgeStyle, "path"> &
   Pick<BaseEdgeProps, "id" | "style" | "markerStart" | "markerEnd" | "interactionWidth"> & {
     slot: string;
     d: string;
+    looseEnds?: string;
     className?: string;
     children?: ReactNode;
   };
@@ -158,6 +160,7 @@ type FlowEdgeShapeProps = Omit<FlowEdgeStyle, "path"> &
 function FlowEdgeShape({
   slot,
   d,
+  looseEnds,
   direction = FLOW_EDGE_DEFAULTS.direction,
   animation = FLOW_EDGE_DEFAULTS.animation,
   line,
@@ -172,7 +175,13 @@ function FlowEdgeShape({
   const arrows = DIRECTION_MARKERS[direction];
   const arrowUrl = `url(#${markerId})`;
   return (
-    <g data-slot={slot} data-direction={direction} data-animation={animation} className={flowEdgeVariants({ intent })}>
+    <g
+      data-slot={slot}
+      data-direction={direction}
+      data-animation={animation}
+      data-loose={looseEnds}
+      className={flowEdgeVariants({ intent })}
+    >
       {arrows.start || arrows.end ? (
         <defs>
           <FlowEdgeArrow id={markerId} />
@@ -211,6 +220,7 @@ export function FlowEdge({
     <FlowEdgeShape
       slot="flow-edge"
       d={geometry.path}
+      looseEnds={getLooseEnds(edge)}
       direction={direction}
       animation={animation}
       line={line}
