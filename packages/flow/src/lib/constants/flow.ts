@@ -70,7 +70,7 @@ const VIEW_BOX_SIZE = 10;
 
 export const UNIT_VIEW_BOX = `0 0 ${VIEW_BOX_SIZE} ${VIEW_BOX_SIZE}`;
 
-export const ARROW_SIZE_PX = 8;
+export const ARROW_SIZE_PX = 12;
 export const ARROW_TIP = { x: VIEW_BOX_SIZE, y: VIEW_BOX_SIZE * CENTER_RATIO } as const;
 export const ARROW_PATH = `M 0 0 L ${ARROW_TIP.x} ${ARROW_TIP.y} L 0 ${VIEW_BOX_SIZE} z`;
 export const NO_INTERACTION_WIDTH = 0;
