@@ -1,6 +1,5 @@
 import type { Connection, Edge, FinalConnectionState, HandleType, Node, XYPosition } from "@xyflow/react";
-import { FLOW_ANCHOR_TYPE, PARKED_EDGE_CLASS, RECONNECT_RADIUS_PX } from "@/lib/constants/flow";
-import type { FlowAnchorData } from "@/lib/types/flow";
+import { FLOW_ANCHOR_TYPE, GHOST_EDGE_CLASS, GHOST_EDGE_PREFIX } from "@/lib/constants/flow";
 
 export function getClientPoint(event: MouseEvent | TouchEvent): XYPosition {
   const point = "changedTouches" in event ? event.changedTouches[0] : event;
@@ -11,23 +10,18 @@ export function isAnchorId(id: string): boolean {
   return id.startsWith(`${FLOW_ANCHOR_TYPE}-`);
 }
 
-export function createAnchor({ position, end }: { position: XYPosition; end: HandleType }): Node<FlowAnchorData> {
-  const shift = end === "target" ? RECONNECT_RADIUS_PX : -RECONNECT_RADIUS_PX;
+export function createAnchor(position: XYPosition): Node {
   return {
     id: `${FLOW_ANCHOR_TYPE}-${crypto.randomUUID()}`,
     type: FLOW_ANCHOR_TYPE,
-    position: { x: position.x + shift, y: position.y },
-    data: { end },
+    position,
+    data: {},
     draggable: false,
     selectable: false,
     connectable: false,
     focusable: false,
     className: "!pointer-events-none",
   };
-}
-
-export function getAnchorEnd(state: FinalConnectionState): HandleType {
-  return state.fromHandle?.type === "target" ? "source" : "target";
 }
 
 export function createParkedEdge({
@@ -45,7 +39,7 @@ export function createParkedEdge({
     fromHandle.type === "source"
       ? { source: fromNode.id, sourceHandle: fromHandle.id ?? null, target: anchorId, targetHandle: null }
       : { source: anchorId, sourceHandle: null, target: fromNode.id, targetHandle: fromHandle.id ?? null };
-  return { ...newEdge, id: `parked-${crypto.randomUUID()}`, ...ends, className: PARKED_EDGE_CLASS };
+  return { ...newEdge, id: `parked-${crypto.randomUUID()}`, ...ends };
 }
 
 export function parkEdgeEnd<EdgeType extends Edge>({
@@ -58,12 +52,32 @@ export function parkEdgeEnd<EdgeType extends Edge>({
   anchorId: string;
 }): EdgeType {
   const moved = end === "source" ? { source: anchorId, sourceHandle: null } : { target: anchorId, targetHandle: null };
-  return { ...edge, ...moved, className: PARKED_EDGE_CLASS };
+  return { ...edge, ...moved };
 }
 
-export function unparkEdge<EdgeType extends Edge>(edge: EdgeType): EdgeType {
-  if (isAnchorId(edge.source) || isAnchorId(edge.target)) return edge;
-  return { ...edge, className: undefined };
+export function getMovedEnd(fixedEnd: HandleType): HandleType {
+  return fixedEnd === "source" ? "target" : "source";
+}
+
+export function isParkedEdge(edge: Edge): boolean {
+  return isAnchorId(edge.source) || isAnchorId(edge.target);
+}
+
+export function isGhostEdgeId(id: string): boolean {
+  return id.startsWith(GHOST_EDGE_PREFIX);
+}
+
+export function createGhostEdge<EdgeType extends Edge>(edge: EdgeType): EdgeType {
+  return {
+    ...edge,
+    id: `${GHOST_EDGE_PREFIX}${edge.id}`,
+    className: GHOST_EDGE_CLASS,
+    selected: false,
+    selectable: false,
+    reconnectable: false,
+    focusable: false,
+    deletable: false,
+  };
 }
 
 export function getAnchorEnds(edges: readonly Edge[]): string[] {

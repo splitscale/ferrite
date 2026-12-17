@@ -72,7 +72,7 @@ function Editor() {
 
 `useFlowConnections` adds two things to `useFlowEdges`. It needs `ReactFlowProvider`.
 
-- **Parking.** A connection dropped on the canvas or on a handle that cannot take it stays as a dashed line. Its loose end is a dashed ring. Drag the ring to a handle to connect it, or to another place to park it again. Dragging the end of an existing connection off its handle parks it too.
+- **Parking.** A connection dropped on the canvas or on a handle that cannot take it stays where you dropped it, and looks the same as before. Drag its loose end to a handle to connect it, or to another place to park it again. Press on an input that has a connection to pick that connection up. An output starts a new connection. The line you hold looks like the connection, and the connection stays in place, dimmed, until you let go. Picking up a parked line shows no trace of where it was. Undo puts it back.
 - **Undo.** Ctrl+Z or Cmd+Z undoes connecting, reconnecting, parking and deleting. Shift+Ctrl+Z or Ctrl+Y redoes. The keys apply to the canvas you last clicked.
 
 A parked end is a small node of type `flow-anchor`. Add `FLOW_ANCHOR_NODE_TYPES` to your node types.

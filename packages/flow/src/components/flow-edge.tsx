@@ -1,6 +1,6 @@
 "use client";
 
-import { BaseEdge, EdgeLabelRenderer, useInternalNode, type EdgeProps } from "@xyflow/react";
+import { BaseEdge, EdgeLabelRenderer, useInternalNode, type ConnectionLineComponentProps, type EdgeProps } from "@xyflow/react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn, type Intent } from "@splitscale/ferrite";
@@ -17,7 +17,14 @@ import {
   DOT_RADIUS_PX,
   FLOW_EDGE_DEFAULTS,
 } from "@/lib/constants/flow";
-import { getEdgeGeometry, getEndLabelPoint, getFloatingEdgePoints, getFloatingNode, getMarkerId } from "@/lib/helpers/flow-edge";
+import {
+  getConnectionLinePoints,
+  getEdgeGeometry,
+  getEndLabelPoint,
+  getFloatingEdgePoints,
+  getFloatingNode,
+  getMarkerId,
+} from "@/lib/helpers/flow-edge";
 import type { FlowAnimation, FlowDirection, FlowLine, FlowPath } from "@/lib/types/flow";
 
 export const flowEdgeVariants = cva("", {
@@ -182,6 +189,47 @@ export function FlowFloatingEdge({ source, target, ...props }: FlowEdgeProps) {
   if (!sourceNode || !targetNode) return null;
   const points = getFloatingEdgePoints({ source: sourceNode, target: targetNode });
   return <FlowEdge {...props} source={source} target={target} {...points} />;
+}
+
+export type FlowConnectionLineProps = ConnectionLineComponentProps & { edgeStyle?: FlowEdgeStyle };
+
+export function FlowConnectionLine({
+  fromX,
+  fromY,
+  toX,
+  toY,
+  fromPosition,
+  toPosition,
+  fromHandle,
+  edgeStyle = {},
+}: FlowConnectionLineProps) {
+  const { path = FLOW_EDGE_DEFAULTS.path, direction = FLOW_EDGE_DEFAULTS.direction, line, intent } = edgeStyle;
+  const markerId = getMarkerId(useId());
+  const arrows = DIRECTION_MARKERS[direction];
+  const geometry = getEdgeGeometry({
+    path,
+    points: getConnectionLinePoints({
+      from: { x: fromX, y: fromY, position: fromPosition },
+      to: { x: toX, y: toY, position: toPosition },
+      fromType: fromHandle.type,
+    }),
+  });
+  return (
+    <g data-slot="flow-connection-line" className={flowEdgeVariants({ intent })}>
+      {arrows.start || arrows.end ? (
+        <defs>
+          <FlowEdgeArrow id={markerId} />
+        </defs>
+      ) : null}
+      <path
+        d={geometry.path}
+        fill="none"
+        markerStart={arrows.start ? `url(#${markerId})` : undefined}
+        markerEnd={arrows.end ? `url(#${markerId})` : undefined}
+        className={cn("react-flow__edge-path", flowEdgeVariants({ line }))}
+      />
+    </g>
+  );
 }
 
 export function FlowEdgeLabel({ className, ...props }: ComponentProps<"div">) {

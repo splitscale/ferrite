@@ -10,6 +10,7 @@ import {
   type HandleType,
 } from "@xyflow/react";
 import { useCallback } from "react";
+import { KEEP_EDGE_ID } from "@/lib/constants/flow";
 
 export function useFlowEdges<EdgeType extends Edge = Edge>(
   initialEdges: EdgeType[],
@@ -24,7 +25,7 @@ export function useFlowEdges<EdgeType extends Edge = Edge>(
 
   const onReconnect = useCallback(
     (oldEdge: EdgeType, connection: Connection) =>
-      setEdges((current) => reconnectEdge(oldEdge, connection, current)),
+      setEdges((current) => reconnectEdge(oldEdge, connection, current, KEEP_EDGE_ID)),
     [setEdges],
   );
 

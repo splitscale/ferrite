@@ -1,4 +1,5 @@
 import { ConnectionMode, type Connection, type ConnectionState, type HandleBounds, type HandleType, type IsValidConnection } from "@xyflow/react";
+import type { MouseEvent as ReactMouseEvent } from "react";
 import type { FlowConnectIntent } from "@/lib/types/flow";
 
 interface HandleRef {
@@ -51,4 +52,26 @@ export function getMeterSegments({ count, max }: { count: number; max: number })
   const step = 1 / max;
   const filled = Math.min(count, max) * step;
   return { filled, step };
+}
+
+const PRIMARY_BUTTON = 0;
+const PRIMARY_BUTTONS = 1;
+
+export function pickUpEdgeEnd({ event, edgeId }: { event: ReactMouseEvent<HTMLElement>; edgeId: string }): boolean {
+  if (event.button !== PRIMARY_BUTTON) return false;
+  const flow = event.currentTarget.closest(".react-flow");
+  const updater = flow?.querySelector(`.react-flow__edge[data-id="${CSS.escape(edgeId)}"] .react-flow__edgeupdater-target`);
+  if (!updater) return false;
+  event.preventDefault();
+  updater.dispatchEvent(
+    new MouseEvent("mousedown", {
+      bubbles: true,
+      cancelable: true,
+      clientX: event.clientX,
+      clientY: event.clientY,
+      button: PRIMARY_BUTTON,
+      buttons: PRIMARY_BUTTONS,
+    }),
+  );
+  return true;
 }

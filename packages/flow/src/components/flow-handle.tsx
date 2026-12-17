@@ -21,6 +21,7 @@ import {
 import { getMeterSegments } from "@/lib/helpers/flow-handle";
 import { useFlowConnectIntent } from "@/hooks/use-flow-connect-intent";
 import { useFlowHandleCount } from "@/hooks/use-flow-handle-count";
+import { useFlowHandlePickup } from "@/hooks/use-flow-handle-pickup";
 import type { FlowSide } from "@/lib/types/flow";
 
 export const flowHandleVariants = cva(
@@ -47,6 +48,7 @@ export type FlowHandleProps = Omit<HandleProps, "position"> &
   VariantProps<typeof flowHandleVariants> & {
     side: FlowSide;
     maxConnections?: number;
+    pickup?: boolean;
     className?: string;
   };
 
@@ -135,8 +137,20 @@ function FlowHandleIcon({ type, incompatible }: { type: HandleType; incompatible
   );
 }
 
-function FlowHandleBase({ className, side, shape, intent, full = false, single, children, ...props }: FlowHandleBaseProps) {
+function FlowHandleBase({
+  className,
+  side,
+  shape,
+  intent,
+  full = false,
+  single,
+  pickup = true,
+  onMouseDownCapture,
+  children,
+  ...props
+}: FlowHandleBaseProps) {
   const connect = useFlowConnectIntent({ type: props.type, id: props.id, full });
+  const pickUp = useFlowHandlePickup({ type: props.type, id: props.id, enabled: pickup });
   return (
     <Handle
       data-slot="flow-handle"
@@ -146,6 +160,10 @@ function FlowHandleBase({ className, side, shape, intent, full = false, single, 
       data-connect={connect}
       position={SIDE_POSITION[side]}
       className={cn(flowHandleVariants({ shape, intent }), className)}
+      onMouseDownCapture={(event) => {
+        onMouseDownCapture?.(event);
+        pickUp(event);
+      }}
       {...props}
     >
       <FlowHandleIcon type={props.type} incompatible={connect === "incompatible"} />
