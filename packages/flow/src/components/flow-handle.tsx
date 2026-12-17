@@ -1,14 +1,30 @@
 "use client";
 
-import { Handle, useNodeConnections, type HandleProps, type HandleType } from "@xyflow/react";
+import { Handle, type HandleProps, type HandleType } from "@xyflow/react";
 import { cva, type VariantProps } from "class-variance-authority";
+import { Plus, X } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn, TooltipContent } from "@splitscale/ferrite";
-import { FLOW_HANDLE_KIND_LABEL, SIDE_POSITION } from "@/lib/constants/flow";
+import {
+  FLOW_HANDLE_KIND_LABEL,
+  HANDLE_METER_CENTER,
+  HANDLE_METER_CIRCLE_RADIUS,
+  HANDLE_METER_INSET,
+  HANDLE_METER_RADIUS,
+  HANDLE_METER_SIZE,
+  HANDLE_METER_START_ANGLE,
+  HANDLE_METER_VIEW_BOX,
+  HANDLE_PLUS_STROKE_WIDTH,
+  SIDE_POSITION,
+  SINGLE_CONNECTION,
+} from "@/lib/constants/flow";
+import { getMeterSegments } from "@/lib/helpers/flow-handle";
+import { useFlowConnectIntent } from "@/hooks/use-flow-connect-intent";
+import { useFlowHandleCount } from "@/hooks/use-flow-handle-count";
 import type { FlowSide } from "@/lib/types/flow";
 
 export const flowHandleVariants = cva(
-  "group/handle size-2.5 border transition-colors [--xy-handle-background-color:var(--frte-surface-raised)] before:absolute before:-inset-2 before:content-[''] hover:[--xy-handle-background-color:currentColor] [&.connectingto]:[--xy-handle-background-color:currentColor] data-[full]:opacity-50",
+  "group/handle size-2.5 border transition-colors [--xy-handle-background-color:var(--frte-surface-raised)] before:absolute before:-inset-2 before:content-[''] hover:[--xy-handle-background-color:currentColor] [&.connectingto]:[--xy-handle-background-color:currentColor] data-[single]:[--xy-handle-background-color:currentColor] data-[full]:opacity-50 data-[connect=incompatible]:border-danger data-[connect=incompatible]:text-danger",
   {
     variants: {
       shape: {
@@ -34,25 +50,120 @@ export type FlowHandleProps = Omit<HandleProps, "position"> &
     className?: string;
   };
 
-type FlowHandleBaseProps = Omit<FlowHandleProps, "maxConnections"> & { full?: boolean };
+type FlowHandleMeterProps = {
+  readonly count: number;
+  readonly max: number;
+  readonly circle: boolean;
+};
 
-function FlowHandleBase({ className, side, shape, intent, full, ...props }: FlowHandleBaseProps) {
+function FlowHandleMeterShape({ circle, className, dashArray }: { circle: boolean; className: string; dashArray: string }) {
+  const style = { strokeDasharray: dashArray };
+  if (circle) {
+    return (
+      <circle
+        cx={HANDLE_METER_CENTER}
+        cy={HANDLE_METER_CENTER}
+        r={HANDLE_METER_CIRCLE_RADIUS}
+        pathLength={1}
+        transform={`rotate(${HANDLE_METER_START_ANGLE} ${HANDLE_METER_CENTER} ${HANDLE_METER_CENTER})`}
+        className={className}
+        style={style}
+      />
+    );
+  }
+  return (
+    <rect
+      x={HANDLE_METER_INSET}
+      y={HANDLE_METER_INSET}
+      width={HANDLE_METER_SIZE}
+      height={HANDLE_METER_SIZE}
+      rx={HANDLE_METER_RADIUS}
+      pathLength={1}
+      className={className}
+      style={style}
+    />
+  );
+}
+
+function FlowHandleMeter({ count, max, circle }: FlowHandleMeterProps) {
+  const { filled, step } = getMeterSegments({ count, max });
+  return (
+    <svg
+      data-slot="flow-handle-meter"
+      aria-hidden
+      viewBox={HANDLE_METER_VIEW_BOX}
+      className="pointer-events-none absolute -inset-px overflow-visible"
+    >
+      <FlowHandleMeterShape
+        circle={circle}
+        dashArray={`${filled} 1`}
+        className="fill-none stroke-current transition-[stroke-dasharray] duration-200 motion-reduce:transition-none"
+      />
+      <FlowHandleMeterShape
+        circle={circle}
+        dashArray={`0 ${filled} ${step} 1`}
+        className="fill-none stroke-fg opacity-0 motion-safe:group-data-[connect=candidate]/handle:animate-pulse group-data-[connect=candidate]/handle:opacity-100 group-data-[connect=over]/handle:opacity-100"
+      />
+    </svg>
+  );
+}
+
+type FlowHandleBaseProps = Omit<FlowHandleProps, "maxConnections"> & {
+  full?: boolean;
+  single?: boolean;
+};
+
+const HANDLE_ICON = "pointer-events-none absolute inset-0 m-auto size-2 group-hover/handle:text-on-intent";
+
+function FlowHandleIcon({ type, incompatible }: { type: HandleType; incompatible: boolean }) {
+  if (incompatible) {
+    return (
+      <X
+        aria-hidden
+        strokeWidth={HANDLE_PLUS_STROKE_WIDTH}
+        className={cn(HANDLE_ICON, "text-danger group-data-[single]/handle:text-on-intent group-[.connectingto]/handle:text-on-intent")}
+      />
+    );
+  }
+  if (type !== "source") return null;
+  return (
+    <Plus
+      aria-hidden
+      strokeWidth={HANDLE_PLUS_STROKE_WIDTH}
+      className={cn(HANDLE_ICON, "text-fg-muted group-[.connectingfrom]/handle:text-on-intent")}
+    />
+  );
+}
+
+function FlowHandleBase({ className, side, shape, intent, full = false, single, children, ...props }: FlowHandleBaseProps) {
+  const connect = useFlowConnectIntent({ type: props.type, id: props.id, full });
   return (
     <Handle
       data-slot="flow-handle"
       data-side={side}
       data-full={full ? "" : undefined}
+      data-single={single ? "" : undefined}
+      data-connect={connect}
       position={SIDE_POSITION[side]}
       className={cn(flowHandleVariants({ shape, intent }), className)}
       {...props}
-    />
+    >
+      <FlowHandleIcon type={props.type} incompatible={connect === "incompatible"} />
+      {children}
+    </Handle>
   );
 }
 
 function FlowHandleWithLimit({ maxConnections, isConnectable = true, ...props }: FlowHandleBaseProps & { maxConnections: number }) {
-  const connections = useNodeConnections({ handleType: props.type, handleId: props.id ?? undefined });
-  const full = connections.length >= maxConnections;
-  return <FlowHandleBase {...props} full={full} isConnectable={isConnectable && !full} />;
+  const count = useFlowHandleCount({ type: props.type, id: props.id });
+  const full = count >= maxConnections;
+  const single = props.type === "target" && maxConnections === SINGLE_CONNECTION;
+  return (
+    <FlowHandleBase {...props} full={full} single={single} isConnectable={isConnectable && !full}>
+      <FlowHandleMeter count={count} max={maxConnections} circle={props.shape === "circle"} />
+      {props.children}
+    </FlowHandleBase>
+  );
 }
 
 export function FlowHandle({ maxConnections, ...props }: FlowHandleProps) {

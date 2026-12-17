@@ -17,3 +17,5 @@ export type FlowMenuTarget<NodeType extends Node = Node, EdgeType extends Edge =
 export type FlowDirection = (typeof FLOW_DIRECTIONS)[number];
 
 export type FlowAnimation = (typeof FLOW_ANIMATIONS)[number];
+
+export type FlowConnectIntent = "idle" | "candidate" | "over" | "incompatible";

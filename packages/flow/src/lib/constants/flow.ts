@@ -67,3 +67,13 @@ export const DIRECTION_MARKERS: Readonly<Record<FlowDirection, { readonly start:
   backward: { start: true, end: false },
   both: { start: true, end: true },
 };
+
+export const HANDLE_METER_VIEW_BOX = "0 0 10 10";
+export const HANDLE_METER_CENTER = 5;
+export const HANDLE_METER_INSET = 0.5;
+export const HANDLE_METER_SIZE = 9;
+export const HANDLE_METER_RADIUS = 1.5;
+export const HANDLE_METER_CIRCLE_RADIUS = 4.5;
+export const HANDLE_METER_START_ANGLE = -90;
+export const HANDLE_PLUS_STROKE_WIDTH = 3;
+export const SINGLE_CONNECTION = 1;
