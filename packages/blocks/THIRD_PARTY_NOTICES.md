@@ -25,3 +25,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## OpenStreetMap
+
+`src/lib/constants/grid-storm-network.ts` is derived from OpenStreetMap data, © OpenStreetMap contributors, and is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/). Names and operators were removed and replaced with invented identifiers. Rebuild it with `bun scripts/sample-data/grid-storm.ts`.

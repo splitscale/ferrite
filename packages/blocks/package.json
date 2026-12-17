@@ -17,6 +17,8 @@
   },
   "scripts": {
     "build": "tsdown",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "dev": "tsdown --watch"
   },
@@ -25,6 +27,7 @@
     "@splitscale/ferrite-map": "workspace:*",
     "@types/geojson": "^7946.0.16",
     "class-variance-authority": "^0.7.1",
+    "h3-js": "^4",
     "lucide-react": "^1.93.0"
   },
   "peerDependencies": {
@@ -32,11 +35,13 @@
     "react-dom": "^18.3.0 || ^19.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "tsdown": "^0.15.0"
+    "tsdown": "^0.15.0",
+    "vitest": "^3.2.0"
   },
   "license": "Apache-2.0"
 }
