@@ -1,7 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@splitscale/ferrite';
 import { PackageInstall } from '@/components/package-install';
-import { RegistryAdd } from '@/components/registry-add';
-import { INSTALL_METHODS, packagesFor, registryItemUrl, type InstallPackage } from '@/lib/helpers/install-commands';
+import { RegistryInstall } from '@/components/registry-install';
+import { INSTALL_METHODS, packagesFor, type InstallPackage } from '@/lib/helpers/install-commands';
 
 export interface InstallTabsProps {
   item: string;
@@ -19,7 +19,7 @@ export function InstallTabs({ item, pkg = 'components' }: InstallTabsProps) {
         <PackageInstall packages={packagesFor(pkg)} />
       </TabsContent>
       <TabsContent value={INSTALL_METHODS.cli}>
-        <RegistryAdd target={registryItemUrl(item)} />
+        <RegistryInstall item={item} />
       </TabsContent>
     </Tabs>
   );
