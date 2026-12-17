@@ -97,6 +97,8 @@ export const ANCHOR_HANDLES = [
   { type: "source", position: Position.Right },
 ] as const;
 export const RECONNECT_RADIUS_PX = 10;
+export const LOOSE_DOT_RADIUS_PX = 5;
+export const LOOSE_DOT_TIP_X = { dot: LOOSE_DOT_RADIUS_PX, arrow: 2 * LOOSE_DOT_RADIUS_PX + ARROW_SIZE_PX } as const;
 export const GHOST_EDGE_PREFIX = "ghost-";
 export const PARKED_EDGE_PREFIX = "parked-";
 export const GHOST_EDGE_CLASS = "pointer-events-none opacity-50";
