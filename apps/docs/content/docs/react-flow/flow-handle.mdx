@@ -5,6 +5,7 @@ description: A connection point that you can place anywhere on a node.
 
 import { FlowHandles } from '@/demos/flow-handle';
 import { FlowHandleLabels } from '@/demos/flow-handle-labels';
+import { FlowHandleTooltip } from '@/demos/flow-handle-tooltip';
 
 <ComponentPreview name="flow-handle" className="p-0">
   <FlowHandles />
@@ -51,3 +52,36 @@ Put `FlowHandleLabel` inside a handle to name it. The label sits inside the node
   <FlowHandleLabel>image</FlowHandleLabel>
 </FlowHandle>
 ```
+
+## Tooltips
+
+A tooltip tells the user what a handle accepts or produces. Make the handle the trigger of Ferrite's `Tooltip`, and fill `FlowHandleTooltipContent` with the parts you need. `FlowHandleTooltipKind` shows Input for a `target` and Output for a `source`.
+
+<ComponentPreview name="flow-handle-tooltip" className="p-0">
+  <FlowHandleTooltip />
+</ComponentPreview>
+
+```tsx
+import { Tooltip, TooltipTrigger } from '@/components/ui/tooltip';
+
+<Tooltip>
+  <TooltipTrigger render={<FlowHandle type="target" side="left" id="orders" />} />
+  <FlowHandleTooltipContent side="left">
+    <FlowHandleTooltipHeader>
+      <FlowHandleTooltipTitle>orders</FlowHandleTooltipTitle>
+      <FlowHandleTooltipKind type="target" />
+    </FlowHandleTooltipHeader>
+    <FlowHandleTooltipType>Table&lt;Order&gt;</FlowHandleTooltipType>
+    <FlowHandleTooltipDescription>Every order appears in the output.</FlowHandleTooltipDescription>
+  </FlowHandleTooltipContent>
+</Tooltip>
+```
+
+| Part | Description |
+| --- | --- |
+| `FlowHandleTooltipContent` | The tooltip surface. Takes the props of `TooltipContent`, such as `side` |
+| `FlowHandleTooltipHeader` | A row for the title and kind |
+| `FlowHandleTooltipTitle` | The handle name |
+| `FlowHandleTooltipKind` | Input or Output, from `type` |
+| `FlowHandleTooltipType` | The data type, in monospace |
+| `FlowHandleTooltipDescription` | What the handle does |
