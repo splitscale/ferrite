@@ -1,0 +1,60 @@
+---
+title: Map
+description: An interactive map that follows your light or dark theme.
+---
+
+import { MapBasic } from '@/demos/map-basic';
+import { MapGlobe } from '@/demos/map-globe';
+
+<ComponentPreview name="map-basic" className="p-0">
+  <MapBasic />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="map" />
+
+## Usage
+
+```tsx
+import { Map } from '@/components/map';
+
+<div className="h-96">
+  <Map center={[-73.98, 40.76]} zoom={11} />
+</div>
+```
+
+`Map` fills its parent, so give the parent a height. It takes the MapLibre map options as props. Most of them are read once, when the map is created. `center`, `zoom`, `bearing` and `pitch` can be controlled with `viewport` and `onViewportChange`.
+
+## Globe
+
+Set `projection` to a globe. `blank` leaves out the base map, so only your own layers show.
+
+<ComponentPreview name="map-globe" className="p-0">
+  <MapGlobe />
+</ComponentPreview>
+
+## Colors
+
+Color props and `paint` values accept Ferrite tokens such as `var(--frte-intent-primary)`. They are read again when the theme changes.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `theme` | `'light' \| 'dark'` | follows the page |
+| `styles` | `{ light?, dark? }` | OpenFreeMap |
+| `blank` | `boolean` | `false` |
+| `projection` | `ProjectionSpecification` | flat |
+| `viewport` | `Partial<MapViewport>` | |
+| `onViewportChange` | `(viewport) => void` | |
+| `loading` | `boolean` | `false` |
+| `ref` | `Ref<MapRef>` | |
+
+## useMap
+
+Inside `Map`, `useMap()` returns the MapLibre instance as `map`, along with `isLoaded`, `resolvedTheme` and the resolved `colors`.
+
+## Worker file
+
+MapLibre runs part of its work in a separate worker file, loaded from unpkg by default. To host it yourself, call `setMapWorkerUrl` from `@/lib/helpers/maplibre` before the first map shows.

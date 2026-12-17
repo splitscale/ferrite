@@ -1,0 +1,40 @@
+---
+title: Map GeoJSON
+description: Regions and shapes from GeoJSON.
+---
+
+import { MapGeoJSONDemo } from '@/demos/map-geojson';
+
+<ComponentPreview name="map-geojson" className="p-0">
+  <MapGeoJSONDemo />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="map-geojson" />
+
+## Usage
+
+```tsx
+<MapGeoJSON
+  data="/regions.geojson"
+  promoteId="code"
+  interactive
+  fillHoverPaint={{ 'fill-color': 'var(--frte-intent-primary)' }}
+  onHover={(event) => setRegion(event?.feature.properties)}
+/>
+```
+
+`data` is an object or a URL. Hover colors need an id on each shape: set `promoteId` to the property that holds it.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | GeoJSON or URL | required |
+| `promoteId` | `string` | |
+| `fillPaint` | `MapFillPaint \| false` | |
+| `linePaint` | `MapLinePaint \| false` | |
+| `fillHoverPaint` | `MapFillPaint` | |
+| `interactive` | `boolean` | `false` |
+| `onClick`, `onHover` | `(event) => void` | |

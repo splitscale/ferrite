@@ -1,0 +1,37 @@
+---
+title: Map Cluster Layer
+description: Many points, grouped when they are close together.
+---
+
+import { MapCluster } from '@/demos/map-cluster';
+
+<ComponentPreview name="map-cluster" className="p-0">
+  <MapCluster />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="map-cluster-layer" />
+
+## Usage
+
+```tsx
+<MapClusterLayer data={points} onPointClick={(event) => setPoint(event.feature)} />
+```
+
+Clicking a group zooms in until it splits. Pass `onClusterClick` to do something else.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | point collection or URL | required |
+| `clusterRadius` | `number` | `50` |
+| `clusterMaxZoom` | `number` | `14` |
+| `clusterColors` | `[string, string, string]` | primary shades |
+| `clusterThresholds` | `[number, number]` | `[100, 750]` |
+| `pointColor` | `string` | primary |
+| `font` | `string[]` | `['Noto Sans Regular']` |
+| `onPointClick`, `onClusterClick` | `(event) => void` | |
+
+The font must exist in your map style. Change `font` if you change the style.

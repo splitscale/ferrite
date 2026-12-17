@@ -1,0 +1,40 @@
+---
+title: Map Route
+description: A line along coordinates, with progress and markers.
+---
+
+import { MapRouteDemo } from '@/demos/map-route';
+
+<ComponentPreview name="map-route" className="p-0">
+  <MapRouteDemo />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="map-route" />
+
+## Usage
+
+```tsx
+<MapRoute coordinates={coordinates} progress={0.45}>
+  <RouteProgress color="var(--frte-intent-success)" />
+  <RouteMarker at="progress">
+    <MarkerContent />
+  </RouteMarker>
+</MapRoute>
+```
+
+`MapRoute` draws the coordinates you give it. It does not look up roads. `RouteMarker` sits at the `start`, the `end`, the current `progress`, or any fraction from 0 to 1.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `coordinates` | `[longitude, latitude][]` | required |
+| `progress` | `number` from 0 to 1 | |
+| `color` | `string` | primary |
+| `width` | `number` | `4` |
+| `opacity` | `number` | `1` |
+| `dashArray` | `[number, number]` | |
+| `active` | `boolean`, keeps the route on top | `false` |
+| `onClick`, `onMouseEnter`, `onMouseLeave` | `() => void` | |

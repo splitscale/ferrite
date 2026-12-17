@@ -1,0 +1,33 @@
+---
+title: Map Dots
+description: Regions drawn as a grid of dots.
+---
+
+import { MapDotsDemo } from '@/demos/map-dots';
+
+<ComponentPreview name="map-dots" className="p-0">
+  <MapDotsDemo />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="map-dots" />
+
+## Usage
+
+```tsx
+<Map blank>
+  <MapDots data={countries} spacing={2.5} />
+</Map>
+```
+
+Each dot keeps the properties of its region, so `paint` can color regions by value.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | feature collection of polygons | required |
+| `spacing` | `number`, in degrees | `3` |
+| `size` | `number` from 0 to 1 | `0.6` |
+| `paint` | `MapFillPaint` | |

@@ -1,0 +1,37 @@
+---
+title: Map Arc
+description: Curved lines between places.
+---
+
+import { MapArcDemo } from '@/demos/map-arc';
+
+<ComponentPreview name="map-arc" className="p-0">
+  <MapArcDemo />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="map-arc" />
+
+## Usage
+
+```tsx
+<MapArc
+  data={[{ id: 'sin-rtm', from: [103.82, 1.35], to: [4.48, 51.92] }]}
+  hoverPaint={{ 'line-width': 6 }}
+  onHover={(event) => setHovered(event?.arc)}
+/>
+```
+
+Extra fields on each item can be used in `paint`, for example to color lines by type. Arcs that cross the 180° line take the short way around. Set `renderWorldCopies` on `Map` to see them whole.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `data` | `MapArcDatum[]` | required |
+| `curvature` | `number`, `0` is straight | `0.2` |
+| `samples` | `number` | `64` |
+| `paint`, `hoverPaint` | `MapLinePaint` | |
+| `interactive` | `boolean` | `true` |
+| `onClick`, `onHover` | `(event) => void` | |

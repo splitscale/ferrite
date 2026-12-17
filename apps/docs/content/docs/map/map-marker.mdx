@@ -1,0 +1,49 @@
+---
+title: Map Marker
+description: A point on the map with your own content.
+---
+
+import { MapMarkers } from '@/demos/map-markers';
+import { MapMarkerDrag } from '@/demos/map-marker-drag';
+
+<ComponentPreview name="map-markers" className="p-0">
+  <MapMarkers />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="map-marker" />
+
+## Usage
+
+```tsx
+<MapMarker longitude={-73.98} latitude={40.75}>
+  <MarkerContent>
+    <MarkerDot intent="danger" />
+    <MarkerLabel>Depot</MarkerLabel>
+  </MarkerContent>
+  <MarkerTooltip>Click for details</MarkerTooltip>
+  <MarkerPopup closeButton>Open until 18:00</MarkerPopup>
+</MapMarker>
+```
+
+`MarkerContent` shows a `MarkerDot` when it has no children.
+
+## Draggable
+
+<ComponentPreview name="map-marker-drag" className="p-0">
+  <MapMarkerDrag />
+</ComponentPreview>
+
+## Props
+
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| `MapMarker` | `longitude`, `latitude` | `number` | required |
+| `MapMarker` | `draggable` | `boolean` | `false` |
+| `MapMarker` | `onDragStart`, `onDrag`, `onDragEnd` | `(position) => void` | |
+| `MarkerDot` | `intent` | `Intent` | `'primary'` |
+| `MarkerLabel` | `position` | `'top' \| 'bottom'` | `'top'` |
+| `MarkerPopup` | `closeButton` | `boolean` | `false` |
+
+For thousands of points, use [`MapClusterLayer`](/docs/map/map-cluster-layer). Markers are page elements, and many of them slow the map down.

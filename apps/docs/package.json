@@ -12,6 +12,7 @@
     "@splitscale/ferrite": "workspace:*",
     "@splitscale/ferrite-flow": "workspace:*",
     "@splitscale/ferrite-grid": "workspace:*",
+    "@splitscale/ferrite-map": "workspace:*",
     "@splitscale/ferrite-tokens": "workspace:*",
     "@xyflow/react": "^13.1.0",
     "fumadocs-core": "17.0.1",

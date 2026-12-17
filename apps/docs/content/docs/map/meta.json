@@ -1,0 +1,15 @@
+{
+  "title": "Map",
+  "pages": [
+    "index",
+    "map",
+    "map-marker",
+    "map-popup",
+    "map-controls",
+    "map-route",
+    "map-arc",
+    "map-geojson",
+    "map-cluster-layer",
+    "map-dots"
+  ]
+}
