@@ -10,11 +10,10 @@ export const HANDLE_ICON_CLASS = "pointer-events-none absolute inset-0 m-auto si
 export const CANVAS_THEME_CLASS =
   "bg-surface [--xy-background-color:var(--frte-surface)] [--xy-background-pattern-color:var(--frte-border-strong)] [--xy-edge-stroke:var(--frte-text-muted)] [--xy-edge-stroke-selected:var(--frte-intent-primary)] [--xy-connectionline-stroke:var(--frte-intent-primary)] [--xy-attribution-background-color:transparent] [--xy-selection-background-color:var(--frte-intent-primary-subtle)] [--xy-selection-border:1px_solid_var(--frte-intent-primary)]";
 
-export const EDGE_GRAB_CLASS =
-  "[&_[class*=edgeupdater]]:!cursor-grab [&_[class*=edgeupdater]]:[stroke-width:1] [&_[aria-roledescription=edge]:hover_[class*=edgeupdater]]:[stroke:var(--xy-edge-stroke)] [&_[aria-roledescription=edge].selected_[class*=edgeupdater]]:[stroke:var(--xy-edge-stroke-selected)] [&_[class*=edgeupdater]:hover]:![stroke:var(--xy-edge-stroke-selected)] [&_[class*=edgeupdater]:hover]:[fill:var(--frte-intent-primary-subtle)]";
+export const EDGE_FILL_CLASS = "[fill:var(--xy-edge-stroke)] [.selected_&]:[fill:var(--xy-edge-stroke-selected)]";
 
-export const LOOSE_END_CLASS =
-  "[&_[aria-roledescription=edge]:not(.selected):has([data-loose~=source])_[class*=edgeupdater-source]]:[stroke:var(--xy-edge-stroke)] [&_[aria-roledescription=edge]:not(.selected):has([data-loose~=target])_[class*=edgeupdater-target]]:[stroke:var(--xy-edge-stroke)]";
+export const EDGE_GRAB_CLASS =
+  "[&_[class*=edgeupdater]]:!cursor-grab [&_[aria-roledescription=edge]:has([data-loose-start])_[class*=edgeupdater-source]]:[translate:-10px_0] [&_[aria-roledescription=edge]:has([data-loose-end])_[class*=edgeupdater-target]]:[translate:10px_0] [&_[aria-roledescription=edge]:has([data-loose-start=arrow])_[class*=edgeupdater-source]]:[r:18px] [&_[aria-roledescription=edge]:has([data-loose-end=arrow])_[class*=edgeupdater-target]]:[r:18px]";
 
 export const MINIMAP_THEME_CLASS =
   "[--xy-minimap-background-color:var(--frte-surface-raised)] [--xy-minimap-mask-background-color:color-mix(in_oklab,var(--frte-surface)_70%,transparent)] [--xy-minimap-mask-stroke-color:var(--frte-intent-primary)] [--xy-minimap-mask-stroke-width:1] [--xy-minimap-node-background-color:var(--frte-border-strong)] [--xy-minimap-node-stroke-color:transparent]";

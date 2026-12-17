@@ -15,7 +15,7 @@ import {
   OPPOSITE_POSITION,
   POSITION_DIRECTION,
 } from "@/lib/constants/flow";
-import type { FlowFloatingPoints, FlowPath } from "@/lib/types/flow";
+import type { FlowFloatingPoints, FlowLooseLook, FlowPath } from "@/lib/types/flow";
 
 type EdgePoints = FlowFloatingPoints;
 
@@ -128,4 +128,9 @@ export function getConnectionLinePoints({
     targetY: target.y,
     targetPosition: target.position,
   };
+}
+
+export function getLooseLook({ loose, marker }: { loose: boolean; marker?: string }): FlowLooseLook | undefined {
+  if (!loose) return undefined;
+  return marker ? "arrow" : "dot";
 }

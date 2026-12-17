@@ -1,5 +1,6 @@
 import type { Connection, Edge, HandleBounds, HandleType, Node, NodeConnection, XYPosition } from "@xyflow/react";
 import { FLOW_ANCHOR_TYPE, GHOST_EDGE_CLASS, GHOST_EDGE_PREFIX, PARKED_EDGE_PREFIX, RECONNECT_RADIUS_PX } from "@/lib/constants/flow";
+import type { FlowLooseEnds } from "@/lib/types/flow";
 
 export function getClientPoint(event: MouseEvent | TouchEvent): XYPosition {
   const point = "changedTouches" in event ? event.changedTouches[0] : event;
@@ -64,9 +65,13 @@ export function isParkedEdge(edge: Edge): boolean {
   return isAnchorId(edge.source) || isAnchorId(edge.target);
 }
 
-export function getLooseEnds({ source, target }: Pick<Edge, "source" | "target">): string | undefined {
-  const ends = [isAnchorId(source) && "source", isAnchorId(target) && "target"].filter(Boolean);
-  return ends.join(" ") || undefined;
+export function getLooseEnds({ source, target }: Pick<Edge, "source" | "target">): FlowLooseEnds {
+  return { start: isAnchorId(source), end: isAnchorId(target) };
+}
+
+export function getHeldLooseEnds({ fixedNode, fixedEnd }: { fixedNode: string; fixedEnd: HandleType }): FlowLooseEnds {
+  const fixed = isAnchorId(fixedNode);
+  return fixedEnd === "source" ? { start: fixed, end: true } : { start: true, end: fixed };
 }
 
 export function isGhostEdgeId(id: string): boolean {

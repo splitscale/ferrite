@@ -1,5 +1,5 @@
 import type { Edge, EdgeProps, Node, XYPosition } from "@xyflow/react";
-import type { FLOW_ANIMATIONS, FLOW_DIRECTIONS, FLOW_LINES, FLOW_PATHS } from "@/lib/constants/flow";
+import type { FLOW_ANIMATIONS, FLOW_DIRECTIONS, FLOW_LINES, FLOW_PATHS, LOOSE_DOT_TIP_X } from "@/lib/constants/flow";
 
 export type FlowSide = "top" | "right" | "bottom" | "left";
 
@@ -36,3 +36,10 @@ export type FlowDrop = {
   readonly type: string;
   readonly position: XYPosition;
 };
+
+export type FlowLooseEnds = {
+  readonly start: boolean;
+  readonly end: boolean;
+};
+
+export type FlowLooseLook = keyof typeof LOOSE_DOT_TIP_X;
