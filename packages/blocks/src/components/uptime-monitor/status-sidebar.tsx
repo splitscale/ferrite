@@ -9,7 +9,7 @@ export function StatusSidebar({ nodes }: { nodes: readonly EdgeNode[] }) {
   const { intent, summary } = EDGE_STATUS_META[status];
 
   return (
-    <aside className="flex w-60 shrink-0 flex-col border-r border-border bg-surface-raised text-fg">
+    <aside className="flex shrink-0 flex-col border-border bg-surface-raised text-fg max-md:h-1/2 max-md:border-t md:w-60 md:border-r">
       <div className="flex flex-col gap-3 border-b border-border p-3">
         <div>
           <h2 className="text-body-lg font-medium">Edge network</h2>

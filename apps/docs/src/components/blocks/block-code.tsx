@@ -9,7 +9,7 @@ export function BlockCode({ files }: { files: readonly BlockFile[] }) {
       defaultValue={files[0]?.path}
       className="h-[720px] gap-0 overflow-hidden rounded-sm border border-border-strong bg-surface-raised"
     >
-      <TabsList className="w-72 shrink-0 justify-start gap-0 overflow-y-auto py-1">
+      <TabsList className="w-80 shrink-0 justify-start gap-0 overflow-y-auto py-1">
         {files.map(({ path }) => (
           <TabsTrigger key={path} value={path} title={path} className="shrink-0 font-mono text-body-sm">
             <span className="truncate">{path}</span>

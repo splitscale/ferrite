@@ -8,9 +8,9 @@ import { WORLD_GEOJSON_URL } from "@/lib/constants/world";
 
 export function UptimeMonitor() {
   return (
-    <div className="flex h-dvh bg-surface">
+    <div className="flex h-dvh flex-col-reverse bg-surface md:flex-row">
       <StatusSidebar nodes={EDGE_NODES} />
-      <div className="min-w-0 flex-1">
+      <div className="min-h-0 min-w-0 flex-1">
         <Map {...UPTIME_VIEW} scrollZoom={false} dragRotate={false} pitchWithRotate={false} blank>
           <MapGeoJSON data={WORLD_GEOJSON_URL} linePaint={false} />
           {EDGE_NODES.map((node) => (
