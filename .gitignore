@@ -4,3 +4,5 @@ dist
 /registry/
 /registry.json
 /.claude/worktrees/
+test-results
+playwright-report
