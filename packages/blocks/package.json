@@ -1,0 +1,42 @@
+{
+  "name": "@splitscale/ferrite-blocks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsdown --watch"
+  },
+  "dependencies": {
+    "@splitscale/ferrite": "workspace:*",
+    "@splitscale/ferrite-map": "workspace:*",
+    "@types/geojson": "^7946.0.16",
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^1.93.0"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tsdown": "^0.15.0"
+  },
+  "license": "Apache-2.0"
+}

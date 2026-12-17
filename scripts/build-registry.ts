@@ -6,22 +6,26 @@ const REGISTRY_NAME = "ferrite";
 const REGISTRY_HOMEPAGE = process.env.FERRITE_REGISTRY_HOMEPAGE ?? "https://splitscale.github.io/ferrite";
 const REGISTRY_URL = process.env.FERRITE_REGISTRY_URL ?? `${REGISTRY_HOMEPAGE}/r`;
 const OUTPUT_DIR = join(ROOT, "registry", REGISTRY_NAME);
-const SOURCE_PACKAGES = ["react", "grid", "flow", "map"] as const;
-const COMPOSED_PACKAGES = new Set(["flow", "map"]);
-const LIBRARY_PACKAGE = "@splitscale/ferrite";
-const LIBRARY_DIR = join(ROOT, "packages", "react", "src");
+const SOURCE_PACKAGES = ["react", "grid", "flow", "map", "blocks"] as const;
+const COMPOSED_PACKAGES = new Set(["flow", "map", "blocks"]);
+const BLOCKS_PACKAGE = "blocks";
+const BLOCK_MODULE = /^components\/[^/]+$/;
+const LIBRARY_FOLDERS: Readonly<Record<string, string>> = {
+  "@splitscale/ferrite": "react",
+  "@splitscale/ferrite-map": "map",
+};
 const PEER_PACKAGES = new Set(["react", "react-dom"]);
 const LOCAL_ALIAS = "@/";
 const TOKENS_ITEM = "tokens";
 const SOURCE_EXTENSION = /\.tsx?$/;
 const IMPORT_SPECIFIER = /from\s+["']([^"']+)["']/g;
-const LIBRARY_IMPORT = /import\s+(type\s+)?\{([^}]+)\}\s+from\s+["']@splitscale\/ferrite["'];?/g;
+const LIBRARY_IMPORT = /import\s+(type\s+)?\{([^}]+)\}\s+from\s+["'](@splitscale\/ferrite(?:-map)?)["'];?/g;
 const EXPORTED_DECLARATION = /export\s+(?:async\s+)?(?:function|const|interface|type)\s+(\w+)/g;
 const EXPORT_LIST = /export\s+(?:type\s+)?\{([^}]+)\}/g;
 const TOKENS_FILE = join(ROOT, "packages", "tokens", "src", "ferrite.css");
 const TOKENS_DOCS = "Import styles/ferrite.css in your global CSS right after @import \"tailwindcss\";";
 
-type ItemType = "registry:component" | "registry:ui" | "registry:hook" | "registry:lib" | "registry:file";
+type ItemType = "registry:block" | "registry:component" | "registry:ui" | "registry:hook" | "registry:lib" | "registry:file";
 
 interface FolderRule {
   readonly sourceFolder: string;
@@ -40,6 +44,11 @@ const COMPOSED_FOLDER_RULES: readonly FolderRule[] = [
   { sourceFolder: "hooks", registryFolder: "hooks", type: "registry:hook" },
   { sourceFolder: "lib", registryFolder: "lib", type: "registry:lib" },
 ];
+
+interface LibraryModule {
+  readonly modulePath: string;
+  readonly rules: readonly FolderRule[];
+}
 
 interface RegistryFile {
   readonly path: string;
@@ -62,12 +71,17 @@ interface SourceFile {
   readonly modulePath: string;
   readonly rule: FolderRule;
   readonly rules: readonly FolderRule[];
+  readonly packageName: string;
   readonly dependencyVersions: ReadonlyMap<string, string>;
 }
 
 await rm(OUTPUT_DIR, { recursive: true, force: true });
 
-const libraryModules = await collectLibraryModules();
+const libraryModules = new Map(
+  await Promise.all(
+    Object.entries(LIBRARY_FOLDERS).map(async ([library, folder]) => [library, await collectLibraryModules(folder)] as const),
+  ),
+);
 const sources = (await Promise.all(SOURCE_PACKAGES.map(collectPackageSources))).flat();
 assertUniqueItemNames(sources);
 const items = [await buildTokensItem(), ...(await Promise.all(sources.map(buildItem)))];
@@ -83,12 +97,14 @@ await Bun.write(
 
 console.log(`registry.json: ${items.length} items`);
 
-async function collectLibraryModules(): Promise<ReadonlyMap<string, string>> {
-  const folders = await Promise.all(["lib", "hooks", "components"].map((folder) => listSourceFiles(join(LIBRARY_DIR, folder))));
+async function collectLibraryModules(packageFolder: string): Promise<ReadonlyMap<string, LibraryModule>> {
+  const libraryDir = join(ROOT, "packages", packageFolder, "src");
+  const rules = folderRulesOf(packageFolder);
+  const folders = await Promise.all(["lib", "hooks", "components"].map((folder) => listSourceFiles(join(libraryDir, folder))));
   const entries = await Promise.all(
     folders.flat().map(async (path) => {
-      const modulePath = relative(LIBRARY_DIR, path).replace(SOURCE_EXTENSION, "");
-      return exportedNames(await Bun.file(path).text()).map((name) => [name, modulePath] as const);
+      const libraryModule = { modulePath: relative(libraryDir, path).replace(SOURCE_EXTENSION, ""), rules };
+      return exportedNames(await Bun.file(path).text()).map((name) => [name, libraryModule] as const);
     }),
   );
   return new Map(entries.flat());
@@ -107,25 +123,39 @@ function splitNames(list: string): string[] {
     .filter(Boolean);
 }
 
-function libraryModuleOf(name: string): string {
-  const modulePath = libraryModules.get(name);
-  if (!modulePath) {
-    throw new Error(`${name} is not exported by ${LIBRARY_PACKAGE}`);
+function libraryModuleOf({ name, library }: { name: string; library: string }): LibraryModule {
+  const libraryModule = libraryModules.get(library)?.get(name);
+  if (!libraryModule) {
+    throw new Error(`${name} is not exported by ${library}`);
   }
-  return modulePath;
+  return libraryModule;
+}
+
+function folderRulesOf(packageName: string): readonly FolderRule[] {
+  return COMPOSED_PACKAGES.has(packageName) ? COMPOSED_FOLDER_RULES : FOLDER_RULES;
+}
+
+function splitImports(list: string): { name: string; isType: boolean }[] {
+  return list
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .map((item) => ({ name: item.replace(/^type\s+/, ""), isType: /^type\s/.test(item) }));
 }
 
 function libraryModulesIn(source: string): string[] {
-  return [...source.matchAll(LIBRARY_IMPORT)].flatMap((match) => splitNames(match[2] ?? "").map(libraryModuleOf));
+  return [...source.matchAll(LIBRARY_IMPORT)].flatMap((match) =>
+    splitNames(match[2] ?? "").map((name) => libraryModuleOf({ name, library: match[3] ?? "" }).modulePath),
+  );
 }
 
 function expandLibraryImports(source: string): string {
-  return source.replace(LIBRARY_IMPORT, (_, typeOnly: string | undefined, list: string) => {
-    const namesByModule = Map.groupBy(splitNames(list), libraryModuleOf);
+  return source.replace(LIBRARY_IMPORT, (_, typeOnly: string | undefined, list: string, library: string) => {
+    const namesByModule = Map.groupBy(splitImports(list), ({ name }) => libraryModuleOf({ name, library }));
     return [...namesByModule]
-      .map(([modulePath, names]) => {
-        const target = registryImportPath({ modulePath, rules: FOLDER_RULES });
-        return `import ${typeOnly ? "type " : ""}{ ${names.join(", ")} } from "${target}";`;
+      .map(([libraryModule, names]) => {
+        const imports = names.map(({ name, isType }) => (isType ? `type ${name}` : name)).join(", ");
+        return `import ${typeOnly ? "type " : ""}{ ${imports} } from "${registryImportPath(libraryModule)}";`;
       })
       .join("\n");
   });
@@ -136,7 +166,7 @@ async function collectPackageSources(packageName: string): Promise<SourceFile[]>
   const manifest = await Bun.file(join(packageDir, "package.json")).json();
   const dependencyVersions = new Map(Object.entries<string>(manifest.dependencies ?? {}));
   const sourceDir = join(packageDir, "src");
-  const rules = COMPOSED_PACKAGES.has(packageName) ? COMPOSED_FOLDER_RULES : FOLDER_RULES;
+  const rules = folderRulesOf(packageName);
   const perRule = await Promise.all(
     rules.map(async (rule) => {
       const files = await listSourceFiles(join(sourceDir, rule.sourceFolder));
@@ -145,6 +175,7 @@ async function collectPackageSources(packageName: string): Promise<SourceFile[]>
         modulePath: relative(sourceDir, absolutePath).replace(SOURCE_EXTENSION, ""),
         rule,
         rules,
+        packageName,
         dependencyVersions,
       }));
     }),
@@ -201,7 +232,7 @@ async function buildItem(file: SourceFile): Promise<RegistryItem> {
   const name = itemName(file.modulePath);
   return {
     name,
-    type: file.rule.type,
+    type: isBlock(file) ? "registry:block" : file.rule.type,
     title: titleCase(name),
     dependencies: npmDependencies({ specifiers, versions: file.dependencyVersions }),
     registryDependencies: registryDependencies([
@@ -210,6 +241,10 @@ async function buildItem(file: SourceFile): Promise<RegistryItem> {
     ]),
     files: [{ path: relative(ROOT, outputPath), type: file.rule.type }],
   };
+}
+
+function isBlock({ packageName, modulePath }: SourceFile): boolean {
+  return packageName === BLOCKS_PACKAGE && BLOCK_MODULE.test(modulePath);
 }
 
 function extensionOf(path: string): string {
@@ -257,7 +292,7 @@ function packageRoot(specifier: string): string {
 function npmDependencies({ specifiers, versions }: { specifiers: readonly string[]; versions: ReadonlyMap<string, string> }): string[] {
   const roots = new Set(specifiers.filter((specifier) => !isLocalSpecifier(specifier)).map(packageRoot));
   return [...roots]
-    .filter((root) => !PEER_PACKAGES.has(root) && root !== LIBRARY_PACKAGE)
+    .filter((root) => !PEER_PACKAGES.has(root) && !(root in LIBRARY_FOLDERS))
     .map((root) => (versions.has(`@types/${root}`) ? `@types/${root}` : root))
     .map((root) => `${root}@${versions.get(root) ?? "latest"}`)
     .sort();

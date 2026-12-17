@@ -1,8 +1,8 @@
 'use client';
 
+import { useWorldData } from '@splitscale/ferrite-blocks';
 import { MapDots } from '@splitscale/ferrite-map';
 import { MapDemo } from '@/components/map-demo';
-import { useWorldData } from '@/hooks/use-world-data';
 import { WORLD_VIEW } from '@/lib/constants/map-demo';
 
 export function MapDotsDemo() {

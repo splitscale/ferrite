@@ -1,8 +1,5 @@
 import type { MapCoordinates } from '@splitscale/ferrite-map';
 
-export const WORLD_GEOJSON_URL =
-  'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_110m_admin_0_countries.geojson';
-
 export const WORLD_VIEW = { center: [10, 25] as MapCoordinates, zoom: 0.8 };
 
 export const CITY_VIEW = { center: [-73.98, 40.76] as MapCoordinates, zoom: 11.5 };

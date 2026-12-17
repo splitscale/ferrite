@@ -2,6 +2,7 @@ import { MAP_COLOR_TOKENS } from "@/lib/constants/map";
 import type { MapColors, MapTheme } from "@/lib/types/map";
 
 const OPAQUE = 255;
+const CSS_COLOR = /^(var|color-mix)\(/;
 
 function isTheme(value: string | undefined): value is MapTheme {
   return value === "dark" || value === "light";
@@ -46,7 +47,7 @@ export function resolveColors(element: HTMLElement): MapColors {
 }
 
 export function resolvePaint<Paint>({ paint, element }: { paint: Paint; element: HTMLElement }): Paint {
-  if (typeof paint === "string") return (paint.startsWith("var(") ? resolveColor({ color: paint, element }) : paint) as Paint;
+  if (typeof paint === "string") return (CSS_COLOR.test(paint) ? resolveColor({ color: paint, element }) : paint) as Paint;
   if (Array.isArray(paint)) return paint.map((item) => resolvePaint({ paint: item, element })) as Paint;
   if (paint === null || typeof paint !== "object") return paint;
   return Object.fromEntries(Object.entries(paint).map(([key, value]) => [key, resolvePaint({ paint: value, element })])) as Paint;
