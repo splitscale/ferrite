@@ -1,5 +1,5 @@
 import { getBezierPath, getSmoothStepPath, getStraightPath, Position, type InternalNode } from "@xyflow/react";
-import { END_LABEL_DISTANCE_PX, END_LABEL_SHIFT_PX, HALF, POSITION_DIRECTION } from "@/lib/constants/flow";
+import { END_LABEL_DISTANCE_PX, END_LABEL_SHIFT_PX, NODE_CENTER_RATIO, POSITION_DIRECTION } from "@/lib/constants/flow";
 import type { FlowFloatingPoints, FlowPath } from "@/lib/types/flow";
 
 type EdgePoints = FlowFloatingPoints;
@@ -61,10 +61,10 @@ interface FloatingEdgeNodes {
 }
 
 export function getFloatingEdgePoints({ source, target }: FloatingEdgeNodes): FlowFloatingPoints {
-  const sourceCenterX = source.x + source.width * HALF;
-  const sourceCenterY = source.y + source.height * HALF;
-  const targetCenterX = target.x + target.width * HALF;
-  const targetCenterY = target.y + target.height * HALF;
+  const sourceCenterX = source.x + source.width * NODE_CENTER_RATIO;
+  const sourceCenterY = source.y + source.height * NODE_CENTER_RATIO;
+  const targetCenterX = target.x + target.width * NODE_CENTER_RATIO;
+  const targetCenterY = target.y + target.height * NODE_CENTER_RATIO;
   const dx = targetCenterX - sourceCenterX;
   const dy = targetCenterY - sourceCenterY;
   const vertical = Math.abs(dy) / Math.max(source.height, target.height) >= Math.abs(dx) / Math.max(source.width, target.width);

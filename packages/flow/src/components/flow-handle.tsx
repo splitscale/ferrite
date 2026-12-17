@@ -24,7 +24,7 @@ import { useFlowHandleCount } from "@/hooks/use-flow-handle-count";
 import type { FlowSide } from "@/lib/types/flow";
 
 export const flowHandleVariants = cva(
-  "group/handle size-2.5 border transition-colors [--xy-handle-background-color:var(--frte-surface-raised)] before:absolute before:-inset-2 before:content-[''] hover:[--xy-handle-background-color:currentColor] [&.connectingto]:[--xy-handle-background-color:currentColor] data-[single]:[--xy-handle-background-color:currentColor] data-[full]:opacity-50 data-[connect=incompatible]:border-danger data-[connect=incompatible]:text-danger",
+  "group/handle size-2.5 border transition-colors duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] [--xy-handle-background-color:var(--frte-surface-raised)] before:absolute before:-inset-2 before:content-[''] hover:[--xy-handle-background-color:currentColor] [&.connectingto]:[--xy-handle-background-color:currentColor] data-[single]:[--xy-handle-background-color:currentColor] data-[full]:opacity-50 data-[connect=incompatible]:border-danger data-[connect=incompatible]:text-danger",
   {
     variants: {
       shape: {
@@ -97,12 +97,12 @@ function FlowHandleMeter({ count, max, circle }: FlowHandleMeterProps) {
       <FlowHandleMeterShape
         circle={circle}
         dashArray={`${filled} 1`}
-        className="fill-none stroke-current transition-[stroke-dasharray] duration-200 motion-reduce:transition-none"
+        className="fill-none stroke-current transition-[stroke-dasharray] duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] motion-reduce:transition-none"
       />
       <FlowHandleMeterShape
         circle={circle}
         dashArray={`0 ${filled} ${step} 1`}
-        className="fill-none stroke-fg opacity-0 motion-safe:group-data-[connect=candidate]/handle:animate-pulse group-data-[connect=candidate]/handle:opacity-100 group-data-[connect=over]/handle:opacity-100"
+        className="fill-none opacity-0 group-data-[connect=candidate]/handle:stroke-fg-muted group-data-[connect=candidate]/handle:opacity-100 group-data-[connect=over]/handle:stroke-fg group-data-[connect=over]/handle:opacity-100"
       />
     </svg>
   );

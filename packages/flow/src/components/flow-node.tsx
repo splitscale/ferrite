@@ -6,20 +6,20 @@ import { FLOW_STATUS } from "@/lib/constants/flow";
 import type { FlowStatus } from "@/lib/types/flow";
 
 export const flowNodeVariants = cva(
-  "relative w-fit border text-fg transition-[border-color,box-shadow,background-color] duration-[var(--frte-duration-fast)]",
+  "relative w-fit border text-fg transition-[border-color,background-color] duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)]",
   {
     variants: {
       variant: {
         default:
-          "bg-surface-raised shadow-sm data-[selected]:border-primary data-[selected]:ring-1 data-[selected]:ring-primary [&>[data-slot=flow-node-header]~*]:border-t",
+          "bg-surface-raised data-[selected]:border-primary [&>[data-slot=flow-node-header]~*]:border-t",
         solid:
-          "border-transparent shadow-sm data-[selected]:outline-2 data-[selected]:outline-offset-2 data-[selected]:outline-focus",
+          "border-transparent data-[selected]:outline-2 data-[selected]:outline-offset-2 data-[selected]:outline-focus",
         placeholder:
           "border-dashed border-border-strong bg-transparent text-fg-muted hover:border-fg-muted hover:text-fg data-[selected]:border-primary",
       },
       size: {
         default: "min-w-40 max-w-80 rounded-md text-body",
-        compact: "flex h-6 min-w-0 max-w-60 items-center gap-1 rounded-sm px-1 text-body-sm",
+        compact: "flex h-[var(--frte-control-height-sm)] min-w-0 max-w-60 items-center gap-1 rounded-sm px-1 text-body-sm",
       },
       intent: {
         none: "",
@@ -173,7 +173,7 @@ export function FlowNodeExpand({ className, side, children, ...props }: FlowNode
       data-slot="flow-node-expand"
       data-side={side}
       className={cn(
-        "nodrag nopan inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-xs text-current opacity-70 outline-none transition-[opacity,background-color] duration-[var(--frte-duration-fast)] hover:bg-[color-mix(in_oklab,currentColor_15%,transparent)] hover:opacity-100 focus-visible:outline-2 focus-visible:outline-focus [&_svg]:size-3",
+        "nodrag nopan inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-xs text-current opacity-70 outline-none transition-[opacity,background-color] duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] hover:bg-[color-mix(in_oklab,currentColor_15%,transparent)] hover:opacity-100 focus-visible:outline-2 focus-visible:outline-focus [&_svg]:size-3",
         className,
       )}
       {...props}

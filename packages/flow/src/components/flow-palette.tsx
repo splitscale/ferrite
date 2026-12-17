@@ -23,7 +23,7 @@ export function FlowPaletteItem({ className, type, onDragStart, ...props }: Flow
         onDragStart?.(event);
       }}
       className={cn(
-        "flex h-[var(--frte-control-height-md)] cursor-grab select-none items-center gap-2 rounded-sm border border-border-strong bg-surface-raised px-2 text-body text-fg transition-colors duration-[var(--frte-duration-fast)] hover:bg-surface-hover active:cursor-grabbing [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-fg-muted",
+        "flex h-[var(--frte-control-height-md)] cursor-grab select-none items-center gap-2 rounded-sm border border-border-strong bg-surface-raised px-2 text-body text-fg transition-colors duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] hover:bg-surface-hover active:cursor-grabbing [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-fg-muted",
         className,
       )}
       {...props}

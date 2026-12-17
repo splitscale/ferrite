@@ -78,11 +78,11 @@ export const HANDLE_METER_START_ANGLE = -90;
 export const HANDLE_PLUS_STROKE_WIDTH = 3;
 export const SINGLE_CONNECTION = 1;
 
-export const HALF = 0.5;
+export const NODE_CENTER_RATIO = 0.5;
 
 export const FLOW_ANCHOR_TYPE = "flow-anchor";
 export const RECONNECT_RADIUS_PX = 8;
-export const PARKED_EDGE_CLASS = "opacity-60 [&_.react-flow__edge-path]:[stroke-dasharray:4_4]";
+export const PARKED_EDGE_CLASS = "opacity-50 [&_.react-flow__edge-path]:[stroke-dasharray:4_4]";
 export const HISTORY_LIMIT = 50;
 export const UNDO_KEY = "z";
 export const REDO_KEY = "y";

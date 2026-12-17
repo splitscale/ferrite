@@ -70,7 +70,7 @@ export function FlowToolbarButton({ className, label, active = false, children, 
       data-slot="flow-toolbar-button"
       data-active={active || undefined}
       className={cn(
-        "inline-flex min-w-[var(--frte-control-height-md)] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-sm px-1.5 py-1 text-2xs text-fg-muted outline-none transition-colors duration-[var(--frte-duration-fast)] hover:bg-surface-hover hover:text-fg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus active:bg-surface-active disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-surface-selected data-[active]:text-fg [&_svg]:size-4 [&_svg]:shrink-0",
+        "inline-flex min-w-[var(--frte-control-height-md)] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-sm px-1.5 py-1 text-2xs text-fg-muted outline-none transition-colors duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] hover:bg-surface-hover hover:text-fg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus active:bg-surface-active disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-surface-selected data-[active]:text-fg [&_svg]:size-4 [&_svg]:shrink-0",
         className,
       )}
       {...props}

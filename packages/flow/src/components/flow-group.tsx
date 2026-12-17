@@ -6,15 +6,15 @@ import type { ComponentProps } from "react";
 import { cn } from "@splitscale/ferrite";
 
 export const flowGroupVariants = cva(
-  "relative size-full rounded-md border transition-[border-color,box-shadow] duration-[var(--frte-duration-fast)] data-[selected]:border-primary data-[selected]:ring-1 data-[selected]:ring-primary",
+  "relative size-full rounded-md border transition-colors duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] data-[selected]:border-primary",
   {
     variants: {
       intent: {
-        none: "border-border-strong bg-[color-mix(in_oklab,var(--frte-surface-raised)_55%,transparent)]",
-        primary: "border-primary bg-[color-mix(in_oklab,var(--frte-intent-primary)_8%,transparent)]",
-        success: "border-success bg-[color-mix(in_oklab,var(--frte-intent-success)_8%,transparent)]",
-        warning: "border-warning bg-[color-mix(in_oklab,var(--frte-intent-warning)_8%,transparent)]",
-        danger: "border-danger bg-[color-mix(in_oklab,var(--frte-intent-danger)_8%,transparent)]",
+        none: "border-border-strong bg-surface",
+        primary: "border-primary bg-primary-subtle",
+        success: "border-success bg-success-subtle",
+        warning: "border-warning bg-warning-subtle",
+        danger: "border-danger bg-danger-subtle",
       },
       line: {
         solid: "",

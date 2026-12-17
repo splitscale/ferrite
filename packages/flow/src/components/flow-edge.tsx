@@ -144,7 +144,7 @@ export function FlowEdge({
         interactionWidth={interactionWidth}
         className={cn(
           flowEdgeVariants({ line }),
-          animation !== "none" && "[stroke-opacity:0.35] motion-reduce:[stroke-opacity:1]",
+          animation !== "none" && "motion-safe:[stroke-opacity:0.35]",
           className,
         )}
       />
