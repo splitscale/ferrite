@@ -17,6 +17,7 @@ function FlowDemoCanvas<NodeType extends Node, EdgeType extends Edge>({
 }: ReactFlowProps<NodeType, EdgeType>) {
   const [edges, , connections] = useFlowConnections<EdgeType>(defaultEdges, { newEdge: NEW_EDGE });
   const allNodeTypes = useMemo(() => ({ ...FLOW_ANCHOR_NODE_TYPES, ...nodeTypes }), [nodeTypes]);
+  const allEdgeTypes = useMemo(() => ({ default: FlowConnectionEdge, ...edgeTypes }), [edgeTypes]);
   const [target, menu] = useFlowContextMenu<NodeType, EdgeType>();
 
   return (
@@ -26,7 +27,7 @@ function FlowDemoCanvas<NodeType extends Node, EdgeType extends Edge>({
           edges={edges}
           {...connections}
           {...menu}
-          edgeTypes={{ default: FlowConnectionEdge, ...edgeTypes }}
+          edgeTypes={allEdgeTypes}
           nodeTypes={allNodeTypes}
           zoomOnScroll={false}
           preventScrolling={false}

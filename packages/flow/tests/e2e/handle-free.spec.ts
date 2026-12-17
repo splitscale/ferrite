@@ -114,16 +114,16 @@ test.describe('handle-free nodes', () => {
   test('the drop zone covers the whole node body', async ({ page }) => {
     const canvas = await open(page);
     const body = canvas.node(OTHER).locator('[data-slot="flow-node-handle"].target');
-    const node = await canvas.node(OTHER).boundingBox();
     await canvas.holdLocator({
       from: canvas.updater({ edge: EDGE, end: 'target' }),
       to: await canvas.emptyPoint('right'),
     });
+    const node = await canvas.node(OTHER).boundingBox();
     const zone = await body.boundingBox();
     await canvas.release();
 
-    expect(zone?.x).toBeCloseTo(node?.x ?? Number.NaN, RECT_TOLERANCE_PX);
-    expect(zone?.y).toBeCloseTo(node?.y ?? Number.NaN, RECT_TOLERANCE_PX);
+    expect(Math.abs((zone?.x ?? Number.NaN) - (node?.x ?? Number.NaN))).toBeLessThanOrEqual(RECT_TOLERANCE_PX);
+    expect(Math.abs((zone?.y ?? Number.NaN) - (node?.y ?? Number.NaN))).toBeLessThanOrEqual(RECT_TOLERANCE_PX);
   });
 
   test('dropping on the far side of a node body attaches', async ({ page }) => {
