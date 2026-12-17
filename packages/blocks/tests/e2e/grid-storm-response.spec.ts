@@ -17,12 +17,14 @@ test.describe("transmission storm readiness", () => {
     await expect(page.getByText(/Showing only 230/)).toBeVisible();
   });
 
-  test("creating work orders logs them", async ({ page }) => {
+  test("crews cannot trim every high-risk line before the wind, but can trim one", async ({ page }) => {
     const workspace = await WorkspacePage.open({ page, block: "grid-storm-response" });
     await page.getByRole("tab", { name: "Histogram" }).click();
     await page.getByRole("button", { name: /^High/ }).click();
     await page.getByRole("button", { name: /objects$/ }).click();
     await workspace.fill({ label: "Crews", value: 8 });
+    await expect(workspace.failedChecks).toHaveText(/crews stand down/);
+    await workspace.selection.locator("[data-slot=object-row]").first().click();
     await workspace.submit.click();
     await page.getByRole("tab", { name: /Work orders/ }).click();
     await expect(page.getByText(/Sent to work management/)).toBeVisible();

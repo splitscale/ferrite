@@ -13,7 +13,7 @@ import { RISK_TIERS, STORM_HOURS } from "@/lib/constants/grid-storm-response";
 import { assessLines, formatStormTime, formatTick, getExposure, getGustCells, getStandDownHour } from "@/lib/helpers/grid-storm-response";
 import type { AssessedLine, GridLayer, WorkOrder } from "@/lib/types/grid-storm-response";
 
-const FIRST_HOUR = 6;
+const FIRST_HOUR = 0;
 const FIRST_ORDER = 58_210;
 const readLine = (line: AssessedLine, property: string) => (property === "kv" ? `${line.kv}` : RISK_TIERS[line.tier].label);
 
