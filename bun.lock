@@ -39,7 +39,7 @@
     },
     "packages/blocks": {
       "name": "@splitscale/ferrite-blocks",
-      "version": "0.1.0",
+      "version": "0.1.0-alpha.0",
       "dependencies": {
         "@splitscale/ferrite": "workspace:*",
         "@splitscale/ferrite-map": "workspace:*",
@@ -64,7 +64,7 @@
     },
     "packages/flow": {
       "name": "@splitscale/ferrite-flow",
-      "version": "0.1.0",
+      "version": "0.1.0-alpha.0",
       "dependencies": {
         "@splitscale/ferrite": "workspace:*",
         "@xyflow/react": "^13.1.0",
@@ -86,7 +86,7 @@
     },
     "packages/grid": {
       "name": "@splitscale/ferrite-grid",
-      "version": "0.1.0",
+      "version": "0.1.0-alpha.0",
       "dependencies": {
         "@tanstack/react-table": "^8.21.0",
         "@tanstack/react-virtual": "^3.13.0",
@@ -110,7 +110,7 @@
     },
     "packages/map": {
       "name": "@splitscale/ferrite-map",
-      "version": "0.1.0",
+      "version": "0.1.0-alpha.0",
       "dependencies": {
         "@splitscale/ferrite": "workspace:*",
         "@types/geojson": "^7946.0.16",
@@ -133,7 +133,7 @@
     },
     "packages/react": {
       "name": "@splitscale/ferrite",
-      "version": "0.1.0",
+      "version": "0.1.0-alpha.0",
       "dependencies": {
         "@base-ui/react": "^1.9.0",
         "class-variance-authority": "^0.7.1",
@@ -159,14 +159,14 @@
     },
     "packages/tokens": {
       "name": "@splitscale/ferrite-tokens",
-      "version": "0.1.0",
+      "version": "0.1.0-alpha.0",
       "peerDependencies": {
         "tailwindcss": "^4.1.0",
       },
     },
     "packages/viewer": {
       "name": "@splitscale/ferrite-viewer",
-      "version": "0.1.0",
+      "version": "0.1.0-alpha.0",
       "dependencies": {
         "@splitscale/ferrite": "workspace:*",
         "class-variance-authority": "^0.7.1",
