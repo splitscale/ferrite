@@ -11,6 +11,7 @@ import {
   SidebarTrigger,
 } from '@splitscale/ferrite';
 import {
+  FLOW_ANCHOR_NODE_TYPES,
   FlowCanvas,
   FlowHandle,
   FlowNode,
@@ -20,9 +21,9 @@ import {
   FlowNodeTitle,
   FlowPalette,
   FlowPaletteItem,
+  useFlowConnections,
   useFlowContextMenu,
   useFlowDrop,
-  useFlowEdges,
   type FlowDrop,
 } from '@splitscale/ferrite-flow';
 import { ReactFlowProvider, useNodesState, type Node, type NodeProps } from '@xyflow/react';
@@ -54,7 +55,7 @@ function StepNode({ type, selected }: NodeProps) {
   );
 }
 
-const NODE_TYPES = { filter: StepNode, join: StepNode, export: StepNode };
+const NODE_TYPES = { ...FLOW_ANCHOR_NODE_TYPES, filter: StepNode, join: StepNode, export: StepNode };
 const EDGE_TYPES = { default: FlowConnectionEdge };
 const INITIAL: Node[] = [{ id: 'filter-0', type: 'filter', position: { x: 0, y: 0 }, data: {} }];
 
@@ -66,7 +67,7 @@ function PaletteCanvas() {
     [setNodes],
   );
   const drop = useFlowDrop(addNode);
-  const [edges, , connections] = useFlowEdges([], { newEdge: NEW_EDGE });
+  const [edges, , connections] = useFlowConnections([], { newEdge: NEW_EDGE });
   const [target, menu] = useFlowContextMenu();
 
   return (

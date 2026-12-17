@@ -1,8 +1,9 @@
 'use client';
 
 import { ContextMenu, ContextMenuTrigger, cn } from '@splitscale/ferrite';
-import { FlowCanvas, useFlowContextMenu, useFlowEdges } from '@splitscale/ferrite-flow';
+import { FLOW_ANCHOR_NODE_TYPES, FlowCanvas, useFlowConnections, useFlowContextMenu } from '@splitscale/ferrite-flow';
 import { ReactFlowProvider, type Edge, type Node, type ReactFlowProps } from '@xyflow/react';
+import { useMemo } from 'react';
 import { FlowConnectionEdge } from '@/components/flow-connection-edge';
 import { FlowConnectionMenu } from '@/components/flow-connection-menu';
 import { NEW_EDGE } from '@/lib/constants/flow-demo';
@@ -11,9 +12,11 @@ function FlowDemoCanvas<NodeType extends Node, EdgeType extends Edge>({
   className,
   defaultEdges = [],
   edgeTypes,
+  nodeTypes,
   ...props
 }: ReactFlowProps<NodeType, EdgeType>) {
-  const [edges, , connections] = useFlowEdges<EdgeType>(defaultEdges, { newEdge: NEW_EDGE });
+  const [edges, , connections] = useFlowConnections<EdgeType>(defaultEdges, { newEdge: NEW_EDGE });
+  const allNodeTypes = useMemo(() => ({ ...FLOW_ANCHOR_NODE_TYPES, ...nodeTypes }), [nodeTypes]);
   const [target, menu] = useFlowContextMenu<NodeType, EdgeType>();
 
   return (
@@ -24,6 +27,7 @@ function FlowDemoCanvas<NodeType extends Node, EdgeType extends Edge>({
           {...connections}
           {...menu}
           edgeTypes={{ default: FlowConnectionEdge, ...edgeTypes }}
+          nodeTypes={allNodeTypes}
           zoomOnScroll={false}
           preventScrolling={false}
           fitViewOptions={{ maxZoom: 1, padding: '24px' }}
