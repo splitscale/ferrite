@@ -10,7 +10,7 @@ import { Console, ConsoleFigure, ConsoleHeader, ConsoleMap, ConsoleTimeline } fr
 import { useHistogramFilter } from "@/hooks/use-histogram-filter";
 import { useToggleSet } from "@/hooks/use-toggle-set";
 import { RISK_TIERS, STORM_HOURS } from "@/lib/constants/grid-storm-response";
-import { assessLines, formatStormTime, formatTick, getExposure, getGustCells, getStandDownHour } from "@/lib/helpers/grid-storm-response";
+import { assessLines, formatStandDown, formatStormTime, formatTick, getExposure, getFinishedSpanIds, getGustCells, getStandDownHour, planCrews } from "@/lib/helpers/grid-storm-response";
 import type { AssessedLine, GridLayer, WorkOrder } from "@/lib/types/grid-storm-response";
 
 const FIRST_HOUR = 0;
@@ -22,7 +22,9 @@ export function GridStormResponse() {
   const layers = useToggleSet<GridLayer>(["lines", "spans", "substations", "gusts"]);
   const selection = useToggleSet<string>([]);
   const [orders, setOrders] = useState<WorkOrder[]>([]);
-  const trimmed = useMemo(() => new Set(orders.flatMap(({ spanIds }) => spanIds)), [orders]);
+  const hour = playback.value;
+  const trimmed = useMemo(() => getFinishedSpanIds({ orders, hour }), [orders, hour]);
+  const planned = useMemo(() => new Set(orders.flatMap(({ spanIds }) => spanIds)), [orders]);
   const lines = useMemo(() => assessLines(trimmed), [trimmed]);
   const histogram = useHistogramFilter({ items: lines, read: readLine });
   const gustCells = useMemo(() => getGustCells(playback.value), [playback.value]);
@@ -34,22 +36,25 @@ export function GridStormResponse() {
       selection.replace(new Set(histogram.visible.filter(({ coordinates }) => isLineInRing(coordinates, ring)).map(({ id }) => id))),
     [histogram.visible, selection],
   );
-  const dispatch = ({ spanIds, crews }: { spanIds: string[]; crews: number }) =>
-    setOrders((current) => [...current, { reference: `WO-${FIRST_ORDER + current.length}`, spanIds, crews, hour: playback.value }]);
+  const dispatch = ({ spanIds, crews }: { spanIds: string[]; crews: number }) => {
+    const { finishHour } = planCrews({ spanCount: spanIds.length, crews, startHour: hour });
+    setOrders((current) => [...current, { reference: `WO-${FIRST_ORDER + current.length}`, spanIds, crews, hour, finishHour }]);
+  };
 
   return (
     <Console>
       <ConsoleHeader icon={<Zap />} title="Transmission storm readiness">
         <ConsoleFigure label="Lines at risk">{lines.filter(({ tier }) => tier !== "normal").length}</ConsoleFigure>
         <ConsoleFigure label="Customers behind them">{exposure.customers.toLocaleString("en-US")}</ConsoleFigure>
-        <ConsoleFigure label="SAIDI if they trip">{exposure.saidiMinutes.toFixed(1)} min</ConsoleFigure>
-        <ConsoleFigure label="Crews stand down">{formatStormTime(getStandDownHour(lines) ?? STORM_HOURS.end)}</ConsoleFigure>
+        <ConsoleFigure label="Risk-weighted SAIDI">{exposure.saidiMinutes.toFixed(1)} min</ConsoleFigure>
+        <ConsoleFigure label="Crews stand down">{formatStandDown(getStandDownHour({ lines, from: hour }))}</ConsoleFigure>
       </ConsoleHeader>
       <ConsoleMap>
         <GridMap
           lines={histogram.visible}
           selected={selected}
           trimmed={trimmed}
+          planned={planned}
           gustCells={gustCells}
           layers={layers.values}
           onToggleLine={selection.toggle}
@@ -61,7 +66,7 @@ export function GridStormResponse() {
         <GridSelectionPanel
           selected={selected}
           orders={orders}
-          hour={playback.value}
+          hour={hour}
           onDispatch={dispatch}
           onClear={() => selection.replace(new Set())}
           onSelect={(id) => selection.replace(new Set([id]))}
@@ -69,7 +74,7 @@ export function GridStormResponse() {
       </ConsoleMap>
       <ConsoleTimeline>
         <MapTimeline
-          value={playback.value}
+          value={hour}
           min={STORM_HOURS.start}
           max={STORM_HOURS.end}
           step={STORM_HOURS.step}

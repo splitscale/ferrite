@@ -100,6 +100,9 @@ export function GridLeftPanel({ lines, visible, layers, histogram, onSelectPicks
                 <MapLegendItem shape="circle" intent="danger">
                   Under trim threshold
                 </MapLegendItem>
+                <MapLegendItem shape="circle" intent="primary">
+                  Work order in progress
+                </MapLegendItem>
                 <MapLegendItem shape="circle" intent="none">
                   Clear
                 </MapLegendItem>

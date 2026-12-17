@@ -10,7 +10,7 @@ import { ObjectRow } from "@/components/shared/object-row";
 import { StatusDot } from "@/components/shared/status-dot";
 import { WorkspaceNote } from "@/components/shared/workspace";
 import { CREWS_ON_CALL, HOURS_PER_SPAN, RISK_TIERS } from "@/lib/constants/grid-storm-response";
-import { SUBSTATIONS, formatStormTime, getDispatchChecks, getStandDownHour, planCrews } from "@/lib/helpers/grid-storm-response";
+import { SUBSTATIONS, formatStormTime, getCrewsAvailable, getDispatchChecks, getStandDownHour, planCrews } from "@/lib/helpers/grid-storm-response";
 import type { AssessedLine, WorkOrder } from "@/lib/types/grid-storm-response";
 
 const FIRST_CREWS = 4;
@@ -29,10 +29,12 @@ export type GridSelectionPanelProps = {
 export function GridSelectionPanel({ selected, orders, hour, onDispatch, onSelect, onClear }: GridSelectionPanelProps) {
   const [isOpen, setIsOpen] = useState(true);
   const [crews, setCrews] = useState(FIRST_CREWS);
-  const openSpans = selected.flatMap(({ openSpans: spans }) => spans);
+  const planned = new Set(orders.flatMap(({ spanIds }) => spanIds));
+  const openSpans = selected.flatMap(({ openSpans: spans }) => spans).filter(({ id }) => !planned.has(id));
+  const available = getCrewsAvailable({ orders, hour });
   const substationIds = new Set(selected.flatMap(({ substationIds: ids }) => ids));
   const customers = SUBSTATIONS.filter(({ id }) => substationIds.has(id)).reduce((total, { customers: count }) => total + count, 0);
-  const standDownHour = getStandDownHour(selected);
+  const standDownHour = getStandDownHour({ lines: selected, from: hour });
   const { workHours, finishHour } = planCrews({ spanCount: openSpans.length, crews, startHour: hour });
   const [single] = selected.length === 1 ? selected : [];
 
@@ -99,12 +101,12 @@ export function GridSelectionPanel({ selected, orders, hour, onDispatch, onSelec
                   <ActionForm
                     target="work management"
                     submitLabel="Create work orders"
-                    checks={getDispatchChecks({ spanCount: openSpans.length, crews, finishHour, standDownHour })}
+                    checks={getDispatchChecks({ spanCount: openSpans.length, crews, available, finishHour, standDownHour })}
                     onSubmit={() => onDispatch({ spanIds: openSpans.map(({ id }) => id), crews })}
                   >
                     <NumberInput label="Crews" value={crews} min={1} max={MAX_CREWS} onValueChange={setCrews} />
                     <WorkspaceNote>
-                      {HOURS_PER_SPAN} hours a span plus travel: {workHours} hours from {formatStormTime(hour)}. {CREWS_ON_CALL} crews on call.
+                      {HOURS_PER_SPAN} hours a span plus travel: {workHours} hours from {formatStormTime(hour)}. {available} of {CREWS_ON_CALL} crews free.
                     </WorkspaceNote>
                   </ActionForm>
                 </MapPanelSection>
@@ -117,13 +119,15 @@ export function GridSelectionPanel({ selected, orders, hour, onDispatch, onSelec
             <MapPanelSection>
               {orders.length === 0 ? <WorkspaceNote>No work orders yet.</WorkspaceNote> : null}
               <ol aria-live="polite" className="flex flex-col gap-2">
-                {orders.map(({ reference, spanIds, crews: count, hour: at }) => (
+                {orders.map(({ reference, spanIds, crews: count, hour: at, finishHour: done }) => (
                   <li key={reference} className="text-body-sm">
                     <p className="flex justify-between">
                       <span className="font-medium">{spanIds.length} spans, {count} crews</span>
                       <span className="font-mono text-2xs text-fg-muted">{reference}</span>
                     </p>
-                    <p className="text-fg-muted">Sent to work management at {formatStormTime(at)}</p>
+                    <p className="text-fg-muted">
+                      Sent to work management at {formatStormTime(at)}. {done <= hour ? "Done" : "Due"} {formatStormTime(done)}.
+                    </p>
                   </li>
                 ))}
               </ol>

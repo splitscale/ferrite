@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { STOP_WORK_GUST_KMH } from "@/lib/constants/grid-storm-response";
-import { SPANS, SUBSTATIONS, assessLines, getDispatchChecks, getExposure, getGustCells, getGustKmh, getStandDownHour, needsWork } from "@/lib/helpers/grid-storm-response";
+import { SPANS, SUBSTATIONS, assessLines, getCrewsAvailable, getDispatchChecks, getExposure, getGustCells, getGustKmh, getStandDownHour, needsWork } from "@/lib/helpers/grid-storm-response";
 
 describe("transmission storm readiness", () => {
   it("uses real network data with substations and tree spans", () => {
@@ -28,7 +28,7 @@ describe("transmission storm readiness", () => {
 
   it("stands crews down at the first hour over the wind limit", () => {
     const lines = assessLines(new Set());
-    const hour = getStandDownHour(lines);
+    const hour = getStandDownHour({ lines, from: 0 });
     if (hour === null) throw new Error("the storm never reaches the grid");
     const gustAt = (at: number) => Math.max(...lines.flatMap(({ coordinates }) => coordinates.map((position) => getGustKmh({ position, hour: at }))));
     expect(gustAt(hour)).toBeGreaterThan(STOP_WORK_GUST_KMH);
@@ -36,8 +36,19 @@ describe("transmission storm readiness", () => {
   });
 
   it("blocks work that would end after the stand-down", () => {
-    const plan = { spanCount: 2, crews: 2, standDownHour: 11 };
+    const plan = { spanCount: 2, crews: 2, available: 8, standDownHour: 11 };
     expect(getDispatchChecks({ ...plan, finishHour: 11 }).every(({ isMet }) => isMet)).toBe(true);
     expect(getDispatchChecks({ ...plan, finishHour: 11.5 }).every(({ isMet }) => isMet)).toBe(false);
+  });
+
+  it("keeps crews busy until their work order is done", () => {
+    const orders = [{ reference: "WO-1", spanIds: ["a"], crews: 6, hour: 0, finishHour: 5 }];
+    expect(getCrewsAvailable({ orders, hour: 2 })).toBe(2);
+    expect(getCrewsAvailable({ orders, hour: 5 })).toBe(8);
+  });
+
+  it("ignores a stand-down that is already over", () => {
+    const lines = assessLines(new Set());
+    expect(getStandDownHour({ lines, from: 30 })).toBeNull();
   });
 });

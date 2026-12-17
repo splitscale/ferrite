@@ -17,7 +17,7 @@ import {
   STORM_START,
   TRIM_THRESHOLD_M,
 } from "@/lib/constants/grid-storm-response";
-import type { AssessedLine, GustCell, RiskTier, TreeSpan } from "@/lib/types/grid-storm-response";
+import type { AssessedLine, GustCell, RiskTier, TreeSpan, WorkOrder } from "@/lib/types/grid-storm-response";
 import type { ActionCheck } from "@/lib/types/workspace";
 
 const FULL_SCORE = 100;
@@ -133,8 +133,25 @@ export function getExposure(lines: readonly AssessedLine[]) {
   return { customers, substations: substationIds.size, customerMinutes: customers * atRisk * RESTORE_MINUTES, saidiMinutes: (customers * atRisk * RESTORE_MINUTES) / CUSTOMERS_SERVED };
 }
 
-export function getStandDownHour(lines: readonly AssessedLine[]): number | null {
-  return STORM_TIMES.find((hour) => lines.some(({ coordinates }) => coordinates.some((position) => getGustKmh({ position, hour }) > STOP_WORK_GUST_KMH))) ?? null;
+export function getStandDownHour({ lines, from }: { lines: readonly AssessedLine[]; from: number }): number | null {
+  return (
+    STORM_TIMES.find(
+      (hour) => hour >= from && lines.some(({ coordinates }) => coordinates.some((position) => getGustKmh({ position, hour }) > STOP_WORK_GUST_KMH)),
+    ) ?? null
+  );
+}
+
+export function getSpanState({ span, trimmed, planned }: { span: TreeSpan; trimmed: ReadonlySet<string>; planned: ReadonlySet<string> }) {
+  if (!needsWork(span) || trimmed.has(span.id)) return "clear";
+  return planned.has(span.id) ? "planned" : "open";
+}
+
+export function getCrewsAvailable({ orders, hour }: { orders: readonly WorkOrder[]; hour: number }): number {
+  return CREWS_ON_CALL - orders.filter((order) => order.hour <= hour && hour < order.finishHour).reduce((total, { crews }) => total + crews, 0);
+}
+
+export function getFinishedSpanIds({ orders, hour }: { orders: readonly WorkOrder[]; hour: number }): Set<string> {
+  return new Set(orders.filter(({ finishHour }) => finishHour <= hour).flatMap(({ spanIds }) => spanIds));
 }
 
 export function planCrews({ spanCount, crews, startHour }: { spanCount: number; crews: number; startHour: number }) {
@@ -149,6 +166,10 @@ export function formatStormTime(hour: number): string {
   return `${day} ${String(Math.floor(clock) % HOURS_PER_DAY).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
 }
 
+export function formatStandDown(hour: number | null): string {
+  return hour === null ? "Not expected" : formatStormTime(hour);
+}
+
 export function formatTick(hour: number): string {
   return formatStormTime(hour).slice(-5);
 }
@@ -156,17 +177,19 @@ export function formatTick(hour: number): string {
 export function getDispatchChecks({
   spanCount,
   crews,
+  available,
   finishHour,
   standDownHour,
 }: {
   spanCount: number;
   crews: number;
+  available: number;
   finishHour: number;
   standDownHour: number | null;
 }): ActionCheck[] {
   return [
     { label: `${spanCount} spans under trim threshold`, isMet: spanCount > 0 },
-    { label: `${crews} of ${CREWS_ON_CALL} line clearance crews on call`, isMet: crews <= CREWS_ON_CALL },
+    { label: `${crews} crews asked, ${available} of ${CREWS_ON_CALL} free now`, isMet: crews <= available },
     {
       label: standDownHour === null ? "Wind stays under 64 km/h" : `Done ${formatStormTime(finishHour)}, crews stand down ${formatStormTime(standDownHour)}`,
       isMet: standDownHour === null || finishHour <= standDownHour,

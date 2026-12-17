@@ -7,6 +7,12 @@ import { useMapLatest } from "@/hooks/use-map-latest";
 import { POLYGON_MIN_POINTS } from "@/lib/constants/map";
 import type { MapCoordinates } from "@/lib/types/map";
 
+const TYPING_SELECTOR = "input, textarea, select, [contenteditable]";
+
+function isTyping(target: EventTarget | null): boolean {
+  return target instanceof Element && target.closest(TYPING_SELECTOR) !== null;
+}
+
 export type MapDrawHandlers = {
   onComplete: (ring: MapCoordinates[]) => void;
   onCancel?: () => void;
@@ -42,9 +48,11 @@ export function useMapDraw(handlers: MapDrawHandlers) {
       setCursor([lng, lat]);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Enter") complete();
-      if (event.key === "Backspace") update(drawn.current.slice(0, -1));
-      if (event.key === "Escape") latest.current.onCancel?.();
+      if (isTyping(event.target)) return;
+      const action = { Enter: complete, Backspace: () => update(drawn.current.slice(0, -1)), Escape: () => latest.current.onCancel?.() }[event.key];
+      if (!action) return;
+      event.preventDefault();
+      action();
     };
 
     map.doubleClickZoom.disable();

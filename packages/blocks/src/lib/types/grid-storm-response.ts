@@ -34,4 +34,4 @@ export type GustCell = { id: string; coordinates: MapCoordinates[]; gustKmh: num
 
 export type GridLayer = "lines" | "spans" | "substations" | "gusts";
 
-export type WorkOrder = { reference: string; spanIds: string[]; crews: number; hour: number };
+export type WorkOrder = { reference: string; spanIds: string[]; crews: number; hour: number; finishHour: number };

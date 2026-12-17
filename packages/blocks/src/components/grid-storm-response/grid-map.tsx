@@ -44,6 +44,7 @@ export type GridMapProps = {
   lines: readonly AssessedLine[];
   selected: readonly AssessedLine[];
   trimmed: ReadonlySet<string>;
+  planned: ReadonlySet<string>;
   gustCells: readonly GustCell[];
   layers: ReadonlySet<GridLayer>;
   onToggleLine: (id: string) => void;
@@ -52,7 +53,7 @@ export type GridMapProps = {
   onClear: () => void;
 };
 
-export function GridMap({ lines, selected, trimmed, gustCells, layers, onToggleLine, onSelectInside, onSelectMany, onClear }: GridMapProps) {
+export function GridMap({ lines, selected, trimmed, planned, gustCells, layers, onToggleLine, onSelectInside, onSelectMany, onClear }: GridMapProps) {
   const [isDrawing, setIsDrawing] = useState(false);
   const spans = useMemo(() => SPANS.filter((span) => lines.some(({ id }) => id === span.lineId)), [lines]);
   const [single] = selected.length === 1 ? selected : [];
@@ -74,7 +75,7 @@ export function GridMap({ lines, selected, trimmed, gustCells, layers, onToggleL
             onClick={({ datum }) => onToggleLine(datum.id)}
           />
         ) : null}
-        {layers.has("spans") ? <GridSpans spans={spans} trimmed={trimmed} /> : null}
+        {layers.has("spans") ? <GridSpans spans={spans} trimmed={trimmed} planned={planned} /> : null}
         {layers.has("substations")
           ? SUBSTATIONS.map(({ id, kv, customers, longitude, latitude }) => (
               <MapMarker key={id} longitude={longitude} latitude={latitude}>
