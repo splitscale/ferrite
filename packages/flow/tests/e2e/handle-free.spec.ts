@@ -11,6 +11,7 @@ const DRAG_DISTANCE = 40;
 const BODY_QUARTER = 0.25;
 const BODY_THREE_QUARTERS = 0.75;
 const RECT_TOLERANCE_PX = 2;
+const ZONE_SELECTOR = '[data-slot="flow-node-handle"].target';
 const TO_ANCHOR = /^Edge from raw\/orders to flow-anchor-/;
 
 async function bodyPoint({ canvas, id, fraction }: { canvas: Canvas; id: string; fraction: number }) {
@@ -111,22 +112,24 @@ test.describe('handle-free nodes', () => {
     await expect(canvas.node(SOURCE).locator('[data-slot="flow-handle"]')).toHaveCount(0);
   });
 
-  test.fixme('the drop zone covers the whole node body (bug: handle is offset by half the node size)', async ({ page }) => {
+  test('the drop zone covers the whole node body', async ({ page }) => {
     const canvas = await open(page);
-    const body = canvas.node(OTHER).locator('[data-slot="flow-node-handle"].target');
-    const node = await canvas.node(OTHER).boundingBox();
     await canvas.holdLocator({
       from: canvas.updater({ edge: EDGE, end: 'target' }),
       to: await canvas.emptyPoint('right'),
     });
-    const zone = await body.boundingBox();
+    const offset = await canvas.node(OTHER).evaluate((node, selector) => {
+      const zone = node.querySelector(selector)?.getBoundingClientRect();
+      const box = node.getBoundingClientRect();
+      return { x: Math.abs((zone?.x ?? Number.NaN) - box.x), y: Math.abs((zone?.y ?? Number.NaN) - box.y) };
+    }, ZONE_SELECTOR);
     await canvas.release();
 
-    expect(zone?.x).toBeCloseTo(node?.x ?? Number.NaN, RECT_TOLERANCE_PX);
-    expect(zone?.y).toBeCloseTo(node?.y ?? Number.NaN, RECT_TOLERANCE_PX);
+    expect(offset.x).toBeLessThanOrEqual(RECT_TOLERANCE_PX);
+    expect(offset.y).toBeLessThanOrEqual(RECT_TOLERANCE_PX);
   });
 
-  test.fixme('dropping on the far side of a node body attaches (bug: drop zone is shifted up and left)', async ({ page }) => {
+  test('dropping on the far side of a node body attaches', async ({ page }) => {
     const canvas = await open(page);
 
     await canvas.dragLocator({
