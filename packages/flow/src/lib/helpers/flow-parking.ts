@@ -1,5 +1,5 @@
-import type { Connection, Edge, FinalConnectionState, HandleType, Node, XYPosition } from "@xyflow/react";
-import { FLOW_ANCHOR_TYPE, GHOST_EDGE_CLASS, GHOST_EDGE_PREFIX } from "@/lib/constants/flow";
+import type { Connection, Edge, HandleBounds, HandleType, Node, NodeConnection, XYPosition } from "@xyflow/react";
+import { FLOW_ANCHOR_TYPE, GHOST_EDGE_CLASS, GHOST_EDGE_PREFIX, PARKED_EDGE_PREFIX } from "@/lib/constants/flow";
 
 export function getClientPoint(event: MouseEvent | TouchEvent): XYPosition {
   const point = "changedTouches" in event ? event.changedTouches[0] : event;
@@ -25,21 +25,22 @@ export function createAnchor(position: XYPosition): Node {
 }
 
 export function createParkedEdge({
-  state,
+  fromNode,
+  fromHandle,
   anchorId,
   newEdge,
 }: {
-  state: FinalConnectionState;
+  fromNode: Node;
+  fromHandle: HandleBounds;
   anchorId: string;
   newEdge?: Partial<Edge>;
-}): Edge | null {
-  const { fromNode, fromHandle } = state;
-  if (!fromNode || !fromHandle) return null;
+}): Edge {
+  const handle = fromHandle.id ?? null;
   const ends =
     fromHandle.type === "source"
-      ? { source: fromNode.id, sourceHandle: fromHandle.id ?? null, target: anchorId, targetHandle: null }
-      : { source: anchorId, sourceHandle: null, target: fromNode.id, targetHandle: fromHandle.id ?? null };
-  return { ...newEdge, id: `parked-${crypto.randomUUID()}`, ...ends };
+      ? { source: fromNode.id, sourceHandle: handle, target: anchorId, targetHandle: null }
+      : { source: anchorId, sourceHandle: null, target: fromNode.id, targetHandle: handle };
+  return { ...newEdge, id: `${PARKED_EDGE_PREFIX}${crypto.randomUUID()}`, ...ends };
 }
 
 export function parkEdgeEnd<EdgeType extends Edge>({
@@ -67,6 +68,14 @@ export function isGhostEdgeId(id: string): boolean {
   return id.startsWith(GHOST_EDGE_PREFIX);
 }
 
+export function excludeGhostEdges<EdgeType extends Edge>(edges: readonly EdgeType[]): EdgeType[] {
+  return edges.filter((edge) => !isGhostEdgeId(edge.id));
+}
+
+export function excludeGhostConnections(connections: readonly NodeConnection[]): NodeConnection[] {
+  return connections.filter((connection) => !isGhostEdgeId(connection.edgeId));
+}
+
 export function createGhostEdge<EdgeType extends Edge>(edge: EdgeType): EdgeType {
   return {
     ...edge,
@@ -87,8 +96,4 @@ export function getAnchorEnds(edges: readonly Edge[]): string[] {
 export function getReleasedAnchors({ oldEdge, connection }: { oldEdge: Edge; connection: Connection }): string[] {
   const kept = new Set([connection.source, connection.target]);
   return getAnchorEnds([oldEdge]).filter((id) => !kept.has(id));
-}
-
-export function isEditableTarget(target: EventTarget | null): boolean {
-  return target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 }

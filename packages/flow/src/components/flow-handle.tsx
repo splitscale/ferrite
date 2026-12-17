@@ -13,11 +13,12 @@ import {
   HANDLE_METER_RADIUS,
   HANDLE_METER_SIZE,
   HANDLE_METER_START_ANGLE,
-  HANDLE_METER_VIEW_BOX,
   HANDLE_PLUS_STROKE_WIDTH,
   SIDE_POSITION,
   SINGLE_CONNECTION,
+  UNIT_VIEW_BOX,
 } from "@/lib/constants/flow";
+import { COLLAPSED_HANDLE_CLASS, HANDLE_ICON_CLASS, HIDDEN_HANDLE_CLASS } from "@/lib/constants/flow-styles";
 import { getMeterSegments } from "@/lib/helpers/flow-handle";
 import { useFlowConnectIntent } from "@/hooks/use-flow-connect-intent";
 import { useFlowHandleCount } from "@/hooks/use-flow-handle-count";
@@ -93,7 +94,7 @@ function FlowHandleMeter({ count, max, circle }: FlowHandleMeterProps) {
     <svg
       data-slot="flow-handle-meter"
       aria-hidden
-      viewBox={HANDLE_METER_VIEW_BOX}
+      viewBox={UNIT_VIEW_BOX}
       className="pointer-events-none absolute -inset-px overflow-visible"
     >
       <FlowHandleMeterShape
@@ -115,15 +116,13 @@ type FlowHandleBaseProps = Omit<FlowHandleProps, "maxConnections"> & {
   single?: boolean;
 };
 
-const HANDLE_ICON = "pointer-events-none absolute inset-0 m-auto size-2 group-hover/handle:text-on-intent";
-
 function FlowHandleIcon({ type, incompatible }: { type: HandleType; incompatible: boolean }) {
   if (incompatible) {
     return (
       <X
         aria-hidden
         strokeWidth={HANDLE_PLUS_STROKE_WIDTH}
-        className={cn(HANDLE_ICON, "text-danger group-data-[single]/handle:text-on-intent group-[.connectingto]/handle:text-on-intent")}
+        className={cn(HANDLE_ICON_CLASS, "text-danger group-data-[single]/handle:text-on-intent group-[.connectingto]/handle:text-on-intent")}
       />
     );
   }
@@ -132,7 +131,7 @@ function FlowHandleIcon({ type, incompatible }: { type: HandleType; incompatible
     <Plus
       aria-hidden
       strokeWidth={HANDLE_PLUS_STROKE_WIDTH}
-      className={cn(HANDLE_ICON, "text-fg-muted group-[.connectingfrom]/handle:text-on-intent")}
+      className={cn(HANDLE_ICON_CLASS, "text-fg-muted group-[.connectingfrom]/handle:text-on-intent")}
     />
   );
 }
@@ -172,14 +171,19 @@ function FlowHandleBase({
   );
 }
 
-function FlowHandleWithLimit({ maxConnections, isConnectable = true, ...props }: FlowHandleBaseProps & { maxConnections: number }) {
+function FlowHandleWithLimit({
+  maxConnections,
+  isConnectable = true,
+  children,
+  ...props
+}: FlowHandleBaseProps & { maxConnections: number }) {
   const count = useFlowHandleCount({ type: props.type, id: props.id });
   const full = count >= maxConnections;
   const single = props.type === "target" && maxConnections === SINGLE_CONNECTION;
   return (
     <FlowHandleBase {...props} full={full} single={single} isConnectable={isConnectable && !full}>
       <FlowHandleMeter count={count} max={maxConnections} circle={props.shape === "circle"} />
-      {props.children}
+      {children}
     </FlowHandleBase>
   );
 }
@@ -200,14 +204,14 @@ export function FlowNodeHandles({ acceptsConnections = true }: { acceptsConnecti
         position={Position.Top}
         isConnectableStart={false}
         isConnectableEnd={acceptsConnections}
-        className="!inset-0 !size-full !min-h-0 !min-w-0 !translate-x-0 !translate-y-0 !rounded-none !border-0 !bg-transparent !pointer-events-none opacity-0 data-[connecting]:!pointer-events-auto"
+        className={cn(COLLAPSED_HANDLE_CLASS, "!size-full !translate-x-0 !translate-y-0 !rounded-none !bg-transparent data-[connecting]:!pointer-events-auto")}
       />
       <Handle
         data-slot="flow-node-handle"
         type="source"
         position={Position.Bottom}
         isConnectableEnd={false}
-        className="!pointer-events-none top-1/2 left-1/2 opacity-0"
+        className={cn(HIDDEN_HANDLE_CLASS, "top-1/2 left-1/2")}
       />
     </>
   );

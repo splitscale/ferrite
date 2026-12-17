@@ -1,9 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
-import { HISTORY_LIMIT, REDO_KEY, UNDO_KEY } from "@/lib/constants/flow";
-import { isEditableTarget } from "@/lib/helpers/flow-parking";
+import { useCallback, useEffect, useRef, type RefObject } from "react";
+import { HISTORY_LIMIT } from "@/lib/constants/flow";
+import { getHistoryAction } from "@/lib/helpers/flow-history";
 import type { FlowSnapshot } from "@/lib/types/flow";
+
+type SnapshotStack = RefObject<FlowSnapshot[]>;
 
 export function useFlowHistory({
   read,
@@ -21,33 +23,30 @@ export function useFlowHistory({
     future.current = [];
   }, [read]);
 
-  const undo = useCallback(() => {
-    const previous = past.current.at(-1);
-    if (!previous) return;
-    past.current = past.current.slice(0, -1);
-    future.current = [...future.current, read()];
-    restore(previous);
-  }, [read, restore]);
+  const travel = useCallback(
+    ({ from, to }: { from: SnapshotStack; to: SnapshotStack }) => {
+      const snapshot = from.current.at(-1);
+      if (!snapshot) return;
+      from.current = from.current.slice(0, -1);
+      to.current = [...to.current, read()];
+      restore(snapshot);
+    },
+    [read, restore],
+  );
 
-  const redo = useCallback(() => {
-    const next = future.current.at(-1);
-    if (!next) return;
-    future.current = future.current.slice(0, -1);
-    past.current = [...past.current, read()];
-    restore(next);
-  }, [read, restore]);
+  const undo = useCallback(() => travel({ from: past, to: future }), [travel]);
+  const redo = useCallback(() => travel({ from: future, to: past }), [travel]);
 
   useEffect(() => {
     const deactivate = () => {
       active.current = false;
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (!active.current || !(event.metaKey || event.ctrlKey) || isEditableTarget(event.target)) return;
-      const key = event.key.toLowerCase();
-      const isRedo = key === REDO_KEY || (key === UNDO_KEY && event.shiftKey);
-      if (key !== UNDO_KEY && key !== REDO_KEY) return;
+      if (!active.current) return;
+      const action = getHistoryAction(event);
+      if (!action) return;
       event.preventDefault();
-      if (isRedo) redo();
+      if (action === "redo") redo();
       else undo();
     };
     window.addEventListener("pointerdown", deactivate, true);

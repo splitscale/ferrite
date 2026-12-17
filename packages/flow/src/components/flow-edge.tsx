@@ -1,6 +1,13 @@
 "use client";
 
-import { BaseEdge, EdgeLabelRenderer, useInternalNode, type ConnectionLineComponentProps, type EdgeProps } from "@xyflow/react";
+import {
+  BaseEdge,
+  EdgeLabelRenderer,
+  useInternalNode,
+  type BaseEdgeProps,
+  type ConnectionLineComponentProps,
+  type EdgeProps,
+} from "@xyflow/react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn, type Intent } from "@splitscale/ferrite";
@@ -8,7 +15,6 @@ import {
   ARROW_PATH,
   ARROW_SIZE_PX,
   ARROW_TIP,
-  ARROW_VIEW_BOX,
   DASH_CYCLE_PX,
   DASH_DURATION,
   DIRECTION_MARKERS,
@@ -16,7 +22,10 @@ import {
   DOT_DURATION_S,
   DOT_RADIUS_PX,
   FLOW_EDGE_DEFAULTS,
+  NO_INTERACTION_WIDTH,
+  UNIT_VIEW_BOX,
 } from "@/lib/constants/flow";
+import { MOVING_STROKE_CLASS } from "@/lib/constants/flow-styles";
 import {
   getConnectionLinePoints,
   getEdgeGeometry,
@@ -58,12 +67,9 @@ export type FlowEdgeProps = EdgeProps &
 
 export type FlowEdgeStyle = Pick<FlowEdgeProps, "direction" | "path" | "line" | "intent" | "animation">;
 
-const MOVING_STROKE =
-  "fill-none [stroke:var(--xy-edge-stroke)] [stroke-width:calc(var(--xy-edge-stroke-width,1)*1.5)] [.selected_&]:[stroke:var(--xy-edge-stroke-selected)] motion-reduce:hidden";
-
 function FlowEdgeDash({ path }: { path: string }) {
   return (
-    <path data-slot="flow-edge-dash" d={path} className={cn(MOVING_STROKE, "pointer-events-none [stroke-dasharray:4_8]")}>
+    <path data-slot="flow-edge-dash" d={path} className={cn(MOVING_STROKE_CLASS, "pointer-events-none [stroke-dasharray:4_8]")}>
       <animate attributeName="stroke-dashoffset" from={DASH_CYCLE_PX} to={0} dur={DASH_DURATION} repeatCount="indefinite" />
     </path>
   );
@@ -91,7 +97,7 @@ function FlowEdgeArrow({ id }: { id: string }) {
   return (
     <marker
       id={id}
-      viewBox={ARROW_VIEW_BOX}
+      viewBox={UNIT_VIEW_BOX}
       refX={ARROW_TIP.x}
       refY={ARROW_TIP.y}
       markerWidth={ARROW_SIZE_PX}
@@ -107,22 +113,89 @@ function FlowEdgeArrow({ id }: { id: string }) {
   );
 }
 
-function FlowEdgeEndLabel({ x, y, children }: { x: number; y: number; children: ReactNode }) {
+type FlowEdgeLabelAnchorProps = ComponentProps<"div"> & { x: number; y: number };
+
+function FlowEdgeLabelAnchor({ x, y, className, ...props }: FlowEdgeLabelAnchorProps) {
   return (
     <div
-      data-slot="flow-edge-end-label"
-      className="nodrag nopan pointer-events-auto absolute text-2xs font-medium text-fg-muted"
+      className={cn("nodrag nopan pointer-events-auto absolute", className)}
       style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)` }}
+      {...props}
+    />
+  );
+}
+
+function FlowEdgeEndLabel({
+  x,
+  y,
+  position,
+  children,
+}: {
+  x: number;
+  y: number;
+  position: EdgeProps["sourcePosition"];
+  children: ReactNode;
+}) {
+  return (
+    <FlowEdgeLabelAnchor
+      data-slot="flow-edge-end-label"
+      className="text-2xs font-medium text-fg-muted"
+      {...getEndLabelPoint({ x, y, position })}
     >
       {children}
-    </div>
+    </FlowEdgeLabelAnchor>
+  );
+}
+
+type FlowEdgeShapeProps = Omit<FlowEdgeStyle, "path"> &
+  Pick<BaseEdgeProps, "id" | "style" | "markerStart" | "markerEnd" | "interactionWidth"> & {
+    slot: string;
+    d: string;
+    className?: string;
+    children?: ReactNode;
+  };
+
+function FlowEdgeShape({
+  slot,
+  d,
+  direction = FLOW_EDGE_DEFAULTS.direction,
+  animation = FLOW_EDGE_DEFAULTS.animation,
+  line,
+  intent,
+  className,
+  markerStart,
+  markerEnd,
+  children,
+  ...base
+}: FlowEdgeShapeProps) {
+  const markerId = getMarkerId(useId());
+  const arrows = DIRECTION_MARKERS[direction];
+  const arrowUrl = `url(#${markerId})`;
+  return (
+    <g data-slot={slot} data-direction={direction} data-animation={animation} className={flowEdgeVariants({ intent })}>
+      {arrows.start || arrows.end ? (
+        <defs>
+          <FlowEdgeArrow id={markerId} />
+        </defs>
+      ) : null}
+      <BaseEdge
+        {...base}
+        path={d}
+        markerStart={arrows.start ? arrowUrl : markerStart}
+        markerEnd={arrows.end ? arrowUrl : markerEnd}
+        className={cn(flowEdgeVariants({ line }), animation !== "none" && "motion-safe:[stroke-opacity:0.35]", className)}
+      />
+      {animation === "dash" ? <FlowEdgeDash path={d} /> : null}
+      {animation === "dot" ? <FlowEdgeDots path={d} /> : null}
+      {children}
+    </g>
   );
 }
 
 export function FlowEdge({
   path = FLOW_EDGE_DEFAULTS.path,
-  direction = FLOW_EDGE_DEFAULTS.direction,
-  animation = FLOW_EDGE_DEFAULTS.animation,
+  direction,
+  animation,
   line,
   intent,
   className,
@@ -131,55 +204,44 @@ export function FlowEdge({
   endLabel,
   ...edge
 }: FlowEdgeProps) {
-  const { id, style, markerStart, markerEnd, interactionWidth } = edge;
+  const { id, style, markerStart, markerEnd, interactionWidth, sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition } =
+    edge;
   const geometry = getEdgeGeometry({ path, points: edge });
-  const markerId = getMarkerId(useId());
-  const arrows = DIRECTION_MARKERS[direction];
   return (
-    <g data-slot="flow-edge" data-direction={direction} data-animation={animation} className={flowEdgeVariants({ intent })}>
-      {arrows.start || arrows.end ? (
-        <defs>
-          <FlowEdgeArrow id={markerId} />
-        </defs>
-      ) : null}
-      <BaseEdge
-        id={id}
-        path={geometry.path}
-        style={style}
-        markerStart={arrows.start ? `url(#${markerId})` : markerStart}
-        markerEnd={arrows.end ? `url(#${markerId})` : markerEnd}
-        interactionWidth={interactionWidth}
-        className={cn(
-          flowEdgeVariants({ line }),
-          animation !== "none" && "motion-safe:[stroke-opacity:0.35]",
-          className,
-        )}
-      />
-      {animation === "dash" ? <FlowEdgeDash path={geometry.path} /> : null}
-      {animation === "dot" ? <FlowEdgeDots path={geometry.path} /> : null}
+    <FlowEdgeShape
+      slot="flow-edge"
+      d={geometry.path}
+      direction={direction}
+      animation={animation}
+      line={line}
+      intent={intent}
+      className={className}
+      id={id}
+      style={style}
+      markerStart={markerStart}
+      markerEnd={markerEnd}
+      interactionWidth={interactionWidth}
+    >
       {children || startLabel || endLabel ? (
         <EdgeLabelRenderer>
           {children ? (
-            <div
-              className="nodrag nopan pointer-events-auto absolute"
-              style={{ transform: `translate(-50%, -50%) translate(${geometry.labelX}px, ${geometry.labelY}px)` }}
-            >
+            <FlowEdgeLabelAnchor data-slot="flow-edge-center-label" x={geometry.labelX} y={geometry.labelY}>
               {children}
-            </div>
+            </FlowEdgeLabelAnchor>
           ) : null}
           {startLabel ? (
-            <FlowEdgeEndLabel {...getEndLabelPoint({ x: edge.sourceX, y: edge.sourceY, position: edge.sourcePosition })}>
+            <FlowEdgeEndLabel x={sourceX} y={sourceY} position={sourcePosition}>
               {startLabel}
             </FlowEdgeEndLabel>
           ) : null}
           {endLabel ? (
-            <FlowEdgeEndLabel {...getEndLabelPoint({ x: edge.targetX, y: edge.targetY, position: edge.targetPosition })}>
+            <FlowEdgeEndLabel x={targetX} y={targetY} position={targetPosition}>
               {endLabel}
             </FlowEdgeEndLabel>
           ) : null}
         </EdgeLabelRenderer>
       ) : null}
-    </g>
+    </FlowEdgeShape>
   );
 }
 
@@ -203,15 +265,7 @@ export function FlowConnectionLine({
   fromHandle,
   edgeStyle = {},
 }: FlowConnectionLineProps) {
-  const {
-    path = FLOW_EDGE_DEFAULTS.path,
-    direction = FLOW_EDGE_DEFAULTS.direction,
-    animation = FLOW_EDGE_DEFAULTS.animation,
-    line,
-    intent,
-  } = edgeStyle;
-  const markerId = getMarkerId(useId());
-  const arrows = DIRECTION_MARKERS[direction];
+  const { path = FLOW_EDGE_DEFAULTS.path, ...style } = edgeStyle;
   const geometry = getEdgeGeometry({
     path,
     points: getConnectionLinePoints({
@@ -220,28 +274,7 @@ export function FlowConnectionLine({
       fromType: fromHandle.type,
     }),
   });
-  return (
-    <g data-slot="flow-connection-line" className={flowEdgeVariants({ intent })}>
-      {arrows.start || arrows.end ? (
-        <defs>
-          <FlowEdgeArrow id={markerId} />
-        </defs>
-      ) : null}
-      <path
-        d={geometry.path}
-        fill="none"
-        markerStart={arrows.start ? `url(#${markerId})` : undefined}
-        markerEnd={arrows.end ? `url(#${markerId})` : undefined}
-        className={cn(
-          "react-flow__edge-path",
-          flowEdgeVariants({ line }),
-          animation !== "none" && "motion-safe:[stroke-opacity:0.35]",
-        )}
-      />
-      {animation === "dash" ? <FlowEdgeDash path={geometry.path} /> : null}
-      {animation === "dot" ? <FlowEdgeDots path={geometry.path} /> : null}
-    </g>
-  );
+  return <FlowEdgeShape slot="flow-connection-line" d={geometry.path} interactionWidth={NO_INTERACTION_WIDTH} {...style} />;
 }
 
 export function FlowEdgeLabel({ className, ...props }: ComponentProps<"div">) {

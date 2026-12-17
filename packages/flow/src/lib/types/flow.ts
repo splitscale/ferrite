@@ -1,4 +1,4 @@
-import type { Edge, EdgeProps, Node } from "@xyflow/react";
+import type { Edge, EdgeProps, Node, XYPosition } from "@xyflow/react";
 import type { FLOW_ANIMATIONS, FLOW_DIRECTIONS, FLOW_LINES, FLOW_PATHS } from "@/lib/constants/flow";
 
 export type FlowSide = "top" | "right" | "bottom" | "left";
@@ -29,3 +29,10 @@ export type FlowFloatingPoints = Pick<
   EdgeProps,
   "sourceX" | "sourceY" | "targetX" | "targetY" | "sourcePosition" | "targetPosition"
 >;
+
+export type FlowHistoryAction = "undo" | "redo";
+
+export type FlowDrop = {
+  readonly type: string;
+  readonly position: XYPosition;
+};
