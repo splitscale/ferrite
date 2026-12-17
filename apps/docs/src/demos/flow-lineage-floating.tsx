@@ -1,6 +1,13 @@
 'use client';
 
-import { FlowFloatingEdge, FlowNode, FlowNodeHandles, FlowNodeTitle, type FlowNodeProps } from '@splitscale/ferrite-flow';
+import {
+  FlowFloatingEdge,
+  FlowNode,
+  FlowNodeHandles,
+  FlowNodeTitle,
+  type FlowEdgeStyle,
+  type FlowNodeProps,
+} from '@splitscale/ferrite-flow';
 import type { Edge, EdgeProps, Node, NodeProps } from '@xyflow/react';
 import { FlowDemo } from '@/components/flow-demo';
 
@@ -10,6 +17,7 @@ type LineageData = { label: string; kind: Kind };
 const INTENTS: Record<Kind, NonNullable<FlowNodeProps['intent']>> = { dataset: 'primary', transform: 'success' };
 const COLUMN_GAP = 200;
 const ROW_GAP = 72;
+const LINEAGE_EDGE_STYLE = { direction: 'forward', animation: 'dot' } as const satisfies FlowEdgeStyle;
 
 const STEPS: ReadonlyArray<{ id: string; kind: Kind; column: number; row: number; from?: readonly string[] }> = [
   { id: 'raw/orders', kind: 'dataset', column: 0, row: 0 },
@@ -31,8 +39,8 @@ const NODES: Node<LineageData>[] = STEPS.map(({ id, kind, column, row }) => ({
   data: { label: id, kind },
 }));
 
-const EDGES: Edge[] = STEPS.flatMap(({ id, from = [] }) =>
-  from.map((source) => ({ id: `${source}-${id}`, type: 'floating', source, target: id })),
+const EDGES: Edge<FlowEdgeStyle>[] = STEPS.flatMap(({ id, from = [] }) =>
+  from.map((source) => ({ id: `${source}-${id}`, type: 'floating', source, target: id, data: LINEAGE_EDGE_STYLE })),
 );
 
 function LineageNode({ data, selected }: NodeProps<Node<LineageData>>) {
@@ -44,8 +52,8 @@ function LineageNode({ data, selected }: NodeProps<Node<LineageData>>) {
   );
 }
 
-function LineageEdge(props: EdgeProps) {
-  return <FlowFloatingEdge {...props} direction="forward" animation="dot" />;
+function LineageEdge({ data, ...props }: EdgeProps<Edge<FlowEdgeStyle>>) {
+  return <FlowFloatingEdge {...props} {...data} />;
 }
 
 const NODE_TYPES = { lineage: LineageNode };
@@ -59,7 +67,6 @@ export function FlowLineageFloating() {
       defaultEdges={EDGES}
       nodeTypes={NODE_TYPES}
       edgeTypes={EDGE_TYPES}
-      nodesConnectable={false}
     />
   );
 }

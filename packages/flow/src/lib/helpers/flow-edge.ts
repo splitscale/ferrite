@@ -1,4 +1,4 @@
-import { getBezierPath, getSmoothStepPath, getStraightPath, Position, type InternalNode } from "@xyflow/react";
+import { getBezierPath, getSmoothStepPath, getStraightPath, Position, type HandleType, type InternalNode } from "@xyflow/react";
 import { END_LABEL_DISTANCE_PX, END_LABEL_SHIFT_PX, NODE_CENTER_RATIO, POSITION_DIRECTION } from "@/lib/constants/flow";
 import type { FlowFloatingPoints, FlowPath } from "@/lib/types/flow";
 
@@ -87,5 +87,31 @@ export function getFloatingEdgePoints({ source, target }: FloatingEdgeNodes): Fl
     targetY: targetCenterY,
     sourcePosition: right ? Position.Right : Position.Left,
     targetPosition: right ? Position.Left : Position.Right,
+  };
+}
+
+interface LineEnd {
+  readonly x: number;
+  readonly y: number;
+  readonly position: Position;
+}
+
+export function getConnectionLinePoints({
+  from,
+  to,
+  fromType,
+}: {
+  from: LineEnd;
+  to: LineEnd;
+  fromType: HandleType;
+}): FlowFloatingPoints {
+  const [source, target] = fromType === "source" ? [from, to] : [to, from];
+  return {
+    sourceX: source.x,
+    sourceY: source.y,
+    sourcePosition: source.position,
+    targetX: target.x,
+    targetY: target.y,
+    targetPosition: target.position,
   };
 }

@@ -82,7 +82,10 @@ export const NODE_CENTER_RATIO = 0.5;
 
 export const FLOW_ANCHOR_TYPE = "flow-anchor";
 export const RECONNECT_RADIUS_PX = 8;
-export const PARKED_EDGE_CLASS = "opacity-50 [&_.react-flow__edge-path]:[stroke-dasharray:4_4]";
+export const GHOST_EDGE_PREFIX = "ghost-";
+export const GHOST_EDGE_CLASS = "pointer-events-none opacity-50";
 export const HISTORY_LIMIT = 50;
 export const UNDO_KEY = "z";
 export const REDO_KEY = "y";
+
+export const KEEP_EDGE_ID = { shouldReplaceId: false } as const;

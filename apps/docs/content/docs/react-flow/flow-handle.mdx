@@ -34,6 +34,7 @@ To let any handle connect to any other, set `connectionMode="loose"` on the canv
 | `type` | `source`, `target` | Whether connections start or end here |
 | `side` | `top`, `right`, `bottom`, `left` | The edge to sit on |
 | `id` | `string` | Needed when there are several of the same type |
+| `pickup` | `boolean` | On an input, pressing the handle picks up its last connection instead of starting a new one. Defaults to `true` |
 | `maxConnections` | `number` | The most connections the handle accepts. Unlimited when not set |
 | `shape` | `square`, `circle` | Defaults to `square` |
 | `intent` | `none`, `primary`, `success`, `warning`, `danger` | Color. Defaults to `none` |
@@ -119,7 +120,7 @@ import { Tooltip, TooltipTrigger } from '@/components/ui/tooltip';
 
 ## Hidden handles
 
-`FlowNodeHandles` adds one invisible target and one invisible source. Edges can attach to the node without showing any handle. Pair it with `FlowFloatingEdge`.
+`FlowNodeHandles` adds one invisible target and one invisible source. Edges can attach to the node without showing any handle. Pair it with `FlowFloatingEdge`. While you drag a connection, the whole node accepts the drop. Set `acceptsConnections={false}` for a read-only node.
 
 ```tsx
 <FlowNode>

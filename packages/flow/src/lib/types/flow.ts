@@ -1,4 +1,4 @@
-import type { Edge, EdgeProps, HandleType, Node } from "@xyflow/react";
+import type { Edge, EdgeProps, Node } from "@xyflow/react";
 import type { FLOW_ANIMATIONS, FLOW_DIRECTIONS, FLOW_LINES, FLOW_PATHS } from "@/lib/constants/flow";
 
 export type FlowSide = "top" | "right" | "bottom" | "left";
@@ -23,10 +23,6 @@ export type FlowConnectIntent = "idle" | "candidate" | "over" | "incompatible";
 export type FlowSnapshot = {
   readonly nodes: Node[];
   readonly edges: Edge[];
-};
-
-export type FlowAnchorData = {
-  readonly end: HandleType;
 };
 
 export type FlowFloatingPoints = Pick<
