@@ -1,7 +1,7 @@
 'use client';
 
 import { FlowEdge, FlowEdgeLabel, FlowHandle, FlowNode, FlowNodeContent, type FlowEdgeProps } from '@splitscale/ferrite-flow';
-import { MarkerType, type Edge, type EdgeProps, type Node, type NodeProps } from '@xyflow/react';
+import type { Edge, EdgeProps, Node, NodeProps } from '@xyflow/react';
 import { FlowDemo } from '@/components/flow-demo';
 
 type EdgeLook = Pick<FlowEdgeProps, 'path' | 'line' | 'intent'>;
@@ -30,7 +30,7 @@ function PointNode({ selected, data }: NodeProps<Node<{ side: 'left' | 'right' }
 function StyledEdge({ data, ...props }: EdgeProps<LookEdge>) {
   const { label, ...look } = data ?? { label: '' };
   return (
-    <FlowEdge {...props} {...look}>
+    <FlowEdge {...props} {...look} direction="forward">
       <FlowEdgeLabel>{label}</FlowEdgeLabel>
     </FlowEdge>
   );
@@ -49,7 +49,6 @@ const EDGES: LookEdge[] = LOOKS.map((look) => ({
   type: 'styled',
   source: `from-${look.path}`,
   target: `to-${look.path}`,
-  markerEnd: { type: MarkerType.ArrowClosed },
   data: look,
 }));
 

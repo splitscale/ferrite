@@ -50,7 +50,7 @@ export function getEdgeGeometry({ path, arrows, source, target }: EdgeEnds & { p
     });
     return { path: line, labelX, labelY };
   }
-  const route = getRoute({ source, target });
+  const route = getRoute({ source, target, arrows });
   const label = path === "curve" ? getCurveLabelPoint(route) : getRouteLabelPoint(route);
   return { path: toRoutePath({ path, route, arrows }), labelX: label.x, labelY: label.y };
 }

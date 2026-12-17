@@ -1,4 +1,6 @@
 export const ROUTE_BUFFER_PX = 20;
+export const ROUTE_ARROW_BUFFER_PX = 32;
+export const ROUTE_MIN_SCALE = 0.5;
 export const CORNER_RADIUS_PX = 10;
 
 export const ROUTE_LEFT = 1;

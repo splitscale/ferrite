@@ -8,11 +8,13 @@ import { Position, type XYPosition } from "@xyflow/react";
 import { ARROW_SIZE_PX } from "@/lib/constants/flow";
 import {
   CORNER_RADIUS_PX,
+  ROUTE_ARROW_BUFFER_PX,
   ROUTE_BOTTOM,
   ROUTE_BUFFER_PX,
   ROUTE_CENTER_MASK,
   ROUTE_DIRECTION_MASK,
   ROUTE_LEFT,
+  ROUTE_MIN_SCALE,
   ROUTE_PATTERN_INDEX,
   ROUTE_PATTERNS,
   ROUTE_RIGHT,
@@ -109,11 +111,21 @@ function dropStraightPoints(points: readonly XYPosition[]): XYPosition[] {
   }, []);
 }
 
-export function getRoute({ source, target }: Ends): XYPosition[] {
+function getBuffers({ distance, gaps, arrows }: { distance: number; gaps: Gaps; arrows: FlowArrows }): readonly [number, number] {
+  const source = arrows.start ? ROUTE_ARROW_BUFFER_PX : ROUTE_BUFFER_PX;
+  const target = arrows.end ? ROUTE_ARROW_BUFFER_PX : ROUTE_BUFFER_PX;
+  const total = source + target;
+  const open = [gaps.left, gaps.top, gaps.right, gaps.bottom].filter((gap) => gap > 0);
+  const fit = Math.max(Math.min(...open) / total, ROUTE_MIN_SCALE);
+  const scale = Math.min(1, fit, distance / total);
+  return [Math.floor(source * scale), Math.floor(target * scale)];
+}
+
+export function getRoute({ source, target, arrows }: Ends & { arrows: FlowArrows }): XYPosition[] {
   const distance = Math.hypot(target.point.x - source.point.x, target.point.y - source.point.y);
-  const buffer = Math.min(ROUTE_BUFFER_PX, distance / 2);
   const rects = { source: source.rect, target: target.rect };
   const gaps = getGaps(rects);
+  const [sourceBuffer, targetBuffer] = getBuffers({ distance, gaps, arrows });
   const quadrant = getQuadrant(rects);
   const [preferredSource, preferredTarget] = getPreferredDirections(gaps);
   const sourceDirection = source.side ? DIRECTION[source.side] : preferredSource;
@@ -121,10 +133,10 @@ export function getRoute({ source, target }: Ends): XYPosition[] {
   const sourceIndex = wrapIndex(toIndex(sourceDirection) - quadrant);
   const targetIndex = wrapIndex(toIndex(targetDirection) - quadrant);
   const pattern = ROUTE_PATTERNS[sourceIndex - 1]![targetIndex - 1]!;
-  const separations = [gaps.left, gaps.top, gaps.right, gaps.bottom].map((gap) => Math.max(gap - 2 * buffer, 0));
+  const separations = [gaps.left, gaps.top, gaps.right, gaps.bottom].map((gap) => Math.max(gap - sourceBuffer - targetBuffer, 0));
 
   const isHorizontal = (direction: number) => direction === ROUTE_LEFT || direction === ROUTE_RIGHT;
-  const firstLimit = getLimit({ end: source, side: sourceDirection, buffer });
+  const firstLimit = getLimit({ end: source, side: sourceDirection, buffer: sourceBuffer });
   const firstAxis = isHorizontal(sourceDirection) ? 0 : 1;
   const points: [number, number][] = [firstAxis === 0 ? [firstLimit, source.point.y] : [source.point.x, firstLimit]];
   let lastAxis = firstAxis;
@@ -141,7 +153,7 @@ export function getRoute({ source, target }: Ends): XYPosition[] {
     if (isSource || isTarget) {
       const end = isSource ? source : target;
       const center = axis === 0 ? end.point.x : end.point.y;
-      const limit = isCenter ? center : getLimit({ end, side: rotateSide({ code, quadrant }), buffer });
+      const limit = isCenter ? center : getLimit({ end, side: rotateSide({ code, quadrant }), buffer: isSource ? sourceBuffer : targetBuffer });
       if ((limit - point[axis]) * vector[axis] > 0) point[axis] = limit;
     } else if (isCenter) {
       point[axis] += (vector[axis] * separations[index - 1]!) / 2;
