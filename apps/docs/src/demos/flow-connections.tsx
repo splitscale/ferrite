@@ -2,6 +2,7 @@
 
 import { ContextMenu, ContextMenuTrigger } from '@splitscale/ferrite';
 import {
+  FLOW_ANCHOR_NODE_TYPES,
   FlowCanvas,
   FlowHandle,
   FlowNode,
@@ -9,8 +10,8 @@ import {
   FlowNodeHeading,
   FlowNodeIcon,
   FlowNodeTitle,
+  useFlowConnections,
   useFlowContextMenu,
-  useFlowEdges,
 } from '@splitscale/ferrite-flow';
 import { ReactFlowProvider, type Edge, type Node, type NodeProps } from '@xyflow/react';
 import { Database, Filter, Upload } from 'lucide-react';
@@ -40,7 +41,7 @@ function StepNode({ type, selected }: NodeProps) {
   );
 }
 
-const NODE_TYPES = { source: StepNode, filter: StepNode, export: StepNode };
+const NODE_TYPES = { ...FLOW_ANCHOR_NODE_TYPES, source: StepNode, filter: StepNode, export: StepNode };
 const EDGE_TYPES = { default: FlowConnectionEdge };
 const NODES: Node[] = [
   { id: 'orders', type: 'source', position: { x: 0, y: 0 }, data: {} },
@@ -50,7 +51,7 @@ const NODES: Node[] = [
 const EDGES: Edge[] = [{ id: 'orders-filter', source: 'orders', target: 'filter', data: { direction: 'forward' } }];
 
 function ConnectionsCanvas() {
-  const [edges, , connections] = useFlowEdges(EDGES, { newEdge: NEW_EDGE });
+  const [edges, , connections] = useFlowConnections(EDGES, { newEdge: NEW_EDGE });
   const [target, menu] = useFlowContextMenu();
 
   return (

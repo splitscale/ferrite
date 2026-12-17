@@ -14,3 +14,7 @@ export * from "@/hooks/use-flow-context-menu";
 export * from "@/hooks/use-flow-edges";
 export * from "@/hooks/use-flow-connect-intent";
 export * from "@/hooks/use-flow-handle-count";
+export * from "@/components/flow-anchor";
+export * from "@/hooks/use-flow-connections";
+export * from "@/hooks/use-flow-history";
+export { FLOW_ANCHOR_NODE_TYPES } from "@/lib/constants/flow-anchor";
