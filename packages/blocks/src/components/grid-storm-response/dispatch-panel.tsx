@@ -5,10 +5,11 @@ import { MapProperty, MapPropertyList } from "@splitscale/ferrite-map";
 import { ActionForm } from "@/components/shared/action-form";
 import { ActivityLog } from "@/components/shared/activity-log";
 import { NumberInput } from "@/components/shared/form-fields";
+import { SearchAround } from "@/components/shared/search-around";
 import { WorkspaceNote, WorkspacePanel, WorkspaceSection } from "@/components/shared/workspace";
 import { CREWS_AVAILABLE, HOURS_PER_SPAN } from "@/lib/constants/grid-storm-response";
 import { formatClock, getDispatchChecks, getStandDownHour, isUrgent, planCrews } from "@/lib/helpers/grid-storm-response";
-import type { AssessedFeeder } from "@/lib/types/grid-storm-response";
+import type { AssessedFeeder, GridLink } from "@/lib/types/grid-storm-response";
 import type { ActivityEntry } from "@/lib/types/workspace";
 
 const FIRST_CREWS = 2;
@@ -17,11 +18,13 @@ const CREWS_REQUESTABLE = 12;
 export type DispatchPanelProps = {
   selected: readonly AssessedFeeder[];
   hour: number;
+  links: ReadonlySet<GridLink>;
   entries: readonly ActivityEntry[];
+  onToggleLink: (link: GridLink) => void;
   onDispatch: (order: { spanIds: string[]; crews: number }) => void;
 };
 
-export function DispatchPanel({ selected, hour, entries, onDispatch }: DispatchPanelProps) {
+export function DispatchPanel({ selected, hour, links, entries, onToggleLink, onDispatch }: DispatchPanelProps) {
   const [crews, setCrews] = useState(FIRST_CREWS);
   const openSpans = selected.flatMap((feeder) => feeder.openSpans);
   const urgentSpans = openSpans.filter(isUrgent);
@@ -47,6 +50,14 @@ export function DispatchPanel({ selected, hour, entries, onDispatch }: DispatchP
                 </MapProperty>
               ))}
             </MapPropertyList>
+            <SearchAround<GridLink>
+              active={links}
+              onToggle={onToggleLink}
+              links={[
+                { id: "spans", label: "Vegetation spans", count: selected.reduce((total, { spans }) => total + spans.length, 0) },
+                { id: "facilities", label: "Critical customers", count: facilities.length },
+              ]}
+            />
           </>
         )}
       </WorkspaceSection>

@@ -6,6 +6,7 @@ import { MapLegend, MapLegendItem, MapTimeline, useMapPlayback } from "@splitsca
 import { FleetPanel } from "@/components/mine-dispatch/fleet-panel";
 import { PitMap } from "@/components/mine-dispatch/pit-map";
 import { LayerPanel } from "@/components/shared/layer-panel";
+import { ObjectList } from "@/components/shared/object-list";
 import { ObjectRow } from "@/components/shared/object-row";
 import { Stat } from "@/components/shared/stat";
 import { StatusDot } from "@/components/shared/status-dot";
@@ -93,7 +94,8 @@ export function MineDispatch() {
             },
           ]}
         >
-          <WorkspaceSection title="Trucks" className="px-1">
+          <WorkspaceSection title="Trucks">
+            <ObjectList>
             {positions.map(({ id, shovelId, state }) => (
               <ObjectRow
                 key={id}
@@ -105,6 +107,7 @@ export function MineDispatch() {
                 onClick={() => setSelectedId(id)}
               />
             ))}
+            </ObjectList>
           </WorkspaceSection>
         </LayerPanel>
         {selected ? (

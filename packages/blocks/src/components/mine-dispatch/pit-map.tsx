@@ -59,7 +59,7 @@ export function PitMap({ positions, performances, selected, isArmed, layers, onS
         ) : null}
         {layers.has("roads") ? <MapLines id="roads" data={ROADS} paint={ROAD_PAINT} interactive={false} /> : null}
         {layers.has("blast") ? <MapZones data={BLAST_ZONES} color={BLAST_COLOR} fillPaint={isArmed ? ARMED_FILL : undefined} interactive={false} /> : null}
-        <MapMarker longitude={CRUSHER.longitude} latitude={CRUSHER.latitude}>
+        <MapMarker longitude={CRUSHER.longitude} latitude={CRUSHER.latitude} offset={[28, 0]}>
           <MarkerContent className="cursor-default">
             <MapPin>
               <Factory />
@@ -68,7 +68,7 @@ export function PitMap({ positions, performances, selected, isArmed, layers, onS
           </MarkerContent>
         </MapMarker>
         {performances.map(({ shovel, matchFactor, queueMinutes }) => (
-          <MapMarker key={shovel.id} longitude={shovel.longitude} latitude={shovel.latitude}>
+          <MapMarker key={shovel.id} longitude={shovel.longitude} latitude={shovel.latitude} offset={[0, 28]}>
             <MarkerContent className="cursor-default">
               <MapPin intent={matchFactor > MAX_MATCH_FACTOR ? "danger" : "success"}>
                 <Construction />

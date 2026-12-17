@@ -2,6 +2,7 @@ import { Badge } from "@splitscale/ferrite";
 import { MapProperty, MapPropertyList } from "@splitscale/ferrite-map";
 import { ActionForm } from "@/components/shared/action-form";
 import { ActivityLog } from "@/components/shared/activity-log";
+import { ObjectList } from "@/components/shared/object-list";
 import { ObjectRow } from "@/components/shared/object-row";
 import { StatusDot } from "@/components/shared/status-dot";
 import { WorkspaceNote, WorkspacePanel, WorkspaceSection } from "@/components/shared/workspace";
@@ -57,7 +58,7 @@ export function AssignPanel({ job, matches, match, isAssigned, entries, onSelect
         </div>
       </WorkspaceSection>
       <WorkspaceSection title="Technicians">
-        <div className="-mx-2">
+        <ObjectList>
           {matches.map(({ technician, driveMinutes, missingParts, hasSkill, isReady }) => (
             <ObjectRow
               key={technician.id}
@@ -78,7 +79,7 @@ export function AssignPanel({ job, matches, match, isAssigned, entries, onSelect
               onClick={() => onSelectTechnician(technician.id)}
             />
           ))}
-        </div>
+        </ObjectList>
         {isAssigned && match ? <WorkspaceNote>{match.technician.name} is on the way.</WorkspaceNote> : null}
         {!isAssigned && match ? (
           <ActionForm target="field service" submitLabel={`Assign ${match.technician.name}`} checks={getAssignChecks({ job, match })} onSubmit={() => onAssign(match)} />

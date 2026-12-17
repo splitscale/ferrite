@@ -6,6 +6,7 @@ import { MapLegend, MapLegendItem, MapLegendRamp, MapTimeline, useMapPlayback } 
 import { RecoveryPanel } from "@/components/maritime-disruption/recovery-panel";
 import { VoyageMap } from "@/components/maritime-disruption/voyage-map";
 import { LayerPanel } from "@/components/shared/layer-panel";
+import { ObjectList } from "@/components/shared/object-list";
 import { ObjectRow } from "@/components/shared/object-row";
 import { Stat } from "@/components/shared/stat";
 import { StatusDot } from "@/components/shared/status-dot";
@@ -25,7 +26,7 @@ export function MaritimeDisruption() {
   const [routes, setRoutes] = useState<Readonly<Record<string, RouteName>>>({});
   const [decisions, setDecisions] = useState<Readonly<Record<string, RecoveryId>>>({});
   const [selectedId, setSelectedId] = useState(FIRST_SHIPMENT);
-  const [optionId, setOptionId] = useState<RecoveryId>("keep");
+  const [optionId, setOptionId] = useState<RecoveryId>("reroute");
   const shipments = useMemo(() => assessShipments({ routes, decisions }), [routes, decisions]);
   const selected = shipments.find(({ id }) => id === selectedId) ?? shipments[0];
   const atRisk = shipments.filter(({ current }) => current.gapDays > 0);
@@ -82,7 +83,8 @@ export function MaritimeDisruption() {
             },
           ]}
         >
-          <WorkspaceSection title="Purchase orders" className="px-1">
+          <WorkspaceSection title="Purchase orders">
+            <ObjectList>
             {shipments.map(({ id, part, vessel, current }) => (
               <ObjectRow
                 key={id}
@@ -94,6 +96,7 @@ export function MaritimeDisruption() {
                 onClick={() => select(id)}
               />
             ))}
+            </ObjectList>
           </WorkspaceSection>
         </LayerPanel>
         {selected ? (

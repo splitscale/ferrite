@@ -6,6 +6,7 @@ import { MapLegend, MapLegendItem, MapTimeline, isLineInRing, useMapPlayback, ty
 import { DispatchPanel } from "@/components/grid-storm-response/dispatch-panel";
 import { StormMap } from "@/components/grid-storm-response/storm-map";
 import { LayerPanel } from "@/components/shared/layer-panel";
+import { ObjectList } from "@/components/shared/object-list";
 import { ObjectRow } from "@/components/shared/object-row";
 import { Stat } from "@/components/shared/stat";
 import { StatusDot } from "@/components/shared/status-dot";
@@ -14,15 +15,17 @@ import { useActivityLog } from "@/hooks/use-activity-log";
 import { useToggleSet } from "@/hooks/use-toggle-set";
 import { FEEDERS, GUST_BANDS, RISK_TIERS, STORM_HOURS, SUBSTATIONS } from "@/lib/constants/grid-storm-response";
 import { assessFeeders, buildFeeder, formatClock, getExposure, getGustZones } from "@/lib/helpers/grid-storm-response";
-import type { GridLayer } from "@/lib/types/grid-storm-response";
+import type { GridLayer, GridLink } from "@/lib/types/grid-storm-response";
 
 const GRID_FEEDERS = FEEDERS.map(buildFeeder);
-const FIRST_HOUR = 7;
+const FIRST_HOUR = 8;
+const FIRST_CIRCUITS = ["THO-01", "SEF-01"];
 
 export function GridStormResponse() {
   const playback = useMapPlayback({ min: STORM_HOURS.start, max: STORM_HOURS.end, step: STORM_HOURS.step, initial: FIRST_HOUR });
   const layers = useToggleSet<GridLayer>(["storm", "feeders", "substations"]);
-  const selection = useToggleSet<string>([]);
+  const selection = useToggleSet<string>(FIRST_CIRCUITS);
+  const links = useToggleSet<GridLink>(["spans", "facilities"]);
   const log = useActivityLog({ prefix: "WO", firstNumber: 58_210 });
   const [clearedSpanIds, setClearedSpanIds] = useState<ReadonlySet<string>>(new Set());
   const feeders = useMemo(() => assessFeeders({ feeders: GRID_FEEDERS, clearedSpanIds }), [clearedSpanIds]);
@@ -71,9 +74,9 @@ export function GridStormResponse() {
               count: feeders.length,
               legend: (
                 <MapLegend>
-                  {Object.values(RISK_TIERS).map(({ label, intent, minScore }) => (
+                  {Object.values(RISK_TIERS).map(({ label, intent, range }) => (
                     <MapLegendItem key={label} intent={intent} shape="line">
-                      {label}, {minScore} and up
+                      {label}, {range}
                     </MapLegendItem>
                   ))}
                 </MapLegend>
@@ -82,7 +85,8 @@ export function GridStormResponse() {
             { id: "substations", label: "Substations", count: SUBSTATIONS.length },
           ]}
         >
-          <WorkspaceSection title="Circuits" className="px-1">
+          <WorkspaceSection title="Circuits">
+            <ObjectList>
             {feeders.map(({ id, score, tier, customers }) => (
               <ObjectRow
                 key={id}
@@ -94,6 +98,7 @@ export function GridStormResponse() {
                 onClick={() => selection.toggle(id)}
               />
             ))}
+            </ObjectList>
           </WorkspaceSection>
         </LayerPanel>
         <StormMap
@@ -102,11 +107,19 @@ export function GridStormResponse() {
           clearedSpanIds={clearedSpanIds}
           gustZones={gustZones}
           layers={layers.values}
+          links={links.values}
           onToggleFeeder={selection.toggle}
           onSelectInside={selectInside}
           onClear={() => selection.replace(new Set())}
         />
-        <DispatchPanel selected={selected} hour={playback.value} entries={log.entries} onDispatch={dispatch} />
+        <DispatchPanel
+          selected={selected}
+          hour={playback.value}
+          links={links.values}
+          entries={log.entries}
+          onToggleLink={links.toggle}
+          onDispatch={dispatch}
+        />
       </WorkspaceBody>
       <WorkspaceFooter>
         <MapTimeline

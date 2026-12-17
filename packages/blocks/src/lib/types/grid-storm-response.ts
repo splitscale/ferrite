@@ -37,3 +37,5 @@ export type FeederRisk = { score: number; tier: RiskTier; peakGustKmh: number; o
 export type AssessedFeeder = Feeder & FeederRisk;
 
 export type GridLayer = "storm" | "feeders" | "substations";
+
+export type GridLink = "spans" | "facilities";

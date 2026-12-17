@@ -28,7 +28,7 @@ import {
 import { WorkspaceMap } from "@/components/shared/workspace";
 import { GRID_VIEW, GUST_BANDS, RISK_TIERS, SUBSTATIONS } from "@/lib/constants/grid-storm-response";
 import { isUrgent, type getGustZones } from "@/lib/helpers/grid-storm-response";
-import type { AssessedFeeder, CriticalFacility, GridLayer } from "@/lib/types/grid-storm-response";
+import type { AssessedFeeder, CriticalFacility, GridLayer, GridLink } from "@/lib/types/grid-storm-response";
 
 const FACILITY_ICONS: Readonly<Record<CriticalFacility["kind"], LucideIcon>> = {
   Hospital,
@@ -56,12 +56,13 @@ export type StormMapProps = {
   clearedSpanIds: ReadonlySet<string>;
   gustZones: ReturnType<typeof getGustZones>;
   layers: ReadonlySet<GridLayer>;
+  links: ReadonlySet<GridLink>;
   onToggleFeeder: (id: string) => void;
   onSelectInside: (ring: readonly MapCoordinates[]) => void;
   onClear: () => void;
 };
 
-export function StormMap({ feeders, selected, clearedSpanIds, gustZones, layers, onToggleFeeder, onSelectInside, onClear }: StormMapProps) {
+export function StormMap({ feeders, selected, clearedSpanIds, gustZones, layers, links, onToggleFeeder, onSelectInside, onClear }: StormMapProps) {
   const [isDrawing, setIsDrawing] = useState(false);
   const severe = gustZones.find(({ id }) => id === SEVERE_BAND);
   const finishDrawing = (ring: MapCoordinates[]) => {
@@ -98,7 +99,7 @@ export function StormMap({ feeders, selected, clearedSpanIds, gustZones, layers,
             ))
           : null}
         {selected.flatMap(({ spans }) =>
-          spans.map((span) => {
+          (links.has("spans") ? spans : []).map((span) => {
             const isCleared = clearedSpanIds.has(span.id);
             return (
               <MapMarker key={span.id} longitude={span.longitude} latitude={span.latitude}>
@@ -120,7 +121,7 @@ export function StormMap({ feeders, selected, clearedSpanIds, gustZones, layers,
           }),
         )}
         {selected.flatMap(({ facilities }) =>
-          facilities.map(({ name, kind, longitude, latitude }) => {
+          (links.has("facilities") ? facilities : []).map(({ name, kind, longitude, latitude }) => {
             const Icon = FACILITY_ICONS[kind];
             return (
               <MapMarker key={name} longitude={longitude} latitude={latitude} offset={[14, -14]}>

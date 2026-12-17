@@ -6,6 +6,7 @@ import { MapLegend, MapLegendItem, MapTimeline, useMapPlayback } from "@splitsca
 import { IncidentMap } from "@/components/emergency-response/incident-map";
 import { IncidentPanel } from "@/components/emergency-response/incident-panel";
 import { LayerPanel } from "@/components/shared/layer-panel";
+import { ObjectList } from "@/components/shared/object-list";
 import { ObjectRow } from "@/components/shared/object-row";
 import { Stat } from "@/components/shared/stat";
 import { StatusDot } from "@/components/shared/status-dot";
@@ -98,7 +99,8 @@ export function EmergencyResponse() {
             { id: "resources", label: "Resources", count: resources.length },
           ]}
         >
-          <WorkspaceSection title="Zones" className="px-1">
+          <WorkspaceSection title="Zones">
+            <ObjectList>
             {zones.map(({ id, name, level, impactHour, isBurning }) => (
               <ObjectRow
                 key={id}
@@ -110,6 +112,7 @@ export function EmergencyResponse() {
                 onClick={() => setSelectedId(id)}
               />
             ))}
+            </ObjectList>
           </WorkspaceSection>
         </LayerPanel>
         {selected ? (

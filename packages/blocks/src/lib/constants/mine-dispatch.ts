@@ -17,7 +17,7 @@ export const SHIFT_MINUTES = { start: 0, end: 60, step: 0.5 };
 
 export const SHIFT_CLOCK_START = { hour: 13, minute: 10 };
 
-export const CRUSHER = { name: "Primary crusher", capacityTonnesPerHour: 5200, longitude: at(1.8, 0.9)[0], latitude: at(1.8, 0.9)[1] };
+export const CRUSHER = { name: "Primary crusher", capacityTonnesPerHour: 7800, longitude: at(1.8, 0.9)[0], latitude: at(1.8, 0.9)[1] };
 
 export const PIT_BENCHES = [1, 0.8, 0.6, 0.4].map((scale, index) => ({
   id: `bench-${index + 1}`,

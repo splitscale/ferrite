@@ -4,6 +4,7 @@ import { RadioTower } from "lucide-react";
 import { useMemo, useState } from "react";
 import { MapLegend, MapLegendItem } from "@splitscale/ferrite-map";
 import { LayerPanel } from "@/components/shared/layer-panel";
+import { ObjectList } from "@/components/shared/object-list";
 import { ObjectRow } from "@/components/shared/object-row";
 import { Stat } from "@/components/shared/stat";
 import { StatusDot } from "@/components/shared/status-dot";
@@ -92,7 +93,7 @@ export function TelecomDispatch() {
             { id: "technicians", label: "Technicians", count: technicians.length },
             {
               id: "isochrones",
-              label: "Drive time to the job",
+              label: "Drive time, by street grid",
               legend: (
                 <MapLegend>
                   {ISOCHRONE_BANDS.map(({ minutes, label, intent }) => (
@@ -105,7 +106,8 @@ export function TelecomDispatch() {
             },
           ]}
         >
-          <WorkspaceSection title="Alarms" className="px-1">
+          <WorkspaceSection title="Alarms">
+            <ObjectList>
             {DISPATCH_JOBS.map((item) => (
               <ObjectRow
                 key={item.id}
@@ -117,6 +119,7 @@ export function TelecomDispatch() {
                 onClick={() => selectJob(item.id)}
               />
             ))}
+            </ObjectList>
           </WorkspaceSection>
         </LayerPanel>
         {job ? (

@@ -18,6 +18,8 @@ import type { AssessedShipment, Recovery, RecoveryId, RouteName, Shipment, Vesse
 
 const KM_PER_NM = 1.852;
 const HOURS_PER_DAY = 24;
+const LONG_WAIT_DAYS = 5;
+const SHORT_WAIT_DAYS = 2;
 
 function getPathNm(path: readonly MapCoordinates[]): number {
   return getLengthKm(path) / KM_PER_NM;
@@ -167,4 +169,9 @@ export function formatDay(day: number): string {
 
 export function formatDollars(amount: number): string {
   return `$${Math.round(amount).toLocaleString("en-US")}`;
+}
+
+export function getWaitIntent(waitDays: number): "danger" | "warning" | "success" {
+  if (waitDays > LONG_WAIT_DAYS) return "danger";
+  return waitDays >= SHORT_WAIT_DAYS ? "warning" : "success";
 }

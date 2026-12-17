@@ -4,6 +4,7 @@ import { Badge } from "@splitscale/ferrite";
 import { MapProperty, MapPropertyList } from "@splitscale/ferrite-map";
 import { ActionForm } from "@/components/shared/action-form";
 import { ActivityLog } from "@/components/shared/activity-log";
+import { ObjectList } from "@/components/shared/object-list";
 import { ObjectRow } from "@/components/shared/object-row";
 import { WorkspaceNote, WorkspacePanel, WorkspaceSection } from "@/components/shared/workspace";
 import { SHIPPING_ROUTES } from "@/lib/constants/maritime-disruption";
@@ -56,11 +57,11 @@ export function RecoveryPanel({ shipment, shipments, optionId, entries, onOption
         {aboard.length > 0 ? (
           <div>
             <p className="text-body-sm text-fg-muted">Also on {vessel.name}</p>
-            <div className="-mx-2">
+            <ObjectList>
               {aboard.map(({ id, part, current: plan }) => (
                 <ObjectRow key={id} title={part} detail={id} trailing={plan.gapDays > 0 ? `${plan.gapDays.toFixed(1)} d short` : "On time"} onClick={() => onSelect(id)} />
               ))}
-            </div>
+            </ObjectList>
           </div>
         ) : null}
       </WorkspaceSection>
@@ -76,7 +77,7 @@ export function RecoveryPanel({ shipment, shipments, optionId, entries, onOption
             checks={getRecoveryChecks(option)}
             onSubmit={() => onSubmit({ shipment, recovery: option })}
           >
-            <div className="-mx-2 flex flex-col gap-px">
+            <ObjectList>
               {recoveries.map(({ id, label, arrivalDay, gapDays, totalCost, blocker }) => (
                 <ObjectRow
                   key={id}
@@ -87,7 +88,7 @@ export function RecoveryPanel({ shipment, shipments, optionId, entries, onOption
                   onClick={() => onOptionChange(id)}
                 />
               ))}
-            </div>
+            </ObjectList>
             {option.id === "reroute" && aboard.length > 0 ? (
               <WorkspaceNote>This moves the whole ship, including {aboard.map(({ id }) => id).join(", ")}.</WorkspaceNote>
             ) : null}

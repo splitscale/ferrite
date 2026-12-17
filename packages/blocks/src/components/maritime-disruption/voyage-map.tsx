@@ -17,6 +17,7 @@ import {
   MapTracks,
   MapZones,
   MarkerContent,
+  MarkerDot,
   MarkerTooltip,
   rampBy,
   type MapCoordinates,
@@ -24,8 +25,8 @@ import {
   type MapRampStop,
 } from "@splitscale/ferrite-map";
 import { WorkspaceMap } from "@/components/shared/workspace";
-import { SPEED_RAMP, VESSELS } from "@/lib/constants/maritime-disruption";
-import { ZONE_SHAPES, getArrivalDay, getRemainingPath, getVesselState, getVoyage } from "@/lib/helpers/maritime-disruption";
+import { CONGESTION_ZONES, SPEED_RAMP, VESSELS } from "@/lib/constants/maritime-disruption";
+import { ZONE_SHAPES, getArrivalDay, getRemainingPath, getVesselState, getVoyage, getWaitIntent } from "@/lib/helpers/maritime-disruption";
 import type { AssessedShipment, MaritimeLayer, RouteName } from "@/lib/types/maritime-disruption";
 
 const VOYAGE_VIEW = { center: [48, 14] as MapCoordinates, zoom: 1.75 };
@@ -64,6 +65,18 @@ export function VoyageMap({ day, routes, layers, selected, showCape, onSelectVes
         <MapLines id="planned" data={planned} paint={PLANNED_PAINT} interactive={false} />
         {showCape ? <MapLines id="cape" data={cape} paint={CAPE_PAINT} interactive={false} /> : null}
         {layers.has("tracks") ? <MapTracks data={voyages} ramp={SPEED_RAMP} until={day} focusId={focus.id} showVertices={false} /> : null}
+        {layers.has("congestion")
+          ? CONGESTION_ZONES.map(({ id, name, center, waitDays, vesselsWaiting }) => (
+              <MapMarker key={id} longitude={center[0]} latitude={center[1]}>
+                <MarkerContent className="cursor-default">
+                  <MarkerDot intent={getWaitIntent(waitDays)} />
+                </MarkerContent>
+                <MarkerTooltip>
+                  {name}, {waitDays} days wait, {vesselsWaiting} vessels waiting
+                </MarkerTooltip>
+              </MapMarker>
+            ))
+          : null}
         {layers.has("vessels")
           ? VESSELS.map((vessel) => {
               const { longitude, latitude, status } = getVesselState({ vessel, route: routes[vessel.id] ?? "suez", day });

@@ -2,9 +2,10 @@
 
 import { Store as StoreIcon } from "lucide-react";
 import { useMemo, useState } from "react";
-import { MapLegendRamp, MapLegendTitle } from "@splitscale/ferrite-map";
+import { MapLegendRamp } from "@splitscale/ferrite-map";
 import { SelectField } from "@/components/shared/form-fields";
 import { LayerPanel } from "@/components/shared/layer-panel";
+import { ObjectList } from "@/components/shared/object-list";
 import { ObjectRow } from "@/components/shared/object-row";
 import { Stat } from "@/components/shared/stat";
 import { StatusDot } from "@/components/shared/status-dot";
@@ -33,7 +34,7 @@ export function SiteSelection() {
     [cells, rents],
   );
   const selected = forecasts.find(({ candidate }) => candidate.id === selectedId) ?? forecasts[0];
-  const { label, low, high } = CELL_MEASURES[measure];
+  const { low, high } = CELL_MEASURES[measure];
   if (!selected) return null;
   const { candidate } = selected;
 
@@ -64,7 +65,6 @@ export function SiteSelection() {
               legend: (
                 <div className="flex flex-col gap-1.5">
                   <SelectField label="Color by" value={measure} options={MEASURE_OPTIONS} onValueChange={setMeasure} />
-                  <MapLegendTitle>{label}</MapLegendTitle>
                   <MapLegendRamp colors={DEMAND_RAMP} low={low} high={high} />
                 </div>
               ),
@@ -74,7 +74,8 @@ export function SiteSelection() {
             { id: "candidates", label: "Candidate sites", count: CANDIDATES.length },
           ]}
         >
-          <WorkspaceSection title="Candidates" className="px-1">
+          <WorkspaceSection title="Candidates">
+            <ObjectList>
             {forecasts.map((forecast) => {
               const { id, name, rentPerSqFt } = forecast.candidate;
               const isApproved = approvedIds.has(id);
@@ -91,6 +92,7 @@ export function SiteSelection() {
                 />
               );
             })}
+            </ObjectList>
           </WorkspaceSection>
         </LayerPanel>
         <TradeAreaMap forecast={selected} forecasts={forecasts} storeSales={storeSales} measure={measure} layers={layers.values} onSelect={setSelectedId} />

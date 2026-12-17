@@ -1,7 +1,7 @@
 import type { MapCoordinates } from "@splitscale/ferrite-map";
 import type { FeederDefinition, Substation } from "@/lib/types/grid-storm-response";
 
-export const GRID_VIEW = { center: [-82.2, 28.02] as MapCoordinates, zoom: 10 };
+export const GRID_VIEW = { center: [-82.33, 28.04] as MapCoordinates, zoom: 9.55 };
 
 export const STORM_HOURS = { start: 0, end: 24, step: 0.5 };
 
@@ -26,9 +26,9 @@ export const GUST_BANDS = [
 export const STOP_WORK_GUST_KMH = 64;
 
 export const RISK_TIERS = {
-  high: { label: "High", minScore: 65, intent: "danger", color: "var(--frte-intent-danger)" },
-  elevated: { label: "Elevated", minScore: 45, intent: "warning", color: "var(--frte-intent-warning)" },
-  normal: { label: "Normal", minScore: 0, intent: "success", color: "var(--frte-intent-success)" },
+  high: { label: "High", range: "65 and up", minScore: 65, intent: "danger", color: "var(--frte-intent-danger)" },
+  elevated: { label: "Elevated", range: "45 to 64", minScore: 45, intent: "warning", color: "var(--frte-intent-warning)" },
+  normal: { label: "Normal", range: "under 45", minScore: 0, intent: "success", color: "var(--frte-intent-success)" },
 } as const;
 
 export const RISK_WEIGHTS = { gust: 0.4, clearance: 0.45, trimAge: 0.15 };
