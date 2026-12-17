@@ -114,7 +114,7 @@ export function getRecoveries({ shipment, vessel, route }: { shipment: Shipment;
       id: "keep",
       label: `Keep ${SHIPPING_ROUTES[route].label}`,
       arrivalDay: getArrivalDay({ vessel, route }) + INLAND_DAYS,
-      recoveryCost: 0,
+      recoveryCost: route === "cape" ? containers * REROUTE_COST_PER_CONTAINER : 0,
       blocker: null,
     }),
     price({

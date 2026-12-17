@@ -70,9 +70,12 @@ export function DispatchPanel({ selected, hour, links, entries, onToggleLink, on
             onSubmit={() => onDispatch({ spanIds: urgentSpans.map(({ id }) => id), crews })}
           >
             <NumberInput label="Crews" value={crews} min={1} max={CREWS_REQUESTABLE} onValueChange={setCrews} />
-            <WorkspaceNote>
-              Leaves {formatClock(hour)}. About {workHours} hours at {HOURS_PER_SPAN} hours a span, with {CREWS_AVAILABLE} crews on call.
-            </WorkspaceNote>
+            {urgentSpans.length > 0 ? (
+              <WorkspaceNote>
+                Leaves {formatClock(hour)}. Travel and trimming take {workHours} hours, at {HOURS_PER_SPAN} hours a span. {CREWS_AVAILABLE} crews are on
+                call.
+              </WorkspaceNote>
+            ) : null}
           </ActionForm>
         </WorkspaceSection>
       ) : null}

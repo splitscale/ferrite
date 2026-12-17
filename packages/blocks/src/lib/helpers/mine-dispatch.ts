@@ -105,6 +105,12 @@ function getStandOffShare(minute: number): number {
   return Math.min(1, (minute - clearFromMinute) / driveMinutes, (allClearMinute + driveMinutes - minute) / driveMinutes);
 }
 
+function getWorkedMinutes(minute: number): number {
+  const { clearFromMinute, allClearMinute, driveMinutes } = BLAST;
+  const pausedMinutes = allClearMinute + driveMinutes - clearFromMinute;
+  return Math.min(minute, Math.max(clearFromMinute, minute - pausedMinutes));
+}
+
 export function getTruckPositions({
   trucks,
   minute,
@@ -117,10 +123,12 @@ export function getTruckPositions({
   return SHOVELS.flatMap((shovel) => {
     const assigned = trucks.filter(({ shovelId }) => shovelId === shovel.id);
     const performance = getPerformance({ shovel, trucks: assigned.length });
-    const share = stoodOff && doesRoadCrossBlast(shovel) ? getStandOffShare(minute) : 0;
+    const isPaused = stoodOff && doesRoadCrossBlast(shovel);
+    const share = isPaused ? getStandOffShare(minute) : 0;
+    const workedMinutes = isPaused ? getWorkedMinutes(minute) : minute;
     return assigned.map((truck, index) => {
       const offset = (index * performance.cycleMinutes) / assigned.length;
-      const cycle = getCyclePosition({ performance, elapsed: (share > 0 ? BLAST.clearFromMinute : minute) + offset });
+      const cycle = getCyclePosition({ performance, elapsed: workedMinutes + offset });
       const standOffRatio = BLAST.standOffRatio + (index * QUEUE_SPACING_KM) / performance.haulKm;
       const ratio = cycle.ratio + (standOffRatio - cycle.ratio) * share;
       const state = share > 0 ? "Standing off" : cycle.state;
@@ -154,7 +162,7 @@ export function getBlastChecks({ inside, stoodOff, minute }: { inside: readonly 
   return [
     { label: stoodOff ? "Stand-off order sent to every cab" : "Stand-off order not sent", isMet: stoodOff },
     {
-      label: inside.length === 0 ? "No truck in the zone at fire time" : `${inside.length} trucks in the zone at fire time: ${inside.map(({ id }) => id).join(", ")}`,
+      label: inside.length === 0 ? "No truck in the zone at fire time" : `In the zone at fire time: ${inside.map(({ id }) => id).join(", ")}`,
       isMet: inside.length === 0,
     },
     { label: `Armed before ${formatShiftTime(BLAST.fireMinute)}`, isMet: minute < BLAST.fireMinute },

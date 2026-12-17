@@ -47,7 +47,8 @@ const GUST_COLOR = colorBy({
   colors: { severe: "var(--frte-intent-danger)" },
   fallback: "var(--frte-intent-warning)",
 });
-const CARD_LIMIT = 4;
+const CARD_LIMIT = 2;
+const CARD_OFFSETS: [number, number][] = [[0, -28], [0, 28]];
 const SEVERE_BAND = GUST_BANDS[1].id;
 
 export type StormMapProps = {
@@ -137,10 +138,10 @@ export function StormMap({ feeders, selected, clearedSpanIds, gustZones, layers,
             );
           }),
         )}
-        {selected.slice(0, CARD_LIMIT).map(({ id, tier, score, customers, peakGustKmh, coordinates }) => {
+        {selected.slice(0, CARD_LIMIT).map(({ id, tier, score, customers, peakGustKmh, coordinates }, index) => {
           const [longitude, latitude] = coordinates.at(-1) ?? GRID_VIEW.center;
           return (
-            <MapObjectCard key={id} longitude={longitude} latitude={latitude} offset={[0, -28]}>
+            <MapObjectCard key={id} longitude={longitude} latitude={latitude} offset={CARD_OFFSETS[index]}>
               <MapObjectCardHeader count={score}>{id}</MapObjectCardHeader>
               <MapObjectCardContent>
                 <MapPropertyList>

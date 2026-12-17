@@ -70,9 +70,9 @@ export const FACILITIES: Facility[] = [
 ];
 
 export const SHELTERS: Shelter[] = [
-  { id: "S1", name: "Santa Rosa Fairground", capacity: 900, occupancy: 310, acceptsPets: true, hasGenerator: true, waterLiters: 2600, longitude: -122.7015, latitude: 38.4287 },
+  { id: "S1", name: "Santa Rosa Fairground", capacity: 1200, occupancy: 310, acceptsPets: true, hasGenerator: true, waterLiters: 2600, longitude: -122.7015, latitude: 38.4287 },
   { id: "S2", name: "Sonoma High Gym", capacity: 350, occupancy: 120, acceptsPets: false, hasGenerator: true, waterLiters: 1900, longitude: -122.4655, latitude: 38.2871 },
-  { id: "S3", name: "Petaluma Community Hall", capacity: 420, occupancy: 0, acceptsPets: true, hasGenerator: false, waterLiters: 600, longitude: -122.6301, latitude: 38.2489 },
+  { id: "S3", name: "Petaluma Community Hall", capacity: 900, occupancy: 0, acceptsPets: true, hasGenerator: false, waterLiters: 600, longitude: -122.6301, latitude: 38.2489 },
 ];
 
 export const WAREHOUSES: Warehouse[] = [
@@ -87,5 +87,7 @@ export const RESOURCES: Resource[] = [
   { id: "A-41", name: "Ambulance 41", kind: "Ambulance", status: "Available", longitude: -122.6712, latitude: 38.4401 },
   { id: "A-44", name: "Ambulance 44", kind: "Ambulance", status: "Available", longitude: -122.5899, latitude: 38.4255 },
   { id: "A-47", name: "Ambulance 47", kind: "Ambulance", status: "Out of service", longitude: -122.4601, latitude: 38.2955 },
+  { id: "A-55", name: "Ambulance 55", kind: "Ambulance", status: "Available", longitude: -122.7198, latitude: 38.4512 },
+  { id: "A-58", name: "Ambulance 58", kind: "Ambulance", status: "Available", longitude: -122.6402, latitude: 38.2455 },
   { id: "A-52", name: "Ambulance 52", kind: "Ambulance", status: "Available", longitude: -122.6488, latitude: 38.3402 },
 ];
