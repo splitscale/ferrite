@@ -1,8 +1,6 @@
 'use client';
 
-import { Alert, AlertDescription, AlertTitle } from '@splitscale/ferrite';
-
-const INTENTS = ['none', 'primary', 'success', 'warning', 'danger'] as const;
+import { Alert, AlertDescription, AlertTitle, INTENTS } from '@splitscale/ferrite';
 
 export function AlertIntents() {
   return (

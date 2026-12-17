@@ -1,8 +1,11 @@
 import type { Edge, Node } from "@xyflow/react";
+import type { FLOW_DIRECTIONS, FLOW_LINES, FLOW_PATHS } from "@/lib/constants/flow";
 
 export type FlowSide = "top" | "right" | "bottom" | "left";
 
-export type FlowPath = "curve" | "straight" | "step" | "smooth";
+export type FlowPath = (typeof FLOW_PATHS)[number];
+
+export type FlowLine = (typeof FLOW_LINES)[number];
 
 export type FlowStatus = "idle" | "running" | "success" | "warning" | "error";
 
@@ -11,4 +14,4 @@ export type FlowMenuTarget<NodeType extends Node = Node, EdgeType extends Edge =
   | { readonly kind: "edge"; readonly edge: EdgeType }
   | { readonly kind: "pane" };
 
-export type FlowDirection = "none" | "forward" | "backward" | "both";
+export type FlowDirection = (typeof FLOW_DIRECTIONS)[number];

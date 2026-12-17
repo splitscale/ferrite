@@ -1,8 +1,6 @@
 'use client';
 
-import { Spinner } from '@splitscale/ferrite';
-
-const INTENTS = ['none', 'primary', 'success', 'warning', 'danger'] as const;
+import { INTENTS, Spinner } from '@splitscale/ferrite';
 
 export function SpinnerIntents() {
   return (

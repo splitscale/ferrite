@@ -1,8 +1,6 @@
 'use client';
 
-import { Badge } from '@splitscale/ferrite';
-
-const INTENTS = ['none', 'primary', 'success', 'warning', 'danger'] as const;
+import { Badge, INTENTS } from '@splitscale/ferrite';
 
 export function BadgeIntents() {
   return (

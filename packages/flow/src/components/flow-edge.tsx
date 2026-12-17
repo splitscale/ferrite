@@ -3,10 +3,17 @@
 import { BaseEdge, EdgeLabelRenderer, type EdgeProps } from "@xyflow/react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { useId, type ComponentProps, type ReactNode } from "react";
-import { cn } from "@splitscale/ferrite";
-import { ARROW_PATH, ARROW_SIZE_PX, ARROW_TIP, ARROW_VIEW_BOX, DIRECTION_MARKERS } from "@/lib/constants/flow";
+import { cn, type Intent } from "@splitscale/ferrite";
+import {
+  ARROW_PATH,
+  ARROW_SIZE_PX,
+  ARROW_TIP,
+  ARROW_VIEW_BOX,
+  DIRECTION_MARKERS,
+  FLOW_EDGE_DEFAULTS,
+} from "@/lib/constants/flow";
 import { getEdgeGeometry, getEndLabelPoint, getMarkerId } from "@/lib/helpers/flow-edge";
-import type { FlowDirection, FlowPath } from "@/lib/types/flow";
+import type { FlowDirection, FlowLine, FlowPath } from "@/lib/types/flow";
 
 export const flowEdgeVariants = cva("", {
   variants: {
@@ -14,16 +21,16 @@ export const flowEdgeVariants = cva("", {
       solid: "",
       dashed: "[stroke-dasharray:6_4]",
       dotted: "[stroke-dasharray:1_4] [stroke-linecap:round]",
-    },
+    } satisfies Record<FlowLine, string>,
     intent: {
       none: "",
       primary: "[--xy-edge-stroke:var(--frte-intent-primary)]",
       success: "[--xy-edge-stroke:var(--frte-intent-success)]",
       warning: "[--xy-edge-stroke:var(--frte-intent-warning)]",
       danger: "[--xy-edge-stroke:var(--frte-intent-danger)]",
-    },
+    } satisfies Record<Intent, string>,
   },
-  defaultVariants: { line: "solid", intent: "none" },
+  defaultVariants: { line: FLOW_EDGE_DEFAULTS.line, intent: FLOW_EDGE_DEFAULTS.intent },
 });
 
 export type FlowEdgeProps = EdgeProps &
@@ -71,8 +78,8 @@ function FlowEdgeEndLabel({ x, y, children }: { x: number; y: number; children: 
 }
 
 export function FlowEdge({
-  path = "curve",
-  direction = "none",
+  path = FLOW_EDGE_DEFAULTS.path,
+  direction = FLOW_EDGE_DEFAULTS.direction,
   line,
   intent,
   className,
