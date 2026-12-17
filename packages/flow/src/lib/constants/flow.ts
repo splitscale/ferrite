@@ -35,6 +35,12 @@ export const POSITION_DIRECTION: Readonly<Record<Position, readonly [number, num
 
 export const FLOW_DRAG_TYPE = "application/x-ferrite-flow";
 
+export const FLOW_PATHS = ["curve", "straight", "step", "smooth"] as const;
+export const FLOW_LINES = ["solid", "dashed", "dotted"] as const;
+export const FLOW_DIRECTIONS = ["none", "forward", "backward", "both"] as const;
+
+export const FLOW_EDGE_DEFAULTS = { path: "curve", line: "solid", direction: "none", intent: "none" } as const;
+
 export const ARROW_SIZE_PX = 8;
 export const ARROW_VIEW_BOX = "0 0 10 10";
 export const ARROW_PATH = "M 0 0 L 10 5 L 0 10 z";

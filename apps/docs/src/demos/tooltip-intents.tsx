@@ -2,13 +2,12 @@
 
 import {
   Button,
+  INTENTS,
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from '@splitscale/ferrite';
-
-const INTENTS = ['none', 'primary', 'success', 'warning', 'danger'] as const;
 
 export function TooltipIntents() {
   return (

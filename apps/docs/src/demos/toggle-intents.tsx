@@ -1,8 +1,6 @@
 'use client';
 
-import { Toggle } from '@splitscale/ferrite';
-
-const INTENTS = ['none', 'primary', 'success', 'warning', 'danger'] as const;
+import { INTENTS, Toggle } from '@splitscale/ferrite';
 
 export function ToggleIntents() {
   return (

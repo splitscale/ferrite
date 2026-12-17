@@ -1,10 +1,17 @@
 'use client';
 
-import { FlowEdge, FlowEdgeLabel, FlowHandle, FlowNode, FlowNodeContent, type FlowEdgeStyle } from '@splitscale/ferrite-flow';
+import {
+  FLOW_DIRECTIONS,
+  FlowEdge,
+  FlowEdgeLabel,
+  FlowHandle,
+  FlowNode,
+  FlowNodeContent,
+  type FlowEdgeStyle,
+} from '@splitscale/ferrite-flow';
 import type { Edge, EdgeProps, Node, NodeProps } from '@xyflow/react';
 import { FlowDemo } from '@/components/flow-demo';
 
-const DIRECTIONS = ['none', 'forward', 'backward', 'both'] as const;
 const ROW_GAP = 56;
 const TARGET_X = 360;
 
@@ -28,11 +35,11 @@ function DirectionEdge({ data, ...props }: EdgeProps<Edge<FlowEdgeStyle>>) {
 
 const NODE_TYPES = { end: EndNode };
 const EDGE_TYPES = { direction: DirectionEdge };
-const NODES: Node<{ label: string }>[] = DIRECTIONS.flatMap((direction, row) => [
+const NODES: Node<{ label: string }>[] = FLOW_DIRECTIONS.flatMap((direction, row) => [
   { id: `${direction}-a`, type: 'end', position: { x: 0, y: row * ROW_GAP }, data: { label: 'Source' } },
   { id: `${direction}-b`, type: 'end', position: { x: TARGET_X, y: row * ROW_GAP }, data: { label: 'Target' } },
 ]);
-const EDGES: Edge<FlowEdgeStyle>[] = DIRECTIONS.map((direction) => ({
+const EDGES: Edge<FlowEdgeStyle>[] = FLOW_DIRECTIONS.map((direction) => ({
   id: direction,
   type: 'direction',
   source: `${direction}-a`,

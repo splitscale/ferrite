@@ -1,8 +1,7 @@
 'use client';
 
-import { Button } from '@splitscale/ferrite';
+import { Button, INTENTS } from '@splitscale/ferrite';
 
-const INTENTS = ['none', 'primary', 'success', 'warning', 'danger'] as const;
 const VARIANTS = ['default', 'outline', 'ghost'] as const;
 
 export function ThemingShading() {

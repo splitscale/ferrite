@@ -1,8 +1,6 @@
 'use client';
 
-import { Button } from '@splitscale/ferrite';
-
-const INTENTS = ['none', 'primary', 'success', 'warning', 'danger'] as const;
+import { Button, INTENTS } from '@splitscale/ferrite';
 
 export function ButtonIntents() {
   return (

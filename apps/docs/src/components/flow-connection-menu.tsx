@@ -12,27 +12,28 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
 } from '@splitscale/ferrite';
-import type { FlowMenuTarget } from '@splitscale/ferrite-flow';
+import { FLOW_EDGE_DEFAULTS, type FlowMenuTarget } from '@splitscale/ferrite-flow';
 import { getConnectedEdges, useEdges, useReactFlow } from '@xyflow/react';
 import { Maximize, Trash2, Unlink } from 'lucide-react';
-import { EDGE_MODIFIERS, EDGE_STYLE_DEFAULTS, FIT_VIEW_DURATION_MS, MODIFIABLE_EDGE_TYPE } from '@/lib/constants/flow-demo';
+import { EDGE_MODIFIERS, FIT_VIEW_DURATION_MS, MODIFIABLE_EDGE_TYPE } from '@/lib/constants/flow-demo';
+import { toLabel } from '@/lib/helpers/label';
 
 function FlowEdgeModifiers({ id }: { id: string }) {
   const { updateEdge, updateEdgeData } = useReactFlow();
   const edge = useEdges().find((item) => item.id === id);
   if (!edge || (edge.type ?? MODIFIABLE_EDGE_TYPE) !== MODIFIABLE_EDGE_TYPE) return null;
-  const style = { ...EDGE_STYLE_DEFAULTS, ...edge.data };
+  const style = { ...FLOW_EDGE_DEFAULTS, ...edge.data };
 
   return (
     <>
-      {EDGE_MODIFIERS.map(({ key, label, options }) => (
+      {EDGE_MODIFIERS.map(({ key, label, values }) => (
         <ContextMenuSub key={key}>
           <ContextMenuSubTrigger>{label}</ContextMenuSubTrigger>
           <ContextMenuSubContent>
             <ContextMenuRadioGroup value={style[key]} onValueChange={(value) => updateEdgeData(id, { [key]: value })}>
-              {options.map((option) => (
-                <ContextMenuRadioItem key={option.value} value={option.value}>
-                  {option.label}
+              {values.map((value) => (
+                <ContextMenuRadioItem key={value} value={value}>
+                  {toLabel(value)}
                 </ContextMenuRadioItem>
               ))}
             </ContextMenuRadioGroup>
