@@ -9,7 +9,7 @@ import { FlowConnections } from '@/demos/flow-connections';
   <FlowConnections />
 </ComponentPreview>
 
-Drag from a handle to a handle to connect. Drag the end of a connection to another handle to move it, or drop it on the canvas to remove it. Hover a connection to see a ring at each end: the ring is the area you can grab. Select a node or connection and press Backspace to delete it. Right-click a node, a connection or the canvas for its actions. On a connection, the menu also changes its direction, line, path, color and animation. New connections point forward.
+Drag from a handle to a handle to connect. Drag the end of a connection to another handle to move it, or drop it on the canvas to remove it. Hover a connection to see a ring at each end: the ring is the area you can grab. A loose end always shows its ring. Select a node or connection and press Backspace to delete it. Right-click a node, a connection or the canvas for its actions. On a connection, the menu also changes its direction, line, path, color and animation. New connections point forward.
 
 ## Installation
 
@@ -72,7 +72,7 @@ function Editor() {
 
 `useFlowConnections` adds two things to `useFlowEdges`. It needs `ReactFlowProvider`.
 
-- **Parking.** A connection dropped on the canvas or on a handle that cannot take it stays where you dropped it, and looks the same as before. Drag its loose end to a handle to connect it, or to another place to park it again. Press on an input that has a connection to pick that connection up. An output starts a new connection. The line you hold looks like the connection, and the connection stays in place, dimmed, until you let go. Picking up a parked line shows no trace of where it was. Undo puts it back.
+- **Parking.** A connection dropped on the canvas or on a handle that cannot take it stays where you dropped it. The line looks the same as before, and a ring marks its loose end. Drag its loose end to a handle to connect it, or to another place to park it again. Press on an input that has a connection to pick that connection up. An output starts a new connection. The line you hold looks like the connection, and the connection stays in place, dimmed, until you let go. Picking up a parked line shows no trace of where it was. Undo puts it back.
 - **Undo.** Ctrl+Z or Cmd+Z undoes connecting, reconnecting, parking and deleting. Shift+Ctrl+Z or Ctrl+Y redoes. The keys apply to the canvas you last clicked.
 
 A parked end is a small node of type `flow-anchor`. Add `FLOW_ANCHOR_NODE_TYPES` to your node types.

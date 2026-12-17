@@ -13,5 +13,8 @@ export const CANVAS_THEME_CLASS =
 export const EDGE_GRAB_CLASS =
   "[&_[class*=edgeupdater]]:!cursor-grab [&_[class*=edgeupdater]]:[stroke-width:1] [&_[aria-roledescription=edge]:hover_[class*=edgeupdater]]:[stroke:var(--xy-edge-stroke)] [&_[aria-roledescription=edge].selected_[class*=edgeupdater]]:[stroke:var(--xy-edge-stroke-selected)] [&_[class*=edgeupdater]:hover]:![stroke:var(--xy-edge-stroke-selected)] [&_[class*=edgeupdater]:hover]:[fill:var(--frte-intent-primary-subtle)]";
 
+export const LOOSE_END_CLASS =
+  "[&_[aria-roledescription=edge]:not(.selected):has([data-loose~=source])_[class*=edgeupdater-source]]:[stroke:var(--xy-edge-stroke)] [&_[aria-roledescription=edge]:not(.selected):has([data-loose~=target])_[class*=edgeupdater-target]]:[stroke:var(--xy-edge-stroke)]";
+
 export const MINIMAP_THEME_CLASS =
   "[--xy-minimap-background-color:var(--frte-surface-raised)] [--xy-minimap-mask-background-color:color-mix(in_oklab,var(--frte-surface)_70%,transparent)] [--xy-minimap-mask-stroke-color:var(--frte-intent-primary)] [--xy-minimap-mask-stroke-width:1] [--xy-minimap-node-background-color:var(--frte-border-strong)] [--xy-minimap-node-stroke-color:transparent]";

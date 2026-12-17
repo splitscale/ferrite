@@ -64,6 +64,11 @@ export function isParkedEdge(edge: Edge): boolean {
   return isAnchorId(edge.source) || isAnchorId(edge.target);
 }
 
+export function getLooseEnds({ source, target }: Pick<Edge, "source" | "target">): string | undefined {
+  const ends = [isAnchorId(source) && "source", isAnchorId(target) && "target"].filter(Boolean);
+  return ends.join(" ") || undefined;
+}
+
 export function isGhostEdgeId(id: string): boolean {
   return id.startsWith(GHOST_EDGE_PREFIX);
 }
