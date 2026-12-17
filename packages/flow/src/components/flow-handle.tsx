@@ -1,6 +1,6 @@
 "use client";
 
-import { Handle, type HandleProps, type HandleType } from "@xyflow/react";
+import { Handle, Position, type HandleProps, type HandleType } from "@xyflow/react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Plus, X } from "lucide-react";
 import type { ComponentProps } from "react";
@@ -169,6 +169,27 @@ function FlowHandleWithLimit({ maxConnections, isConnectable = true, ...props }:
 export function FlowHandle({ maxConnections, ...props }: FlowHandleProps) {
   if (maxConnections === undefined) return <FlowHandleBase {...props} />;
   return <FlowHandleWithLimit maxConnections={maxConnections} {...props} />;
+}
+
+export function FlowNodeHandles({ isConnectable = false }: Pick<HandleProps, "isConnectable">) {
+  return (
+    <>
+      <Handle
+        data-slot="flow-node-handle"
+        type="target"
+        position={Position.Top}
+        isConnectable={isConnectable}
+        className="pointer-events-none top-1/2 left-1/2 opacity-0"
+      />
+      <Handle
+        data-slot="flow-node-handle"
+        type="source"
+        position={Position.Bottom}
+        isConnectable={isConnectable}
+        className="pointer-events-none top-1/2 left-1/2 opacity-0"
+      />
+    </>
+  );
 }
 
 export function FlowHandleLabel({ className, ...props }: ComponentProps<"span">) {

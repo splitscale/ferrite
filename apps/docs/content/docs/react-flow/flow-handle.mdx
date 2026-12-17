@@ -116,3 +116,15 @@ import { Tooltip, TooltipTrigger } from '@/components/ui/tooltip';
 | `FlowHandleTooltipKind` | Input or Output, from `type` |
 | `FlowHandleTooltipType` | The data type, in monospace |
 | `FlowHandleTooltipDescription` | What the handle does |
+
+## Hidden handles
+
+`FlowNodeHandles` adds one invisible target and one invisible source. Edges can attach to the node without showing any handle. Pair it with `FlowFloatingEdge`.
+
+```tsx
+<FlowNode>
+  <FlowNodeHandles />
+</FlowNode>
+```
+
+Users cannot connect from these handles. Set `isConnectable` to allow it.
