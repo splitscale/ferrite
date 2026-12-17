@@ -203,7 +203,13 @@ export function FlowConnectionLine({
   fromHandle,
   edgeStyle = {},
 }: FlowConnectionLineProps) {
-  const { path = FLOW_EDGE_DEFAULTS.path, direction = FLOW_EDGE_DEFAULTS.direction, line, intent } = edgeStyle;
+  const {
+    path = FLOW_EDGE_DEFAULTS.path,
+    direction = FLOW_EDGE_DEFAULTS.direction,
+    animation = FLOW_EDGE_DEFAULTS.animation,
+    line,
+    intent,
+  } = edgeStyle;
   const markerId = getMarkerId(useId());
   const arrows = DIRECTION_MARKERS[direction];
   const geometry = getEdgeGeometry({
@@ -226,8 +232,14 @@ export function FlowConnectionLine({
         fill="none"
         markerStart={arrows.start ? `url(#${markerId})` : undefined}
         markerEnd={arrows.end ? `url(#${markerId})` : undefined}
-        className={cn("react-flow__edge-path", flowEdgeVariants({ line }))}
+        className={cn(
+          "react-flow__edge-path",
+          flowEdgeVariants({ line }),
+          animation !== "none" && "motion-safe:[stroke-opacity:0.35]",
+        )}
       />
+      {animation === "dash" ? <FlowEdgeDash path={geometry.path} /> : null}
+      {animation === "dot" ? <FlowEdgeDots path={geometry.path} /> : null}
     </g>
   );
 }

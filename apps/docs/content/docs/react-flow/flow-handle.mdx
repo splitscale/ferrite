@@ -120,7 +120,7 @@ import { Tooltip, TooltipTrigger } from '@/components/ui/tooltip';
 
 ## Hidden handles
 
-`FlowNodeHandles` adds one invisible target and one invisible source. Edges can attach to the node without showing any handle. Pair it with `FlowFloatingEdge`.
+`FlowNodeHandles` adds one invisible target and one invisible source. Edges can attach to the node without showing any handle. Pair it with `FlowFloatingEdge`. While you drag a connection, the whole node accepts the drop. Set `acceptsConnections={false}` for a read-only node.
 
 ```tsx
 <FlowNode>

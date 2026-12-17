@@ -1,6 +1,6 @@
 "use client";
 
-import { Handle, Position, type HandleProps, type HandleType } from "@xyflow/react";
+import { Handle, Position, useConnection, type HandleProps, type HandleType } from "@xyflow/react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Plus, X } from "lucide-react";
 import type { ComponentProps } from "react";
@@ -189,22 +189,25 @@ export function FlowHandle({ maxConnections, ...props }: FlowHandleProps) {
   return <FlowHandleWithLimit maxConnections={maxConnections} {...props} />;
 }
 
-export function FlowNodeHandles({ isConnectable = false }: Pick<HandleProps, "isConnectable">) {
+export function FlowNodeHandles({ acceptsConnections = true }: { acceptsConnections?: boolean }) {
+  const connecting = useConnection((connection) => connection.inProgress);
   return (
     <>
       <Handle
         data-slot="flow-node-handle"
+        data-connecting={connecting ? "" : undefined}
         type="target"
         position={Position.Top}
-        isConnectable={isConnectable}
-        className="pointer-events-none top-1/2 left-1/2 opacity-0"
+        isConnectableStart={false}
+        isConnectableEnd={acceptsConnections}
+        className="!inset-0 !size-full !min-h-0 !min-w-0 !translate-x-0 !translate-y-0 !rounded-none !border-0 !bg-transparent !pointer-events-none opacity-0 data-[connecting]:!pointer-events-auto"
       />
       <Handle
         data-slot="flow-node-handle"
         type="source"
         position={Position.Bottom}
-        isConnectable={isConnectable}
-        className="pointer-events-none top-1/2 left-1/2 opacity-0"
+        isConnectableEnd={false}
+        className="!pointer-events-none top-1/2 left-1/2 opacity-0"
       />
     </>
   );
