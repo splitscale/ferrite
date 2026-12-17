@@ -1,4 +1,4 @@
-import { registryUrl } from '@/lib/shared';
+import { registryNamespace, registryUrl } from '@/lib/shared';
 
 export const NPM_PACKAGES = {
   components: '@splitscale/ferrite',
@@ -20,4 +20,8 @@ export function packagesFor(pkg: InstallPackage): readonly string[] {
 
 export function registryItemUrl(item: string): string {
   return `${registryUrl}/${item}.json`;
+}
+
+export function registryItemName(item: string): string {
+  return `${registryNamespace}/${item}`;
 }
