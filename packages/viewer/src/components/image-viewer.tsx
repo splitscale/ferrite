@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ComponentProps } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentProps } from "react";
 import { Spinner, cn } from "@splitscale/ferrite";
 import { FileViewerFallback } from "@/components/file-viewer";
 import { ViewerFullscreenButton, ViewerRotateButton, ViewerToolbar, ViewerToolbarSeparator, ViewerZoomControls } from "@/components/viewer-toolbar";
@@ -18,7 +18,18 @@ export function ImageViewer({ alt, className, ...props }: ImageViewerProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [content, setContent] = useState<Size | null>(null);
   const [load, setLoad] = useState<LoadState>("loading");
+  const imageRef = useRef<HTMLImageElement>(null);
   const view = useZoomPan({ frameRef, content });
+  const readImage = useCallback((image: HTMLImageElement) => {
+    if (image.naturalWidth === 0) return setLoad("failed");
+    setContent({ width: image.naturalWidth, height: image.naturalHeight });
+    setLoad("ready");
+  }, []);
+
+  useEffect(() => {
+    const image = imageRef.current;
+    if (image?.complete) readImage(image);
+  }, [readImage, file.url]);
   const { scale, x, y, rotation } = view.state;
 
   if (load === "failed") return <FileViewerFallback title="This image could not be loaded" />;
@@ -56,13 +67,11 @@ export function ImageViewer({ alt, className, ...props }: ImageViewerProps) {
           </div>
         ) : null}
         <img
+          ref={imageRef}
           src={file.url}
           alt={alt ?? file.name}
           draggable={false}
-          onLoad={(event) => {
-            setContent({ width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight });
-            setLoad("ready");
-          }}
+          onLoad={(event) => readImage(event.currentTarget)}
           onError={() => setLoad("failed")}
           className={cn("absolute top-0 left-0 max-w-none origin-top-left", load !== "ready" && "invisible")}
           style={{
