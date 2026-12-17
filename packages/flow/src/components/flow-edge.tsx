@@ -1,6 +1,6 @@
 "use client";
 
-import { BaseEdge, EdgeLabelRenderer, type EdgeProps } from "@xyflow/react";
+import { BaseEdge, EdgeLabelRenderer, useInternalNode, type EdgeProps } from "@xyflow/react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn, type Intent } from "@splitscale/ferrite";
@@ -17,7 +17,7 @@ import {
   DOT_RADIUS_PX,
   FLOW_EDGE_DEFAULTS,
 } from "@/lib/constants/flow";
-import { getEdgeGeometry, getEndLabelPoint, getMarkerId } from "@/lib/helpers/flow-edge";
+import { getEdgeGeometry, getEndLabelPoint, getFloatingEdgePoints, getFloatingNode, getMarkerId } from "@/lib/helpers/flow-edge";
 import type { FlowAnimation, FlowDirection, FlowLine, FlowPath } from "@/lib/types/flow";
 
 export const flowEdgeVariants = cva("", {
@@ -174,6 +174,14 @@ export function FlowEdge({
       ) : null}
     </g>
   );
+}
+
+export function FlowFloatingEdge({ source, target, ...props }: FlowEdgeProps) {
+  const sourceNode = getFloatingNode(useInternalNode(source));
+  const targetNode = getFloatingNode(useInternalNode(target));
+  if (!sourceNode || !targetNode) return null;
+  const points = getFloatingEdgePoints({ source: sourceNode, target: targetNode });
+  return <FlowEdge {...props} source={source} target={target} {...points} />;
 }
 
 export function FlowEdgeLabel({ className, ...props }: ComponentProps<"div">) {

@@ -1,11 +1,8 @@
-import { getBezierPath, getSmoothStepPath, getStraightPath, type EdgeProps, type Position } from "@xyflow/react";
-import { END_LABEL_DISTANCE_PX, END_LABEL_SHIFT_PX, POSITION_DIRECTION } from "@/lib/constants/flow";
-import type { FlowPath } from "@/lib/types/flow";
+import { getBezierPath, getSmoothStepPath, getStraightPath, Position, type InternalNode } from "@xyflow/react";
+import { END_LABEL_DISTANCE_PX, END_LABEL_SHIFT_PX, HALF, POSITION_DIRECTION } from "@/lib/constants/flow";
+import type { FlowFloatingPoints, FlowPath } from "@/lib/types/flow";
 
-type EdgePoints = Pick<
-  EdgeProps,
-  "sourceX" | "sourceY" | "targetX" | "targetY" | "sourcePosition" | "targetPosition"
->;
+type EdgePoints = FlowFloatingPoints;
 
 interface EdgeGeometry {
   readonly path: string;
@@ -43,4 +40,52 @@ const MARKER_ID_UNSAFE = /[^a-zA-Z0-9-]/g;
 
 export function getMarkerId(base: string): string {
   return `flow-arrow-${base.replace(MARKER_ID_UNSAFE, "")}`;
+}
+
+interface FloatingNode {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+export function getFloatingNode(node: InternalNode | undefined): FloatingNode | null {
+  const { width, height } = node?.measured ?? {};
+  if (!node || !width || !height) return null;
+  return { ...node.internals.positionAbsolute, width, height };
+}
+
+interface FloatingEdgeNodes {
+  readonly source: FloatingNode;
+  readonly target: FloatingNode;
+}
+
+export function getFloatingEdgePoints({ source, target }: FloatingEdgeNodes): FlowFloatingPoints {
+  const sourceCenterX = source.x + source.width * HALF;
+  const sourceCenterY = source.y + source.height * HALF;
+  const targetCenterX = target.x + target.width * HALF;
+  const targetCenterY = target.y + target.height * HALF;
+  const dx = targetCenterX - sourceCenterX;
+  const dy = targetCenterY - sourceCenterY;
+  const vertical = Math.abs(dy) / Math.max(source.height, target.height) >= Math.abs(dx) / Math.max(source.width, target.width);
+  if (vertical) {
+    const down = dy >= 0;
+    return {
+      sourceX: sourceCenterX,
+      sourceY: down ? source.y + source.height : source.y,
+      targetX: targetCenterX,
+      targetY: down ? target.y : target.y + target.height,
+      sourcePosition: down ? Position.Bottom : Position.Top,
+      targetPosition: down ? Position.Top : Position.Bottom,
+    };
+  }
+  const right = dx >= 0;
+  return {
+    sourceX: right ? source.x + source.width : source.x,
+    sourceY: sourceCenterY,
+    targetX: right ? target.x : target.x + target.width,
+    targetY: targetCenterY,
+    sourcePosition: right ? Position.Right : Position.Left,
+    targetPosition: right ? Position.Left : Position.Right,
+  };
 }

@@ -7,6 +7,7 @@ import { FlowEdges } from '@/demos/flow-edge';
 import { FlowEdgeAnimation } from '@/demos/flow-edge-animation';
 import { FlowEdgeDirection } from '@/demos/flow-edge-direction';
 import { FlowEdgeEnds } from '@/demos/flow-edge-ends';
+import { FlowLineageFloating } from '@/demos/flow-lineage-floating';
 
 <ComponentPreview name="flow-edge" className="p-0">
   <FlowEdges />
@@ -85,3 +86,27 @@ Use `startLabel` and `endLabel` to show how many items are on each side of a lin
   <FlowEdgeLabel>has floors</FlowEdgeLabel>
 </FlowEdge>
 ```
+
+## Handle-free nodes
+
+Use `FlowFloatingEdge` for lineage and relationship graphs. The nodes show no handles. Each edge joins the borders of the two nodes that face each other.
+
+<ComponentPreview name="flow-lineage-floating" className="p-0">
+  <FlowLineageFloating />
+</ComponentPreview>
+
+```tsx
+import { FlowFloatingEdge } from '@/components/flow-edge';
+import { FlowNodeHandles } from '@/components/flow-handle';
+
+function LineageEdge(props: EdgeProps) {
+  return <FlowFloatingEdge {...props} direction="forward" animation="dot" />;
+}
+
+<FlowNode>
+  <FlowNodeHandles />
+  <FlowNodeTitle>raw/orders</FlowNodeTitle>
+</FlowNode>
+```
+
+It takes the same props as `FlowEdge`. The edge runs top to bottom when the nodes are stacked, and left to right when they sit side by side.
