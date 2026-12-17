@@ -5,6 +5,7 @@ description: A connection point that you can place anywhere on a node.
 
 import { FlowHandles } from '@/demos/flow-handle';
 import { FlowHandleLabels } from '@/demos/flow-handle-labels';
+import { FlowHandleLimit } from '@/demos/flow-handle-limit';
 import { FlowHandleTooltip } from '@/demos/flow-handle-tooltip';
 
 <ComponentPreview name="flow-handle" className="p-0">
@@ -33,11 +34,24 @@ To let any handle connect to any other, set `connectionMode="loose"` on the canv
 | `type` | `source`, `target` | Whether connections start or end here |
 | `side` | `top`, `right`, `bottom`, `left` | The edge to sit on |
 | `id` | `string` | Needed when there are several of the same type |
+| `maxConnections` | `number` | The most connections the handle accepts. Unlimited when not set |
 | `shape` | `square`, `circle` | Defaults to `square` |
 | `intent` | `none`, `primary`, `success`, `warning`, `danger` | Color. Defaults to `none` |
 | `style` | `CSSProperties` | Set `left` or `top` to move it along the edge |
 
 It also takes the other props of the React Flow `Handle`, such as `isConnectable`.
+
+## Connection limits
+
+A handle accepts any number of connections. Set `maxConnections` to limit it. When the handle is full, it fades and refuses new connections. Delete a connection to free it again. When a node has several handles of the same type, give each an `id` so that each is counted on its own.
+
+<ComponentPreview name="flow-handle-limit" className="p-0">
+  <FlowHandleLimit />
+</ComponentPreview>
+
+```tsx
+<FlowHandle type="target" side="left" id="one" maxConnections={1} />
+```
 
 ## Labels
 
