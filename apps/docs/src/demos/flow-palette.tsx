@@ -28,7 +28,9 @@ import {
 import { ReactFlowProvider, useNodesState, type Node, type NodeProps } from '@xyflow/react';
 import { Filter, Merge, Upload } from 'lucide-react';
 import { useCallback } from 'react';
+import { FlowConnectionEdge } from '@/components/flow-connection-edge';
 import { FlowConnectionMenu } from '@/components/flow-connection-menu';
+import { NEW_EDGE } from '@/lib/constants/flow-demo';
 
 const STEPS = { filter: { label: 'Filter', icon: Filter }, join: { label: 'Join', icon: Merge }, export: { label: 'Export', icon: Upload } } as const;
 type StepType = keyof typeof STEPS;
@@ -53,6 +55,7 @@ function StepNode({ type, selected }: NodeProps) {
 }
 
 const NODE_TYPES = { filter: StepNode, join: StepNode, export: StepNode };
+const EDGE_TYPES = { default: FlowConnectionEdge };
 const INITIAL: Node[] = [{ id: 'filter-0', type: 'filter', position: { x: 0, y: 0 }, data: {} }];
 
 function PaletteCanvas() {
@@ -63,7 +66,7 @@ function PaletteCanvas() {
     [setNodes],
   );
   const drop = useFlowDrop(addNode);
-  const [edges, , connections] = useFlowEdges([]);
+  const [edges, , connections] = useFlowEdges([], { newEdge: NEW_EDGE });
   const [target, menu] = useFlowContextMenu();
 
   return (
@@ -94,6 +97,7 @@ function PaletteCanvas() {
             onNodesChange={onNodesChange}
             {...connections}
             {...menu}
+            edgeTypes={EDGE_TYPES}
             nodeTypes={NODE_TYPES}
             zoomOnScroll={false}
             preventScrolling={false}

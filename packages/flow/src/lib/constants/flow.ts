@@ -1,6 +1,6 @@
 import { Position } from "@xyflow/react";
 import { CircleCheck, CircleDashed, CircleX, TriangleAlert, type LucideIcon } from "lucide-react";
-import type { FlowSide, FlowStatus } from "@/lib/types/flow";
+import type { FlowDirection, FlowSide, FlowStatus } from "@/lib/types/flow";
 
 export const SIDE_POSITION: Readonly<Record<FlowSide, Position>> = {
   top: Position.Top,
@@ -34,3 +34,15 @@ export const POSITION_DIRECTION: Readonly<Record<Position, readonly [number, num
 };
 
 export const FLOW_DRAG_TYPE = "application/x-ferrite-flow";
+
+export const ARROW_SIZE_PX = 8;
+export const ARROW_VIEW_BOX = "0 0 10 10";
+export const ARROW_PATH = "M 0 0 L 10 5 L 0 10 z";
+export const ARROW_TIP = { x: 10, y: 5 } as const;
+
+export const DIRECTION_MARKERS: Readonly<Record<FlowDirection, { readonly start: boolean; readonly end: boolean }>> = {
+  none: { start: false, end: false },
+  forward: { start: false, end: true },
+  backward: { start: true, end: false },
+  both: { start: true, end: true },
+};

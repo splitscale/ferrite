@@ -3,14 +3,17 @@
 import { ContextMenu, ContextMenuTrigger, cn } from '@splitscale/ferrite';
 import { FlowCanvas, useFlowContextMenu, useFlowEdges } from '@splitscale/ferrite-flow';
 import { ReactFlowProvider, type Edge, type Node, type ReactFlowProps } from '@xyflow/react';
+import { FlowConnectionEdge } from '@/components/flow-connection-edge';
 import { FlowConnectionMenu } from '@/components/flow-connection-menu';
+import { NEW_EDGE } from '@/lib/constants/flow-demo';
 
 function FlowDemoCanvas<NodeType extends Node, EdgeType extends Edge>({
   className,
   defaultEdges = [],
+  edgeTypes,
   ...props
 }: ReactFlowProps<NodeType, EdgeType>) {
-  const [edges, , connections] = useFlowEdges<EdgeType>(defaultEdges);
+  const [edges, , connections] = useFlowEdges<EdgeType>(defaultEdges, { newEdge: NEW_EDGE });
   const [target, menu] = useFlowContextMenu<NodeType, EdgeType>();
 
   return (
@@ -20,6 +23,7 @@ function FlowDemoCanvas<NodeType extends Node, EdgeType extends Edge>({
           edges={edges}
           {...connections}
           {...menu}
+          edgeTypes={{ default: FlowConnectionEdge, ...edgeTypes }}
           zoomOnScroll={false}
           preventScrolling={false}
           fitViewOptions={{ maxZoom: 1, padding: '24px' }}

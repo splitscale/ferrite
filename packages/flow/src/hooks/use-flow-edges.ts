@@ -11,12 +11,15 @@ import {
 } from "@xyflow/react";
 import { useCallback } from "react";
 
-export function useFlowEdges<EdgeType extends Edge = Edge>(initialEdges: EdgeType[]) {
+export function useFlowEdges<EdgeType extends Edge = Edge>(
+  initialEdges: EdgeType[],
+  { newEdge }: { newEdge?: Partial<Edge> } = {},
+) {
   const [edges, setEdges, onEdgesChange] = useEdgesState<EdgeType>(initialEdges);
 
   const onConnect = useCallback(
-    (connection: Connection) => setEdges((current) => addEdge(connection, current)),
-    [setEdges],
+    (connection: Connection) => setEdges((current) => addEdge({ ...newEdge, ...connection }, current)),
+    [setEdges, newEdge],
   );
 
   const onReconnect = useCallback(
