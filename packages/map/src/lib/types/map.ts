@@ -30,6 +30,8 @@ export type MapPointerEvent = MapPosition & {
   originalEvent: MapLibreGL.MapLayerMouseEvent;
 };
 
+export type MapLayer = MapLibreGL.AddLayerObject;
+
 export type MapFillPaint = NonNullable<MapLibreGL.FillLayerSpecification["paint"]>;
 
 export type MapLinePaint = NonNullable<MapLibreGL.LineLayerSpecification["paint"]>;

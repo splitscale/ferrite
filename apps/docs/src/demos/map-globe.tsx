@@ -1,8 +1,8 @@
 'use client';
 
+import { WORLD_GEOJSON_URL } from '@splitscale/ferrite-blocks';
 import { MapGeoJSON } from '@splitscale/ferrite-map';
 import { MapDemo } from '@/components/map-demo';
-import { WORLD_GEOJSON_URL } from '@/lib/constants/map-demo';
 
 const GLOBE = { type: 'globe' as const };
 

@@ -1,10 +1,10 @@
 'use client';
 
+import { WORLD_GEOJSON_URL, type CountryProperties } from '@splitscale/ferrite-blocks';
 import { MapGeoJSON, type MapGeoJSONEvent } from '@splitscale/ferrite-map';
 import { useState } from 'react';
 import { MapDemo } from '@/components/map-demo';
-import type { CountryProperties } from '@/hooks/use-world-data';
-import { WORLD_GEOJSON_URL, WORLD_VIEW } from '@/lib/constants/map-demo';
+import { WORLD_VIEW } from '@/lib/constants/map-demo';
 
 const HOVER_PAINT = { 'fill-color': 'var(--frte-intent-primary)' };
 
