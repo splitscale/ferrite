@@ -1,0 +1,56 @@
+---
+title: Overview
+description: Show files people share in your app, with the right viewer for each type.
+---
+
+import { ViewerImage } from '@/demos/viewer-image';
+import { ViewerFallback } from '@/demos/viewer-fallback';
+
+<ComponentPreview name="viewer-image" className="p-0">
+  <ViewerImage />
+</ComponentPreview>
+
+`FileViewer` works out what kind of file it has from its type or name, then `FileViewerPreview` shows the viewer you give it for that kind. A file with no viewer gets a download screen.
+
+## Parts
+
+| Part | Use it for |
+| --- | --- |
+| `FileViewer` | Holds the file and works out its kind |
+| `FileViewerHeader` | The file name, kind and size, with room for actions |
+| `FileViewerDownload` | A download button for the file |
+| `FileViewerPreview` | Shows the viewer for the file's kind |
+| `FileViewerFallback` | The screen for files that can't be shown |
+| [`ImageViewer`](/docs/file-viewer/image-viewer) | Images, with zoom, pan and rotate |
+
+## Installation
+
+<RegistryInstall item="file-viewer" />
+
+## Usage
+
+```tsx
+import { FileViewer, FileViewerDownload, FileViewerHeader, FileViewerPreview } from '@/components/file-viewer';
+import { ImageViewer } from '@/components/image-viewer';
+
+const renderers = { image: ImageViewer };
+
+<FileViewer file={{ url, name: 'site-photo.jpg', size: 482_133 }} className="h-96">
+  <FileViewerHeader>
+    <FileViewerDownload />
+  </FileViewerHeader>
+  <FileViewerPreview renderers={renderers} />
+</FileViewer>
+```
+
+Only the viewers you pass are bundled, so an app that shows images never loads the PDF engine.
+
+## Files with no viewer
+
+<ComponentPreview name="viewer-fallback" className="p-0">
+  <ViewerFallback />
+</ComponentPreview>
+
+## Kinds
+
+`getFileKind` reads the MIME type first and the extension second. It returns `image`, `pdf`, `video`, `audio`, `markdown`, `code`, `text`, `csv`, `spreadsheet`, `document` or `unknown`.

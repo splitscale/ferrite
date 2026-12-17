@@ -1,0 +1,32 @@
+---
+title: Image Viewer
+description: Zoom, pan and rotate images.
+---
+
+import { ViewerImage } from '@/demos/viewer-image';
+
+<ComponentPreview name="viewer-image" className="p-0">
+  <ViewerImage />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="image-viewer" />
+
+## Controls
+
+| Action | Mouse or touch | Keyboard |
+| --- | --- | --- |
+| Zoom | Scroll, or the toolbar buttons | `+` and `-` |
+| Fit to view | The fit button | `0` |
+| Actual size | Click the zoom level | |
+| Pan | Drag | |
+| Rotate right | The rotate button | `r` |
+
+The image opens fitted to the frame and is never enlarged past its own size until you zoom in. Large images are scaled down to fit.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `alt` | `string` | the file name |

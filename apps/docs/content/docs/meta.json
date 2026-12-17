@@ -1,4 +1,4 @@
 {
   "title": "Ferrite",
-  "pages": ["index", "installation", "theming", "---Components---", "...components", "---React Flow---", "...react-flow", "---Map---", "...map"]
+  "pages": ["index", "installation", "theming", "---Components---", "...components", "---React Flow---", "...react-flow", "---Map---", "...map", "---File viewer---", "...file-viewer"]
 }
