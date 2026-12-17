@@ -1,6 +1,6 @@
 {
   "name": "@splitscale/ferrite",
-  "version": "0.1.0",
+  "version": "0.1.0-alpha.0",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -35,7 +35,7 @@
     "tailwind-merge": "^3.3.0"
   },
   "peerDependencies": {
-    "@splitscale/ferrite-tokens": "^0.1.0",
+    "@splitscale/ferrite-tokens": "^0.1.0-alpha.0",
     "react": "^18.3.0 || ^19.0.0",
     "react-dom": "^18.3.0 || ^19.0.0",
     "tailwindcss": "^4.1.0"
