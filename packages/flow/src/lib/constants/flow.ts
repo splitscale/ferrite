@@ -38,8 +38,23 @@ export const FLOW_DRAG_TYPE = "application/x-ferrite-flow";
 export const FLOW_PATHS = ["curve", "straight", "step", "smooth"] as const;
 export const FLOW_LINES = ["solid", "dashed", "dotted"] as const;
 export const FLOW_DIRECTIONS = ["none", "forward", "backward", "both"] as const;
+export const FLOW_ANIMATIONS = ["none", "dash", "dot"] as const;
 
-export const FLOW_EDGE_DEFAULTS = { path: "curve", line: "solid", direction: "none", intent: "none" } as const;
+export const FLOW_EDGE_DEFAULTS = {
+  path: "curve",
+  line: "solid",
+  direction: "none",
+  intent: "none",
+  animation: "none",
+} as const;
+
+export const DASH_CYCLE_PX = 12;
+export const DASH_DURATION = "0.6s";
+export const DOT_RADIUS_PX = 2.5;
+export const DOT_DURATION_S = 2.4;
+export const DOT_COUNT = 3;
+
+export const FLOW_HANDLE_KIND_LABEL = { target: "Input", source: "Output" } as const;
 
 export const ARROW_SIZE_PX = 8;
 export const ARROW_VIEW_BOX = "0 0 10 10";

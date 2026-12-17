@@ -4,6 +4,7 @@ description: A connection between two handles, with an optional label.
 ---
 
 import { FlowEdges } from '@/demos/flow-edge';
+import { FlowEdgeAnimation } from '@/demos/flow-edge-animation';
 import { FlowEdgeDirection } from '@/demos/flow-edge-direction';
 import { FlowEdgeEnds } from '@/demos/flow-edge-ends';
 
@@ -41,12 +42,11 @@ The children appear at the middle of the line. They can be anything, such as a b
 | Prop | Type | Description |
 | --- | --- | --- |
 | `path` | `curve`, `straight`, `step`, `smooth` | Shape of the line. Defaults to `curve` |
+| `animation` | `none`, `dash`, `dot` | Moving dashes or dots along the line, in the line color. Hidden when the user prefers reduced motion. Defaults to `none` |
 | `direction` | `none`, `forward`, `backward`, `both` | Arrows that show the direction. They use the line color. Defaults to `none` |
 | `line` | `solid`, `dashed`, `dotted` | Defaults to `solid` |
 | `intent` | `none`, `primary`, `success`, `warning`, `danger` | Color. Defaults to `none` |
 | `startLabel`, `endLabel` | `ReactNode` | Text next to each end, such as `1` and `many` |
-
-Animation comes from React Flow: set `animated` on the edge itself.
 
 ## Direction
 
@@ -58,6 +58,18 @@ Animation comes from React Flow: set `animated` on the edge itself.
 
 ```tsx
 <FlowEdge {...props} direction="forward" />
+```
+
+## Animation
+
+`animation` shows data moving along the connection. `dash` moves dashes, and `dot` moves dots. The line behind them is dimmed. When the user prefers reduced motion, nothing moves and the line shows at full strength.
+
+<ComponentPreview name="flow-edge-animation" className="p-0">
+  <FlowEdgeAnimation />
+</ComponentPreview>
+
+```tsx
+<FlowEdge {...props} animation="dot" intent="primary" direction="forward" />
 ```
 
 ## Labels at each end

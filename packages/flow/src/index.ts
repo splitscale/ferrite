@@ -8,7 +8,7 @@ export * from "@/components/flow-node";
 export * from "@/components/flow-palette";
 export * from "@/components/flow-toolbar";
 export * from "@/hooks/use-flow-drop";
-export { FLOW_DIRECTIONS, FLOW_EDGE_DEFAULTS, FLOW_LINES, FLOW_PATHS } from "@/lib/constants/flow";
+export { FLOW_ANIMATIONS, FLOW_DIRECTIONS, FLOW_EDGE_DEFAULTS, FLOW_LINES, FLOW_PATHS } from "@/lib/constants/flow";
 export type * from "@/lib/types/flow";
 export * from "@/hooks/use-flow-context-menu";
 export * from "@/hooks/use-flow-edges";

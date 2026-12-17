@@ -70,7 +70,7 @@ function Editor() {
 
 ## Modifiers
 
-Keep the look of a connection in `edge.data`, and use an edge type that passes it to `FlowEdge`. `FlowEdgeStyle` holds the props that can change: `direction`, `path`, `line` and `intent`.
+Keep the look of a connection in `edge.data`, and use an edge type that passes it to `FlowEdge`. `FlowEdgeStyle` holds the props that can change: `direction`, `path`, `line`, `intent` and `animation`.
 
 ```tsx
 import { FlowEdge, type FlowEdgeStyle } from '@/components/flow-edge';
@@ -83,25 +83,23 @@ const edgeTypes = { default: ConnectionEdge };
 const [edges, setEdges, connections] = useFlowEdges(initialEdges, { newEdge: { data: { direction: 'forward' } } });
 ```
 
-Register it as `default`, so a new connection uses it. The `newEdge` option of `useFlowEdges` sets the style of a new connection. Don't use React Flow's `defaultEdgeOptions` for this: it applies to every edge. In the menu, change a value with React Flow's `updateEdgeData`, and animation with `updateEdge`.
+Register it as `default`, so a new connection uses it. The `newEdge` option of `useFlowEdges` sets the style of a new connection. Don't use React Flow's `defaultEdgeOptions` for this: it applies to every edge. In the menu, change a value with React Flow's `updateEdgeData`. The value lists come from the package: `FLOW_DIRECTIONS`, `FLOW_LINES`, `FLOW_PATHS`, `FLOW_ANIMATIONS` and Ferrite's `INTENTS`.
 
 ```tsx
-const { updateEdge, updateEdgeData } = useReactFlow();
+const { updateEdgeData } = useReactFlow();
 
 <ContextMenuSub>
   <ContextMenuSubTrigger>Direction</ContextMenuSubTrigger>
   <ContextMenuSubContent>
-    <ContextMenuRadioGroup value={edge.data?.direction ?? 'none'} onValueChange={(direction) => updateEdgeData(edge.id, { direction })}>
-      <ContextMenuRadioItem value="none">None</ContextMenuRadioItem>
-      <ContextMenuRadioItem value="forward">Forward</ContextMenuRadioItem>
-      <ContextMenuRadioItem value="backward">Backward</ContextMenuRadioItem>
-      <ContextMenuRadioItem value="both">Both ways</ContextMenuRadioItem>
+    <ContextMenuRadioGroup value={edge.data?.direction ?? FLOW_EDGE_DEFAULTS.direction} onValueChange={(direction) => updateEdgeData(edge.id, { direction })}>
+      {FLOW_DIRECTIONS.map((direction) => (
+        <ContextMenuRadioItem key={direction} value={direction}>
+          {direction}
+        </ContextMenuRadioItem>
+      ))}
     </ContextMenuRadioGroup>
   </ContextMenuSubContent>
 </ContextMenuSub>
-<ContextMenuCheckboxItem checked={Boolean(edge.animated)} onCheckedChange={(animated) => updateEdge(edge.id, { animated })}>
-  Animated
-</ContextMenuCheckboxItem>
 ```
 
 ## Validation

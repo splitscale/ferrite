@@ -9,11 +9,16 @@ import {
   ARROW_SIZE_PX,
   ARROW_TIP,
   ARROW_VIEW_BOX,
+  DASH_CYCLE_PX,
+  DASH_DURATION,
   DIRECTION_MARKERS,
+  DOT_COUNT,
+  DOT_DURATION_S,
+  DOT_RADIUS_PX,
   FLOW_EDGE_DEFAULTS,
 } from "@/lib/constants/flow";
 import { getEdgeGeometry, getEndLabelPoint, getMarkerId } from "@/lib/helpers/flow-edge";
-import type { FlowDirection, FlowLine, FlowPath } from "@/lib/types/flow";
+import type { FlowAnimation, FlowDirection, FlowLine, FlowPath } from "@/lib/types/flow";
 
 export const flowEdgeVariants = cva("", {
   variants: {
@@ -37,13 +42,43 @@ export type FlowEdgeProps = EdgeProps &
   VariantProps<typeof flowEdgeVariants> & {
     path?: FlowPath;
     direction?: FlowDirection;
+    animation?: FlowAnimation;
     className?: string;
     children?: ReactNode;
     startLabel?: ReactNode;
     endLabel?: ReactNode;
   };
 
-export type FlowEdgeStyle = Pick<FlowEdgeProps, "direction" | "path" | "line" | "intent">;
+export type FlowEdgeStyle = Pick<FlowEdgeProps, "direction" | "path" | "line" | "intent" | "animation">;
+
+const MOVING_STROKE =
+  "fill-none [stroke:var(--xy-edge-stroke)] [stroke-width:calc(var(--xy-edge-stroke-width,1)*1.5)] [.selected_&]:[stroke:var(--xy-edge-stroke-selected)] motion-reduce:hidden";
+
+function FlowEdgeDash({ path }: { path: string }) {
+  return (
+    <path data-slot="flow-edge-dash" d={path} className={cn(MOVING_STROKE, "pointer-events-none [stroke-dasharray:4_8]")}>
+      <animate attributeName="stroke-dashoffset" from={DASH_CYCLE_PX} to={0} dur={DASH_DURATION} repeatCount="indefinite" />
+    </path>
+  );
+}
+
+function FlowEdgeDots({ path }: { path: string }) {
+  return Array.from({ length: DOT_COUNT }, (_, index) => (
+    <circle
+      key={index}
+      data-slot="flow-edge-dot"
+      r={DOT_RADIUS_PX}
+      className="pointer-events-none [fill:var(--xy-edge-stroke)] [.selected_&]:[fill:var(--xy-edge-stroke-selected)] motion-reduce:hidden"
+    >
+      <animateMotion
+        dur={`${DOT_DURATION_S}s`}
+        begin={`${(-index * DOT_DURATION_S) / DOT_COUNT}s`}
+        repeatCount="indefinite"
+        path={path}
+      />
+    </circle>
+  ));
+}
 
 function FlowEdgeArrow({ id }: { id: string }) {
   return (
@@ -80,6 +115,7 @@ function FlowEdgeEndLabel({ x, y, children }: { x: number; y: number; children: 
 export function FlowEdge({
   path = FLOW_EDGE_DEFAULTS.path,
   direction = FLOW_EDGE_DEFAULTS.direction,
+  animation = FLOW_EDGE_DEFAULTS.animation,
   line,
   intent,
   className,
@@ -93,7 +129,7 @@ export function FlowEdge({
   const markerId = getMarkerId(useId());
   const arrows = DIRECTION_MARKERS[direction];
   return (
-    <g data-slot="flow-edge" data-direction={direction} className={flowEdgeVariants({ intent })}>
+    <g data-slot="flow-edge" data-direction={direction} data-animation={animation} className={flowEdgeVariants({ intent })}>
       {arrows.start || arrows.end ? (
         <defs>
           <FlowEdgeArrow id={markerId} />
@@ -106,8 +142,14 @@ export function FlowEdge({
         markerStart={arrows.start ? `url(#${markerId})` : markerStart}
         markerEnd={arrows.end ? `url(#${markerId})` : markerEnd}
         interactionWidth={interactionWidth}
-        className={cn(flowEdgeVariants({ line }), className)}
+        className={cn(
+          flowEdgeVariants({ line }),
+          animation !== "none" && "[stroke-opacity:0.35] motion-reduce:[stroke-opacity:1]",
+          className,
+        )}
       />
+      {animation === "dash" ? <FlowEdgeDash path={geometry.path} /> : null}
+      {animation === "dot" ? <FlowEdgeDots path={geometry.path} /> : null}
       {children || startLabel || endLabel ? (
         <EdgeLabelRenderer>
           {children ? (

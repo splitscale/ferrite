@@ -1,7 +1,6 @@
 'use client';
 
 import {
-  ContextMenuCheckboxItem,
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuRadioGroup,
@@ -19,7 +18,7 @@ import { EDGE_MODIFIERS, FIT_VIEW_DURATION_MS, MODIFIABLE_EDGE_TYPE } from '@/li
 import { toLabel } from '@/lib/helpers/label';
 
 function FlowEdgeModifiers({ id }: { id: string }) {
-  const { updateEdge, updateEdgeData } = useReactFlow();
+  const { updateEdgeData } = useReactFlow();
   const edge = useEdges().find((item) => item.id === id);
   if (!edge || (edge.type ?? MODIFIABLE_EDGE_TYPE) !== MODIFIABLE_EDGE_TYPE) return null;
   const style = { ...FLOW_EDGE_DEFAULTS, ...edge.data };
@@ -40,9 +39,6 @@ function FlowEdgeModifiers({ id }: { id: string }) {
           </ContextMenuSubContent>
         </ContextMenuSub>
       ))}
-      <ContextMenuCheckboxItem checked={Boolean(edge.animated)} onCheckedChange={(animated) => updateEdge(id, { animated })}>
-        Animated
-      </ContextMenuCheckboxItem>
       <ContextMenuSeparator />
     </>
   );
