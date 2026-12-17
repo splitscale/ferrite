@@ -1,4 +1,4 @@
-import { registryNamespace, registryUrl } from '@/lib/shared';
+import { registryNamespace } from '@/lib/shared';
 
 export const NPM_PACKAGES = {
   components: '@splitscale/ferrite',
@@ -16,10 +16,6 @@ export const TOKENS_PACKAGE = '@splitscale/ferrite-tokens';
 
 export function packagesFor(pkg: InstallPackage): readonly string[] {
   return [NPM_PACKAGES[pkg], TOKENS_PACKAGE];
-}
-
-export function registryItemUrl(item: string): string {
-  return `${registryUrl}/${item}.json`;
 }
 
 export function registryItemName(item: string): string {
