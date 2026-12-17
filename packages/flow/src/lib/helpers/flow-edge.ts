@@ -38,3 +38,9 @@ export function getEndLabelPoint({ x, y, position }: EndPoint): { x: number; y: 
     y: y + dy * END_LABEL_DISTANCE_PX - Math.abs(dx) * END_LABEL_SHIFT_PX,
   };
 }
+
+const MARKER_ID_UNSAFE = /[^a-zA-Z0-9-]/g;
+
+export function getMarkerId(base: string): string {
+  return `flow-arrow-${base.replace(MARKER_ID_UNSAFE, "")}`;
+}

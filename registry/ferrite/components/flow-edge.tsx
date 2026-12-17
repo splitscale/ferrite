@@ -2,10 +2,11 @@
 
 import { BaseEdge, EdgeLabelRenderer, type EdgeProps } from "@xyflow/react";
 import { cva, type VariantProps } from "class-variance-authority";
-import type { ComponentProps, ReactNode } from "react";
+import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/registry/ferrite/lib/utils";
-import { getEdgeGeometry, getEndLabelPoint } from "@/registry/ferrite/lib/helpers/flow-edge";
-import type { FlowPath } from "@/registry/ferrite/lib/types/flow";
+import { ARROW_PATH, ARROW_SIZE_PX, ARROW_TIP, ARROW_VIEW_BOX, DIRECTION_MARKERS } from "@/registry/ferrite/lib/constants/flow";
+import { getEdgeGeometry, getEndLabelPoint, getMarkerId } from "@/registry/ferrite/lib/helpers/flow-edge";
+import type { FlowDirection, FlowPath } from "@/registry/ferrite/lib/types/flow";
 
 export const flowEdgeVariants = cva("", {
   variants: {
@@ -28,11 +29,34 @@ export const flowEdgeVariants = cva("", {
 export type FlowEdgeProps = EdgeProps &
   VariantProps<typeof flowEdgeVariants> & {
     path?: FlowPath;
+    direction?: FlowDirection;
     className?: string;
     children?: ReactNode;
     startLabel?: ReactNode;
     endLabel?: ReactNode;
   };
+
+export type FlowEdgeStyle = Pick<FlowEdgeProps, "direction" | "path" | "line" | "intent">;
+
+function FlowEdgeArrow({ id }: { id: string }) {
+  return (
+    <marker
+      id={id}
+      viewBox={ARROW_VIEW_BOX}
+      refX={ARROW_TIP.x}
+      refY={ARROW_TIP.y}
+      markerWidth={ARROW_SIZE_PX}
+      markerHeight={ARROW_SIZE_PX}
+      markerUnits="userSpaceOnUse"
+      orient="auto-start-reverse"
+    >
+      <path
+        d={ARROW_PATH}
+        className="[fill:var(--xy-edge-stroke)] [.selected_&]:[fill:var(--xy-edge-stroke-selected)]"
+      />
+    </marker>
+  );
+}
 
 function FlowEdgeEndLabel({ x, y, children }: { x: number; y: number; children: ReactNode }) {
   return (
@@ -48,6 +72,7 @@ function FlowEdgeEndLabel({ x, y, children }: { x: number; y: number; children: 
 
 export function FlowEdge({
   path = "curve",
+  direction = "none",
   line,
   intent,
   className,
@@ -58,16 +83,23 @@ export function FlowEdge({
 }: FlowEdgeProps) {
   const { id, style, markerStart, markerEnd, interactionWidth } = edge;
   const geometry = getEdgeGeometry({ path, points: edge });
+  const markerId = getMarkerId(useId());
+  const arrows = DIRECTION_MARKERS[direction];
   return (
-    <>
+    <g data-slot="flow-edge" data-direction={direction} className={flowEdgeVariants({ intent })}>
+      {arrows.start || arrows.end ? (
+        <defs>
+          <FlowEdgeArrow id={markerId} />
+        </defs>
+      ) : null}
       <BaseEdge
         id={id}
         path={geometry.path}
         style={style}
-        markerStart={markerStart}
-        markerEnd={markerEnd}
+        markerStart={arrows.start ? `url(#${markerId})` : markerStart}
+        markerEnd={arrows.end ? `url(#${markerId})` : markerEnd}
         interactionWidth={interactionWidth}
-        className={cn(flowEdgeVariants({ line, intent }), className)}
+        className={cn(flowEdgeVariants({ line }), className)}
       />
       {children || startLabel || endLabel ? (
         <EdgeLabelRenderer>
@@ -91,7 +123,7 @@ export function FlowEdge({
           ) : null}
         </EdgeLabelRenderer>
       ) : null}
-    </>
+    </g>
   );
 }
 

@@ -14,7 +14,9 @@ import {
 } from '@splitscale/ferrite-flow';
 import { ReactFlowProvider, type Edge, type Node, type NodeProps } from '@xyflow/react';
 import { Database, Filter, Upload } from 'lucide-react';
+import { FlowConnectionEdge } from '@/components/flow-connection-edge';
 import { FlowConnectionMenu } from '@/components/flow-connection-menu';
+import { NEW_EDGE } from '@/lib/constants/flow-demo';
 
 const STEPS = { source: { label: 'Orders', icon: Database }, filter: { label: 'Filter', icon: Filter }, export: { label: 'Export', icon: Upload } } as const;
 type StepType = keyof typeof STEPS;
@@ -39,15 +41,16 @@ function StepNode({ type, selected }: NodeProps) {
 }
 
 const NODE_TYPES = { source: StepNode, filter: StepNode, export: StepNode };
+const EDGE_TYPES = { default: FlowConnectionEdge };
 const NODES: Node[] = [
   { id: 'orders', type: 'source', position: { x: 0, y: 0 }, data: {} },
   { id: 'filter', type: 'filter', position: { x: 240, y: -64 }, data: {} },
   { id: 'export', type: 'export', position: { x: 480, y: 0 }, data: {} },
 ];
-const EDGES: Edge[] = [{ id: 'orders-filter', source: 'orders', target: 'filter' }];
+const EDGES: Edge[] = [{ id: 'orders-filter', source: 'orders', target: 'filter', data: { direction: 'forward' } }];
 
 function ConnectionsCanvas() {
-  const [edges, , connections] = useFlowEdges(EDGES);
+  const [edges, , connections] = useFlowEdges(EDGES, { newEdge: NEW_EDGE });
   const [target, menu] = useFlowContextMenu();
 
   return (
@@ -58,6 +61,7 @@ function ConnectionsCanvas() {
           edges={edges}
           {...connections}
           {...menu}
+          edgeTypes={EDGE_TYPES}
           nodeTypes={NODE_TYPES}
           isValidConnection={(connection) => connection.source !== connection.target}
           zoomOnScroll={false}

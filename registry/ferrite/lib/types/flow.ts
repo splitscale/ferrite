@@ -10,3 +10,5 @@ export type FlowMenuTarget<NodeType extends Node = Node, EdgeType extends Edge =
   | { readonly kind: "node"; readonly node: NodeType }
   | { readonly kind: "edge"; readonly edge: EdgeType }
   | { readonly kind: "pane" };
+
+export type FlowDirection = "none" | "forward" | "backward" | "both";

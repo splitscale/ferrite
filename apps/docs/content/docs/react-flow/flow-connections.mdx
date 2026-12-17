@@ -9,7 +9,7 @@ import { FlowConnections } from '@/demos/flow-connections';
   <FlowConnections />
 </ComponentPreview>
 
-Drag from a handle to a handle to connect. Drag the end of a connection to another handle to move it, or drop it on the canvas to remove it. Select a node or connection and press Backspace to delete it. Right-click a node, a connection or the canvas for its actions.
+Drag from a handle to a handle to connect. Drag the end of a connection to another handle to move it, or drop it on the canvas to remove it. Select a node or connection and press Backspace to delete it. Right-click a node, a connection or the canvas for its actions. On a connection, the menu also changes its direction, line, path, color and animation. New connections point forward.
 
 ## Installation
 
@@ -68,6 +68,44 @@ function Editor() {
 }
 ```
 
+## Modifiers
+
+Keep the look of a connection in `edge.data`, and use an edge type that passes it to `FlowEdge`. `FlowEdgeStyle` holds the props that can change: `direction`, `path`, `line` and `intent`.
+
+```tsx
+import { FlowEdge, type FlowEdgeStyle } from '@/components/flow-edge';
+
+function ConnectionEdge({ data, ...props }: EdgeProps<Edge<FlowEdgeStyle>>) {
+  return <FlowEdge {...props} {...data} />;
+}
+
+const edgeTypes = { default: ConnectionEdge };
+const [edges, setEdges, connections] = useFlowEdges(initialEdges, { newEdge: { data: { direction: 'forward' } } });
+```
+
+Register it as `default`, so a new connection uses it. The `newEdge` option of `useFlowEdges` sets the style of a new connection. Don't use React Flow's `defaultEdgeOptions` for this: it applies to every edge. In the menu, change a value with React Flow's `updateEdgeData`, and animation with `updateEdge`.
+
+```tsx
+const { updateEdge, updateEdgeData } = useReactFlow();
+
+<ContextMenuSub>
+  <ContextMenuSubTrigger>Direction</ContextMenuSubTrigger>
+  <ContextMenuSubContent>
+    <ContextMenuRadioGroup value={edge.data?.direction ?? 'none'} onValueChange={(direction) => updateEdgeData(edge.id, { direction })}>
+      <ContextMenuRadioItem value="none">None</ContextMenuRadioItem>
+      <ContextMenuRadioItem value="forward">Forward</ContextMenuRadioItem>
+      <ContextMenuRadioItem value="backward">Backward</ContextMenuRadioItem>
+      <ContextMenuRadioItem value="both">Both ways</ContextMenuRadioItem>
+    </ContextMenuRadioGroup>
+  </ContextMenuSubContent>
+</ContextMenuSub>
+<ContextMenuCheckboxItem checked={Boolean(edge.animated)} onCheckedChange={(animated) => updateEdge(edge.id, { animated })}>
+  Animated
+</ContextMenuCheckboxItem>
+```
+
+## Validation
+
 Pass `isValidConnection` to the canvas to refuse a connection. The demo refuses a connection from a node to itself.
 
 ```tsx
@@ -78,5 +116,5 @@ Pass `isValidConnection` to the canvas to refuse a connection. The demo refuses 
 
 | Hook | Returns |
 | --- | --- |
-| `useFlowEdges(initialEdges)` | `[edges, setEdges, handlers]`. `handlers` holds `onEdgesChange`, `onConnect`, `onReconnect` and `onReconnectEnd` |
+| `useFlowEdges(initialEdges, { newEdge })` | `[edges, setEdges, handlers]`. `newEdge` is merged into each new connection. `handlers` holds `onEdgesChange`, `onConnect`, `onReconnect` and `onReconnectEnd` |
 | `useFlowContextMenu()` | `[target, handlers]`. `target.kind` is `node`, `edge` or `pane`. `handlers` holds `onNodeContextMenu`, `onEdgeContextMenu` and `onPaneContextMenu` |

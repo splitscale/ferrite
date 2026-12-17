@@ -2740,6 +2740,7 @@
         "class-variance-authority@^0.7.1"
       ],
       "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/constants-flow.json",
         "https://splitscale.github.io/ferrite/r/helpers-flow-edge.json",
         "https://splitscale.github.io/ferrite/r/tokens.json",
         "https://splitscale.github.io/ferrite/r/types-flow.json",

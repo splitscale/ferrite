@@ -4,6 +4,7 @@ description: A connection between two handles, with an optional label.
 ---
 
 import { FlowEdges } from '@/demos/flow-edge';
+import { FlowEdgeDirection } from '@/demos/flow-edge-direction';
 import { FlowEdgeEnds } from '@/demos/flow-edge-ends';
 
 <ComponentPreview name="flow-edge" className="p-0">
@@ -40,11 +41,24 @@ The children appear at the middle of the line. They can be anything, such as a b
 | Prop | Type | Description |
 | --- | --- | --- |
 | `path` | `curve`, `straight`, `step`, `smooth` | Shape of the line. Defaults to `curve` |
+| `direction` | `none`, `forward`, `backward`, `both` | Arrows that show the direction. They use the line color. Defaults to `none` |
 | `line` | `solid`, `dashed`, `dotted` | Defaults to `solid` |
 | `intent` | `none`, `primary`, `success`, `warning`, `danger` | Color. Defaults to `none` |
 | `startLabel`, `endLabel` | `ReactNode` | Text next to each end, such as `1` and `many` |
 
-Arrows and animation come from React Flow: set `markerEnd` or `animated` on the edge itself.
+Animation comes from React Flow: set `animated` on the edge itself.
+
+## Direction
+
+`direction` puts an arrow at the target end (`forward`), the source end (`backward`) or both ends. The arrow takes the line color, and changes with it when the edge is selected.
+
+<ComponentPreview name="flow-edge-direction" className="p-0">
+  <FlowEdgeDirection />
+</ComponentPreview>
+
+```tsx
+<FlowEdge {...props} direction="forward" />
+```
 
 ## Labels at each end
 
