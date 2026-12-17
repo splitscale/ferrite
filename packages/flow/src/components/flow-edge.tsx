@@ -31,6 +31,7 @@ import {
 } from "@/lib/constants/flow";
 import { EDGE_FILL_CLASS, GRIP_CLASS, MOVING_STROKE_CLASS } from "@/lib/constants/flow-styles";
 import {
+  getAttachPoint,
   getConnectionLinePoints,
   getEdgeGeometry,
   getEndLabelPoint,
@@ -120,9 +121,16 @@ function FlowEdgeArrow({ id }: { id: string }) {
   );
 }
 
-function FlowEdgeGrip({ edgeId, end, x, y, visible }: XYPosition & { edgeId?: string; end: HandleType; visible: boolean }) {
+type FlowEdgeGripProps = XYPosition & {
+  edgeId?: string;
+  end: HandleType;
+  visible: boolean;
+  snapped: boolean;
+};
+
+function FlowEdgeGrip({ edgeId, end, x, y, visible, snapped }: FlowEdgeGripProps) {
   return (
-    <g data-slot="flow-edge-grip" data-end={end} data-visible={visible ? "" : undefined} className={GRIP_CLASS}>
+    <g data-slot="flow-edge-grip" data-end={end} data-visible={visible ? "" : undefined} data-snapped={snapped ? "" : undefined} className={GRIP_CLASS}>
       <circle
         cx={x}
         cy={y}
@@ -132,7 +140,7 @@ function FlowEdgeGrip({ edgeId, end, x, y, visible }: XYPosition & { edgeId?: st
           if (edgeId) pickUpEdgeEnd({ event, edgeId, end });
         }}
       />
-      {visible ? <circle cx={x} cy={y} r={GRIP_RADIUS_PX} className="pointer-events-none fill-primary stroke-surface" /> : null}
+      {visible ? <circle cx={x} cy={y} r={GRIP_RADIUS_PX} className={cn("pointer-events-none stroke-surface", snapped ? "fill-success" : "fill-primary")} /> : null}
     </g>
   );
 }
@@ -178,6 +186,7 @@ type FlowEdgeShapeProps = Omit<FlowEdgeStyle, "path"> &
     points: FlowFloatingPoints;
     selected?: boolean;
     loose?: FlowLooseEnds;
+    snappedEnd?: HandleType;
     className?: string;
     children?: ReactNode;
   };
@@ -188,6 +197,7 @@ function FlowEdgeShape({
   points,
   selected = false,
   loose,
+  snappedEnd,
   direction = FLOW_EDGE_DEFAULTS.direction,
   animation = FLOW_EDGE_DEFAULTS.animation,
   line,
@@ -223,10 +233,10 @@ function FlowEdgeShape({
       {animation === "dash" ? <FlowEdgeDash path={d} /> : null}
       {animation === "dot" ? <FlowEdgeDots path={d} /> : null}
       {selected || loose?.source ? (
-        <FlowEdgeGrip edgeId={base.id} end="source" x={points.sourceX} y={points.sourceY} visible={selected} />
+        <FlowEdgeGrip edgeId={base.id} end="source" x={points.sourceX} y={points.sourceY} visible={selected} snapped={snappedEnd === "source"} />
       ) : null}
       {selected || loose?.target ? (
-        <FlowEdgeGrip edgeId={base.id} end="target" x={points.targetX} y={points.targetY} visible={selected} />
+        <FlowEdgeGrip edgeId={base.id} end="target" x={points.targetX} y={points.targetY} visible={selected} snapped={snappedEnd === "target"} />
       ) : null}
       {children}
     </g>
@@ -318,16 +328,20 @@ export function FlowConnectionLine({
   fromHandle,
   toNode,
   toHandle,
+  connectionStatus,
   edgeStyle = {},
 }: FlowConnectionLineProps) {
   const { path = FLOW_EDGE_DEFAULTS.path, ...style } = edgeStyle;
+  const snapped = toNode !== null && toHandle !== null && connectionStatus === "valid";
+  const attached = snapped ? getAttachPoint({ node: toNode, handle: toHandle, facing: { x: fromX, y: fromY } }) : null;
   const points = getConnectionLinePoints({
     from: { x: fromX, y: fromY, position: fromPosition },
-    to: { x: toX, y: toY, position: toPosition },
+    to: attached ?? { x: toX, y: toY, position: toPosition },
     fromType: fromHandle.type,
   });
   const isForward = fromHandle.type === "source";
-  const overNode = toHandle ? toNode : null;
+  const overNode = snapped ? toNode : null;
+  const movedEnd = isForward ? "target" : "source";
   const geometry = getEdgeGeometry({
     path,
     arrows: DIRECTION_MARKERS[style.direction ?? FLOW_EDGE_DEFAULTS.direction],
@@ -340,6 +354,7 @@ export function FlowConnectionLine({
       d={geometry.path}
       points={points}
       selected
+      snappedEnd={snapped ? movedEnd : undefined}
       interactionWidth={NO_INTERACTION_WIDTH}
       {...style}
     />

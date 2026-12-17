@@ -22,11 +22,12 @@ import { COLLAPSED_HANDLE_CLASS, HANDLE_ICON_CLASS, HIDDEN_HANDLE_CLASS } from "
 import { getMeterSegments } from "@/lib/helpers/flow-handle";
 import { useFlowConnectIntent } from "@/hooks/use-flow-connect-intent";
 import { useFlowHandleCount } from "@/hooks/use-flow-handle-count";
+import { useFlowHandleDropZone } from "@/hooks/use-flow-handle-drop-zone";
 import { useFlowHandlePickup } from "@/hooks/use-flow-handle-pickup";
 import type { FlowSide } from "@/lib/types/flow";
 
 export const flowHandleVariants = cva(
-  "group/handle size-2.5 border transition-colors duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] [--xy-handle-background-color:var(--frte-surface-raised)] before:absolute before:-inset-1 before:content-[''] hover:[--xy-handle-background-color:currentColor] [&.connectingto]:[--xy-handle-background-color:currentColor] data-[single]:[--xy-handle-background-color:currentColor] data-[full]:opacity-50 data-[connect=incompatible]:border-danger data-[connect=incompatible]:text-danger",
+  "group/handle size-2.5 border transition-colors duration-[var(--frte-duration-fast)] ease-[var(--frte-ease)] [--xy-handle-background-color:var(--frte-surface-raised)] before:absolute before:-inset-1 before:content-[''] data-[drop-zone]:before:[inset:var(--flow-drop-inset)] hover:[--xy-handle-background-color:currentColor] [&.connectingto]:[--xy-handle-background-color:currentColor] data-[single]:[--xy-handle-background-color:currentColor] data-[full]:opacity-50 data-[connect=incompatible]:border-danger data-[connect=incompatible]:text-danger",
   {
     variants: {
       shape: {
@@ -145,10 +146,13 @@ function FlowHandleBase({
   single,
   pickup = true,
   onMouseDownCapture,
+  style,
   children,
   ...props
 }: FlowHandleBaseProps) {
   const connect = useFlowConnectIntent({ type: props.type, id: props.id, full });
+  const acceptsDrop = connect === "candidate" || connect === "over";
+  const dropZone = useFlowHandleDropZone({ type: props.type, id: props.id, active: acceptsDrop });
   const pickUp = useFlowHandlePickup({ type: props.type, id: props.id, enabled: pickup });
   return (
     <Handle
@@ -157,6 +161,8 @@ function FlowHandleBase({
       data-full={full ? "" : undefined}
       data-single={single ? "" : undefined}
       data-connect={connect}
+      data-drop-zone={dropZone ? "" : undefined}
+      style={{ ...style, ...dropZone }}
       position={SIDE_POSITION[side]}
       className={cn(flowHandleVariants({ shape, intent }), className)}
       onMouseDownCapture={(event) => {

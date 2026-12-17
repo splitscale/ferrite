@@ -1,6 +1,7 @@
 import {
   getStraightPath,
   Position,
+  type HandleBounds,
   type HandleType,
   type InternalNode,
   type XYPosition,
@@ -138,4 +139,28 @@ export function getConnectionLinePoints({
     targetY: target.y,
     targetPosition: target.position,
   };
+}
+
+function getHandleRect({ node, handle }: { node: InternalNode; handle: FlowRect }): FlowRect {
+  const { x, y } = node.internals.positionAbsolute;
+  return { x: x + handle.x, y: y + handle.y, width: handle.width, height: handle.height };
+}
+
+export function getAttachPoint({
+  node,
+  handle,
+  facing,
+}: {
+  node: InternalNode;
+  handle: Pick<HandleBounds, "id" | "type">;
+  facing: XYPosition;
+}): EdgeEnd | null {
+  const rect = getFloatingNode(node);
+  const bounds = node.internals.handleBounds?.[handle.type]?.find(({ id }) => (id ?? null) === (handle.id ?? null));
+  if (!rect || !bounds) return null;
+  if (bounds.width < rect.width * CENTER_RATIO) {
+    return { ...getSidePoint({ node: getHandleRect({ node, handle: bounds }), position: bounds.position }), position: bounds.position };
+  }
+  const { targetX, targetY, targetPosition } = getFloatingEdgePoints({ source: { ...facing, width: 0, height: 0 }, target: rect });
+  return { x: targetX, y: targetY, position: targetPosition };
 }
