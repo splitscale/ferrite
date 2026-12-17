@@ -6,5 +6,5 @@ export default defineConfig({
   dts: true,
   clean: true,
   unbundle: true,
-  external: ["react", "react-dom", "react/jsx-runtime", "@splitscale/ferrite", "@splitscale/ferrite-map", "lucide-react"],
+  external: ["react", "react-dom", "react/jsx-runtime", "@splitscale/ferrite", "@splitscale/ferrite-map", "lucide-react", "h3-js"],
 });

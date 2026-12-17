@@ -25,6 +25,7 @@
     "@splitscale/ferrite-map": "workspace:*",
     "@types/geojson": "^7946.0.16",
     "class-variance-authority": "^0.7.1",
+    "h3-js": "^4",
     "lucide-react": "^1.93.0"
   },
   "peerDependencies": {

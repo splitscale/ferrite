@@ -1,6 +1,42 @@
-export const BLOCK_CATEGORIES = ['Analytics', 'Visualization', 'Logistics', 'Places'] as const;
+export const BLOCK_CATEGORIES = ['Industries', 'Analytics', 'Visualization', 'Logistics', 'Places'] as const;
 
 export const BLOCKS = [
+  {
+    name: 'grid-storm-response',
+    title: 'Grid storm response',
+    description: 'Draw over the storm path, see which circuits trees threaten, and send crews before the wind stops work.',
+    category: 'Industries',
+  },
+  {
+    name: 'maritime-disruption',
+    title: 'Maritime disruption',
+    description: 'Orders held up by a canal delay, with each way to recover compared by arrival and cost.',
+    category: 'Industries',
+  },
+  {
+    name: 'emergency-response',
+    title: 'Emergency response',
+    description: 'A spreading wildfire, the zones in its path, and the shelters and ambulances to clear them.',
+    category: 'Industries',
+  },
+  {
+    name: 'telecom-dispatch',
+    title: 'Telecom dispatch',
+    description: 'A fiber cut, drive-time areas, and the technician with the right skill and parts.',
+    category: 'Industries',
+  },
+  {
+    name: 'mine-dispatch',
+    title: 'Mine dispatch',
+    description: 'Haul trucks queuing at a shovel, and a blast zone that has to be clear.',
+    category: 'Industries',
+  },
+  {
+    name: 'site-selection',
+    title: 'Site selection',
+    description: 'Candidate stores scored on H3 cells for sales, cannibalization and payback.',
+    category: 'Industries',
+  },
   {
     name: 'analytics-map',
     title: 'Analytics map',
