@@ -9,3 +9,5 @@ export * from "@/components/flow-palette";
 export * from "@/components/flow-toolbar";
 export * from "@/hooks/use-flow-drop";
 export type * from "@/lib/types/flow";
+export * from "@/hooks/use-flow-context-menu";
+export * from "@/hooks/use-flow-edges";

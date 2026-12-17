@@ -15,7 +15,7 @@ import {
   SidebarProvider,
   SidebarRail,
 } from '@splitscale/ferrite';
-import { FlowCanvas } from '@splitscale/ferrite-flow';
+import { FlowCanvas, useFlowEdges } from '@splitscale/ferrite-flow';
 import { Activity, Boxes, Database, GitFork, Network, NotebookPen, Search, Settings, Workflow } from 'lucide-react';
 import { ObjectTypeNode } from '@/components/object-type-node';
 import { ObjectTypesPanel } from '@/components/object-types-panel';
@@ -39,6 +39,7 @@ const EDGES = [...OBJECT_EDGES];
 const NODE_TYPES = { object: ObjectTypeNode };
 
 export function SidebarApp() {
+  const [edges, , connections] = useFlowEdges(EDGES);
   return (
     <SidebarProvider contained className="h-[520px] rounded-md border border-border">
       <Sidebar collapsible="icon">
@@ -99,7 +100,8 @@ export function SidebarApp() {
             <ObjectTypesPanel />
             <FlowCanvas
               defaultNodes={NODES}
-              defaultEdges={EDGES}
+              edges={edges}
+              {...connections}
               nodeTypes={NODE_TYPES}
               zoomOnScroll={false}
               preventScrolling={false}

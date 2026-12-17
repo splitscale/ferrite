@@ -2678,7 +2678,9 @@
       "name": "types-flow",
       "type": "registry:lib",
       "title": "Types Flow",
-      "dependencies": [],
+      "dependencies": [
+        "@xyflow/react@^13.1.0"
+      ],
       "registryDependencies": [
         "https://splitscale.github.io/ferrite/r/tokens.json"
       ],
@@ -3052,6 +3054,41 @@
         {
           "path": "registry/ferrite/lib/helpers/flow-drag.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-flow-context-menu",
+      "type": "registry:hook",
+      "title": "Use Flow Context Menu",
+      "dependencies": [
+        "@xyflow/react@^13.1.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json",
+        "https://splitscale.github.io/ferrite/r/types-flow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-flow-context-menu.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-flow-edges",
+      "type": "registry:hook",
+      "title": "Use Flow Edges",
+      "dependencies": [
+        "@xyflow/react@^13.1.0"
+      ],
+      "registryDependencies": [
+        "https://splitscale.github.io/ferrite/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ferrite/hooks/use-flow-edges.ts",
+          "type": "registry:hook"
         }
       ]
     }

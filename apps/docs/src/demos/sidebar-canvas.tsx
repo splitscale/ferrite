@@ -20,7 +20,7 @@ import {
   Switch,
   cn,
 } from '@splitscale/ferrite';
-import { FlowCanvas } from '@splitscale/ferrite-flow';
+import { FlowCanvas, useFlowEdges } from '@splitscale/ferrite-flow';
 import { useNodesState } from '@xyflow/react';
 import { useState } from 'react';
 import { LayoutGrid, Palette, Search, Wrench } from 'lucide-react';
@@ -44,6 +44,7 @@ const NODE_TYPES = { object: ObjectTypeNode };
 
 export function SidebarCanvas() {
   const [nodes, setNodes, onNodesChange] = useNodesState<ObjectNode>(INITIAL_NODES);
+  const [edges, , connections] = useFlowEdges(EDGES);
   const [showProperties, setShowProperties] = useState(true);
   const selected = nodes.find((node) => node.selected);
 
@@ -57,7 +58,8 @@ export function SidebarCanvas() {
         <ShowPropertiesContext value={showProperties}>
           <FlowCanvas<ObjectNode>
             nodes={nodes}
-            edges={EDGES}
+            edges={edges}
+            {...connections}
             onNodesChange={onNodesChange}
             nodeTypes={NODE_TYPES}
             zoomOnScroll={false}

@@ -1,0 +1,82 @@
+---
+title: Flow Connections
+description: Hooks that add, move and remove connections, and a context menu for nodes, edges and the canvas.
+---
+
+import { FlowConnections } from '@/demos/flow-connections';
+
+<ComponentPreview name="flow-connections" className="p-0">
+  <FlowConnections />
+</ComponentPreview>
+
+Drag from a handle to a handle to connect. Drag the end of a connection to another handle to move it, or drop it on the canvas to remove it. Select a node or connection and press Backspace to delete it. Right-click a node, a connection or the canvas for its actions.
+
+## Installation
+
+Connections:
+
+<RegistryInstall item="use-flow-edges" />
+
+Context menu:
+
+<RegistryInstall item="use-flow-context-menu" />
+
+## Usage
+
+`useFlowEdges` keeps the edges and returns the handlers that change them. Spread the handlers on the canvas.
+
+```tsx
+import { useFlowEdges } from '@/hooks/use-flow-edges';
+
+function Editor() {
+  const [edges, setEdges, connections] = useFlowEdges(initialEdges);
+
+  return <FlowCanvas defaultNodes={nodes} edges={edges} {...connections} />;
+}
+```
+
+`useFlowContextMenu` records what was right-clicked. Wrap the canvas in Ferrite's `ContextMenu` and choose the items from the target. The actions use `useReactFlow`, so the menu must be inside `ReactFlowProvider`.
+
+```tsx
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from '@/components/ui/context-menu';
+import { getConnectedEdges, useReactFlow } from '@xyflow/react';
+import { useFlowContextMenu } from '@/hooks/use-flow-context-menu';
+
+function Editor() {
+  const [target, menu] = useFlowContextMenu();
+  const { deleteElements, getEdges } = useReactFlow();
+
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger className="size-full">
+        <FlowCanvas edges={edges} {...connections} {...menu} />
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        {target.kind === 'edge' && (
+          <ContextMenuItem intent="danger" onClick={() => deleteElements({ edges: [target.edge] })}>
+            Delete connection
+          </ContextMenuItem>
+        )}
+        {target.kind === 'node' && (
+          <ContextMenuItem onClick={() => deleteElements({ edges: getConnectedEdges([target.node], getEdges()) })}>
+            Disconnect
+          </ContextMenuItem>
+        )}
+      </ContextMenuContent>
+    </ContextMenu>
+  );
+}
+```
+
+Pass `isValidConnection` to the canvas to refuse a connection. The demo refuses a connection from a node to itself.
+
+```tsx
+<FlowCanvas isValidConnection={(connection) => connection.source !== connection.target} />
+```
+
+## API
+
+| Hook | Returns |
+| --- | --- |
+| `useFlowEdges(initialEdges)` | `[edges, setEdges, handlers]`. `handlers` holds `onEdgesChange`, `onConnect`, `onReconnect` and `onReconnectEnd` |
+| `useFlowContextMenu()` | `[target, handlers]`. `target.kind` is `node`, `edge` or `pane`. `handlers` holds `onNodeContextMenu`, `onEdgeContextMenu` and `onPaneContextMenu` |

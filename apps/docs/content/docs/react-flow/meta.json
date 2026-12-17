@@ -5,6 +5,7 @@
     "flow-node",
     "flow-handle",
     "flow-edge",
+    "flow-connections",
     "flow-group",
     "flow-toolbar",
     "flow-legend",
