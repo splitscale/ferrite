@@ -1,0 +1,32 @@
+---
+title: Map Controls
+description: Buttons for moving around the map.
+---
+
+import { MapControlsDemo } from '@/demos/map-controls';
+
+<ComponentPreview name="map-controls" className="p-0">
+  <MapControlsDemo />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="map-controls" />
+
+## Usage
+
+```tsx
+<MapControls position="bottom-right" showCompass showLocate showFullscreen />
+```
+
+Add your own buttons as children with `MapControlButton`.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `position` | `'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'bottom-right'` |
+| `showZoom` | `boolean` | `true` |
+| `showCompass`, `showLocate`, `showFullscreen` | `boolean` | `false` |
+| `onLocate` | `(position) => void` | |
+| `onLocateError` | `(error) => void` | |

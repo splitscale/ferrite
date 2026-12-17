@@ -1,0 +1,38 @@
+---
+title: Overview
+description: Composable parts for building maps with MapLibre.
+---
+
+import { MapArcDemo } from '@/demos/map-arc';
+
+<ComponentPreview name="map-arc" className="p-0">
+  <MapArcDemo />
+</ComponentPreview>
+
+Every part goes inside `Map` and draws one thing. Combine them to build the map you need.
+
+## Parts
+
+| Part | Use it for |
+| --- | --- |
+| [`Map`](/docs/map/map) | The map itself, with light and dark styles |
+| [`MapMarker`](/docs/map/map-marker) | A point with your own content, a tooltip and a popup |
+| [`MapPopup`](/docs/map/map-popup) | A popup at any position |
+| [`MapControls`](/docs/map/map-controls) | Zoom, compass, location and fullscreen buttons |
+| [`MapRoute`](/docs/map/map-route) | A line along coordinates, with progress |
+| [`MapArc`](/docs/map/map-arc) | Curved lines between places |
+| [`MapGeoJSON`](/docs/map/map-geojson) | Regions and shapes |
+| [`MapClusterLayer`](/docs/map/map-cluster-layer) | Many points, grouped when they are close |
+| [`MapDots`](/docs/map/map-dots) | Regions drawn as a dot grid |
+
+## Installation
+
+<RegistryInstall item="map" />
+
+## Map tiles
+
+The default styles come from [OpenFreeMap](https://openfreemap.org), which needs no key. Keep the attribution visible. To use another provider, pass its style URLs to `styles`.
+
+## Credits
+
+These parts are adapted from [mapcn](https://www.mapcn.dev) (MIT) and drawn by [MapLibre GL JS](https://maplibre.org) (BSD-3-Clause).

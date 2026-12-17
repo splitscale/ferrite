@@ -1,0 +1,36 @@
+---
+title: Map Popup
+description: A popup at any position on the map.
+---
+
+import { MapPopupDemo } from '@/demos/map-popup';
+
+<ComponentPreview name="map-popup" className="p-0">
+  <MapPopupDemo />
+</ComponentPreview>
+
+## Installation
+
+<RegistryInstall item="map-popup" />
+
+## Usage
+
+```tsx
+{isOpen ? (
+  <MapPopup longitude={-73.98} latitude={40.75} closeButton onClose={() => setIsOpen(false)}>
+    Manhattan
+  </MapPopup>
+) : null}
+```
+
+Render it to open it. Use `onClose` to remove it when the reader closes it or clicks the map.
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `longitude`, `latitude` | `number` | required |
+| `closeButton` | `boolean` | `false` |
+| `closeOnClick` | `boolean` | `true` |
+| `offset` | `Offset` | `16` |
+| `onClose` | `() => void` | |
