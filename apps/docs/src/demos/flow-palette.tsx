@@ -1,6 +1,8 @@
 'use client';
 
 import {
+  ContextMenu,
+  ContextMenuTrigger,
   Sidebar,
   SidebarContent,
   SidebarGroup,
@@ -18,12 +20,15 @@ import {
   FlowNodeTitle,
   FlowPalette,
   FlowPaletteItem,
+  useFlowContextMenu,
   useFlowDrop,
+  useFlowEdges,
   type FlowDrop,
 } from '@splitscale/ferrite-flow';
 import { ReactFlowProvider, useNodesState, type Node, type NodeProps } from '@xyflow/react';
 import { Filter, Merge, Upload } from 'lucide-react';
 import { useCallback } from 'react';
+import { FlowConnectionMenu } from '@/components/flow-connection-menu';
 
 const STEPS = { filter: { label: 'Filter', icon: Filter }, join: { label: 'Join', icon: Merge }, export: { label: 'Export', icon: Upload } } as const;
 type StepType = keyof typeof STEPS;
@@ -58,6 +63,8 @@ function PaletteCanvas() {
     [setNodes],
   );
   const drop = useFlowDrop(addNode);
+  const [edges, , connections] = useFlowEdges([]);
+  const [target, menu] = useFlowContextMenu();
 
   return (
     <SidebarProvider contained className="h-80 rounded-md border border-border">
@@ -79,15 +86,23 @@ function PaletteCanvas() {
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
-      <FlowCanvas
-        nodes={nodes}
-        onNodesChange={onNodesChange}
-        nodeTypes={NODE_TYPES}
-        zoomOnScroll={false}
-        preventScrolling={false}
-        fitViewOptions={{ maxZoom: 1 }}
-        {...drop}
-      />
+      <ContextMenu>
+        <ContextMenuTrigger className="size-full">
+          <FlowCanvas
+            nodes={nodes}
+            edges={edges}
+            onNodesChange={onNodesChange}
+            {...connections}
+            {...menu}
+            nodeTypes={NODE_TYPES}
+            zoomOnScroll={false}
+            preventScrolling={false}
+            fitViewOptions={{ maxZoom: 1 }}
+            {...drop}
+          />
+        </ContextMenuTrigger>
+        <FlowConnectionMenu target={target} />
+      </ContextMenu>
     </SidebarProvider>
   );
 }
