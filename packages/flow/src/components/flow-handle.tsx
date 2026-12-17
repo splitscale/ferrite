@@ -1,6 +1,6 @@
 "use client";
 
-import { Handle, type HandleProps, type HandleType } from "@xyflow/react";
+import { Handle, useNodeConnections, type HandleProps, type HandleType } from "@xyflow/react";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { cn, TooltipContent } from "@splitscale/ferrite";
@@ -8,7 +8,7 @@ import { FLOW_HANDLE_KIND_LABEL, SIDE_POSITION } from "@/lib/constants/flow";
 import type { FlowSide } from "@/lib/types/flow";
 
 export const flowHandleVariants = cva(
-  "group/handle size-2.5 border transition-colors [--xy-handle-background-color:var(--frte-surface-raised)] before:absolute before:-inset-2 before:content-[''] hover:[--xy-handle-background-color:currentColor] [&.connectingto]:[--xy-handle-background-color:currentColor]",
+  "group/handle size-2.5 border transition-colors [--xy-handle-background-color:var(--frte-surface-raised)] before:absolute before:-inset-2 before:content-[''] hover:[--xy-handle-background-color:currentColor] [&.connectingto]:[--xy-handle-background-color:currentColor] data-[full]:opacity-50",
   {
     variants: {
       shape: {
@@ -30,19 +30,34 @@ export const flowHandleVariants = cva(
 export type FlowHandleProps = Omit<HandleProps, "position"> &
   VariantProps<typeof flowHandleVariants> & {
     side: FlowSide;
+    maxConnections?: number;
     className?: string;
   };
 
-export function FlowHandle({ className, side, shape, intent, ...props }: FlowHandleProps) {
+type FlowHandleBaseProps = Omit<FlowHandleProps, "maxConnections"> & { full?: boolean };
+
+function FlowHandleBase({ className, side, shape, intent, full, ...props }: FlowHandleBaseProps) {
   return (
     <Handle
       data-slot="flow-handle"
       data-side={side}
+      data-full={full ? "" : undefined}
       position={SIDE_POSITION[side]}
       className={cn(flowHandleVariants({ shape, intent }), className)}
       {...props}
     />
   );
+}
+
+function FlowHandleWithLimit({ maxConnections, isConnectable = true, ...props }: FlowHandleBaseProps & { maxConnections: number }) {
+  const connections = useNodeConnections({ handleType: props.type, handleId: props.id ?? undefined });
+  const full = connections.length >= maxConnections;
+  return <FlowHandleBase {...props} full={full} isConnectable={isConnectable && !full} />;
+}
+
+export function FlowHandle({ maxConnections, ...props }: FlowHandleProps) {
+  if (maxConnections === undefined) return <FlowHandleBase {...props} />;
+  return <FlowHandleWithLimit maxConnections={maxConnections} {...props} />;
 }
 
 export function FlowHandleLabel({ className, ...props }: ComponentProps<"span">) {
