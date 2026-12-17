@@ -198,7 +198,7 @@ Then open `http://localhost:3000/docs`.
 | `bun run build` | Builds all packages with tsdown |
 | `bun run typecheck` | Type-checks all packages |
 | `bun run test` | Runs the data grid tests with Vitest |
-| `bun run registry` | Generates `registry.json` and builds the registry into `apps/docs/public/r` |
+| `bun run registry` | Generates `registry.json` from the package source and builds the registry into `apps/docs/public/r`. The output is not committed |
 | `bun run docs:build` | Builds the packages, the registry, and the docs site |
 
 Project conventions are in [`.ts-practices.md`](.ts-practices.md).
