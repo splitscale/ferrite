@@ -13,7 +13,8 @@ export function useZoomPan({ frameRef, content }: { frameRef: RefObject<HTMLDivE
   const drag = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
-    if (content && isFitted) setState((current) => fitZoom({ content, frame, rotation: current.rotation }));
+    const hasFrame = frame.width > 0 && frame.height > 0;
+    if (content && isFitted && hasFrame) setState((current) => fitZoom({ content, frame, rotation: current.rotation }));
   }, [content, frame, isFitted]);
 
   const center = { x: frame.width / 2, y: frame.height / 2 };
@@ -73,6 +74,7 @@ export function useZoomPan({ frameRef, content }: { frameRef: RefObject<HTMLDivE
     actualSize,
     rotateRight,
     isDragging: drag.current !== null,
+    isReady: frame.width > 0 && frame.height > 0,
     handlers: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp },
   };
 }

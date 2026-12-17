@@ -74,7 +74,7 @@ export function ImageViewer({ alt, className, ...props }: ImageViewerProps) {
           draggable={false}
           onLoad={(event) => readImage(event.currentTarget)}
           onError={() => setLoad("failed")}
-          className={cn("absolute top-0 left-0 max-w-none origin-top-left", load !== "ready" && "invisible")}
+          className={cn("absolute top-0 left-0 max-w-none origin-top-left", (load !== "ready" || !view.isReady) && "invisible")}
           style={{
             width: content?.width,
             height: content?.height,
