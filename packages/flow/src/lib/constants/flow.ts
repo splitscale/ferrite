@@ -96,7 +96,7 @@ export const ANCHOR_HANDLES = [
   { type: "target", position: Position.Left },
   { type: "source", position: Position.Right },
 ] as const;
-export const RECONNECT_RADIUS_PX = 8;
+export const RECONNECT_RADIUS_PX = 10;
 export const GHOST_EDGE_PREFIX = "ghost-";
 export const PARKED_EDGE_PREFIX = "parked-";
 export const GHOST_EDGE_CLASS = "pointer-events-none opacity-50";
