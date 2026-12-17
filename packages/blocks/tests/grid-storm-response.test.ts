@@ -1,44 +1,36 @@
 import { describe, expect, it } from "vitest";
-import { FEEDERS, STOP_WORK_GUST_KMH } from "@/lib/constants/grid-storm-response";
-import {
-  assessFeeders,
-  buildFeeder,
-  getDispatchChecks,
-  getExposure,
-  getGustKmh,
-  getGustZones,
-  getStandDownHour,
-  isUrgent,
-} from "@/lib/helpers/grid-storm-response";
+import { STOP_WORK_GUST_KMH } from "@/lib/constants/grid-storm-response";
+import { SPANS, SUBSTATIONS, assessLines, getDispatchChecks, getExposure, getGustCells, getGustKmh, getStandDownHour, needsWork } from "@/lib/helpers/grid-storm-response";
 
-const feeders = FEEDERS.map(buildFeeder);
-const assess = (clearedSpanIds: ReadonlySet<string>) => assessFeeders({ feeders, clearedSpanIds });
-
-describe("grid storm response", () => {
-  it("draws each gust band where the wind reaches that speed", () => {
-    getGustZones(12).forEach(({ gustKmh, coordinates }) => {
-      const [edge] = coordinates;
-      if (!edge) throw new Error("band has no edge");
-      expect(getGustKmh({ position: edge, hour: 12 })).toBeCloseTo(gustKmh, 0);
-    });
+describe("transmission storm readiness", () => {
+  it("uses real network data with substations and tree spans", () => {
+    expect(assessLines(new Set()).length).toBeGreaterThan(100);
+    expect(SUBSTATIONS.length).toBeGreaterThan(20);
+    expect(SPANS.filter(needsWork).length).toBeGreaterThan(0);
   });
 
-  it("spreads circuits over every risk tier", () => {
-    expect(new Set(assess(new Set()).map(({ tier }) => tier))).toEqual(new Set(["high", "elevated", "normal"]));
+  it("spreads lines over every risk tier", () => {
+    expect(new Set(assessLines(new Set()).map(({ tier }) => tier))).toEqual(new Set(["high", "elevated", "normal"]));
   });
 
-  it("lowers expected customer minutes when spans are cleared, not customers", () => {
-    const before = getExposure(assess(new Set()));
-    const urgent = feeders.flatMap(({ spans }) => spans.filter(isUrgent).map(({ id }) => id));
-    const after = getExposure(assess(new Set(urgent)));
+  it("lowers risk when spans are trimmed", () => {
+    const before = getExposure(assessLines(new Set()));
+    const after = getExposure(assessLines(new Set(SPANS.map(({ id }) => id))));
     expect(after.customerMinutes).toBeLessThan(before.customerMinutes);
-    expect(after.customers).toBe(before.customers);
+  });
+
+  it("covers the area with gust cells that follow the storm", () => {
+    const early = getGustCells(0);
+    const peak = getGustCells(15);
+    expect(early.length).toBeGreaterThan(200);
+    expect(Math.max(...peak.map(({ gustKmh }) => gustKmh))).toBeGreaterThan(Math.max(...early.map(({ gustKmh }) => gustKmh)));
   });
 
   it("stands crews down at the first hour over the wind limit", () => {
-    const hour = getStandDownHour(feeders);
+    const lines = assessLines(new Set());
+    const hour = getStandDownHour(lines);
     if (hour === null) throw new Error("the storm never reaches the grid");
-    const gustAt = (at: number) => Math.max(...feeders.flatMap(({ coordinates }) => coordinates.map((position) => getGustKmh({ position, hour: at }))));
+    const gustAt = (at: number) => Math.max(...lines.flatMap(({ coordinates }) => coordinates.map((position) => getGustKmh({ position, hour: at }))));
     expect(gustAt(hour)).toBeGreaterThan(STOP_WORK_GUST_KMH);
     expect(gustAt(hour - 0.5)).toBeLessThanOrEqual(STOP_WORK_GUST_KMH);
   });

@@ -3,39 +3,35 @@ import type { RISK_TIERS } from "@/lib/constants/grid-storm-response";
 
 export type RiskTier = keyof typeof RISK_TIERS;
 
-export type Substation = MapPosition & { id: string; name: string; capacityMva: number };
+export type GridSubstationData = { id: string; kv: number; customers: number; longitude: number; latitude: number };
 
-export type VegetationSpan = {
+export type GridLineData = {
   id: string;
-  segment: number;
-  clearanceM: number;
-  species: string;
-  growthMPerYear: number;
+  kv: number;
+  from: string | null;
+  to: string | null;
+  coordinates: [number, number][];
+  spans: (readonly [segment: number, clearanceDm: number])[];
 };
 
-export type CriticalFacility = { name: string; kind: "Hospital" | "Water plant" | "Emergency operations"; segment: number };
+export type TreeSpan = MapPosition & { id: string; lineId: string; clearanceM: number; thresholdM: number };
 
-export type FeederDefinition = {
+export type AssessedLine = {
   id: string;
-  substationId: string;
-  customers: number;
-  yearsSinceTrim: number;
-  pathKm: readonly (readonly [eastKm: number, northKm: number])[];
-  spans: readonly VegetationSpan[];
-  facilities: readonly CriticalFacility[];
-};
-
-export type Feeder = Omit<FeederDefinition, "pathKm" | "spans" | "facilities"> & {
+  kv: number;
   coordinates: MapCoordinates[];
   lengthKm: number;
-  spans: (VegetationSpan & MapPosition)[];
-  facilities: (CriticalFacility & MapPosition)[];
+  substationIds: string[];
+  spans: TreeSpan[];
+  openSpans: TreeSpan[];
+  peakGustKmh: number;
+  tightestM: number | null;
+  score: number;
+  tier: RiskTier;
 };
 
-export type FeederRisk = { score: number; tier: RiskTier; peakGustKmh: number; openSpans: Feeder["spans"] };
+export type GustCell = { id: string; coordinates: MapCoordinates[]; gustKmh: number };
 
-export type AssessedFeeder = Feeder & FeederRisk;
+export type GridLayer = "lines" | "spans" | "substations" | "gusts";
 
-export type GridLayer = "storm" | "feeders" | "substations";
-
-export type GridLink = "spans" | "facilities";
+export type WorkOrder = { reference: string; spanIds: string[]; crews: number; hour: number };

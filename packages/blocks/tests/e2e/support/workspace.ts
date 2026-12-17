@@ -14,7 +14,7 @@ export class WorkspacePage {
     this.log = page.locator("[data-slot=activity-log] li");
     this.failedChecks = page.locator("[data-slot=action-form] li", { has: page.getByLabel("Not met") });
     this.map = page.locator("[data-slot=map]");
-    this.selection = page.getByRole("complementary", { name: "Selection" });
+    this.selection = page.getByRole("region", { name: "Selection" }).or(page.getByRole("complementary", { name: "Selection" }));
   }
 
   static async open({ page, block }: { page: Page; block: string }): Promise<WorkspacePage> {
@@ -45,7 +45,7 @@ export class WorkspacePage {
   }
 
   async drawArea(corners: readonly (readonly [x: number, y: number])[]): Promise<void> {
-    await this.page.getByRole("button", { name: "Draw area" }).click();
+    await this.page.getByRole("button", { name: /^Draw( area)?$/ }).click();
     const box = await this.map.boundingBox();
     if (!box) throw new Error("map has no size");
     for (const [x, y] of corners) await this.page.mouse.click(box.x + box.width * x, box.y + box.height * y);

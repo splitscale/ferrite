@@ -1,27 +1,30 @@
 import { expect, test } from "@playwright/test";
 import { WorkspacePage } from "@/support/workspace";
 
-test.describe("grid storm response", () => {
-  test("drawing an area selects the circuits inside it", async ({ page }) => {
+test.describe("transmission storm readiness", () => {
+  test("drawing an area selects the lines inside it", async ({ page }) => {
     const workspace = await WorkspacePage.open({ page, block: "grid-storm-response" });
-    await page.getByRole("button", { name: "Clear" }).click();
-    await workspace.drawArea([[0.35, 0.3], [0.6, 0.3], [0.6, 0.8], [0.35, 0.8]]);
-    await expect(workspace.figure("Circuits selected")).toHaveText("5");
+    await workspace.drawArea([[0.35, 0.3], [0.6, 0.3], [0.6, 0.7], [0.35, 0.7]]);
+    await expect(workspace.selection).toContainText("transmission lines");
   });
 
-  test("dispatching crews lowers the expected customer minutes", async ({ page }) => {
+  test("the histogram filters lines to one voltage", async ({ page }) => {
     const workspace = await WorkspacePage.open({ page, block: "grid-storm-response" });
-    const before = await workspace.figure("Expected customer minutes").innerText();
-    await workspace.fill({ label: "Crews", value: 6 });
+    await page.getByRole("tab", { name: "Histogram" }).click();
+    await page.getByRole("button", { name: /^230/ }).click();
+    await page.getByRole("button", { name: "Filter to" }).click();
+    await page.getByRole("tab", { name: "Layers" }).click();
+    await expect(page.getByText(/Showing only 230/)).toBeVisible();
+  });
+
+  test("creating work orders logs them", async ({ page }) => {
+    const workspace = await WorkspacePage.open({ page, block: "grid-storm-response" });
+    await page.getByRole("tab", { name: "Histogram" }).click();
+    await page.getByRole("button", { name: /^High/ }).click();
+    await page.getByRole("button", { name: /objects$/ }).click();
+    await workspace.fill({ label: "Crews", value: 8 });
     await workspace.submit.click();
-    await expect(workspace.log).toHaveCount(1);
-    await expect(workspace.figure("Expected customer minutes")).not.toHaveText(before);
-  });
-
-  test("more crews than are on call cannot be sent", async ({ page }) => {
-    const workspace = await WorkspacePage.open({ page, block: "grid-storm-response" });
-    await workspace.fill({ label: "Crews", value: 12 });
-    await expect(workspace.failedChecks).toHaveText(/12 of 8 tree crews/);
-    await expect(workspace.submit).toBeDisabled();
+    await page.getByRole("tab", { name: /Work orders/ }).click();
+    await expect(page.getByText(/Sent to work management/)).toBeVisible();
   });
 });

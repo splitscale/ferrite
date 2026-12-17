@@ -1,138 +1,87 @@
 "use client";
 
 import { Zap } from "lucide-react";
-import { useMemo, useState } from "react";
-import { MapLegend, MapLegendItem, MapTimeline, isLineInRing, useMapPlayback, type MapCoordinates } from "@splitscale/ferrite-map";
-import { DispatchPanel } from "@/components/grid-storm-response/dispatch-panel";
-import { StormMap } from "@/components/grid-storm-response/storm-map";
-import { LayerPanel } from "@/components/shared/layer-panel";
-import { ObjectList } from "@/components/shared/object-list";
-import { ObjectRow } from "@/components/shared/object-row";
-import { Stat } from "@/components/shared/stat";
-import { StatusDot } from "@/components/shared/status-dot";
-import { Workspace, WorkspaceBody, WorkspaceFigures, WorkspaceFooter, WorkspaceHeader, WorkspaceSection } from "@/components/shared/workspace";
-import { useActivityLog } from "@/hooks/use-activity-log";
+import { useCallback, useMemo, useState } from "react";
+import { MapTimeline, isLineInRing, useMapPlayback, type MapCoordinates } from "@splitscale/ferrite-map";
+import { GridLeftPanel } from "@/components/grid-storm-response/grid-left-panel";
+import { GridMap } from "@/components/grid-storm-response/grid-map";
+import { GridSelectionPanel } from "@/components/grid-storm-response/grid-selection-panel";
+import { Console, ConsoleFigure, ConsoleHeader, ConsoleMap, ConsoleTimeline } from "@/components/shared/console";
+import { useHistogramFilter } from "@/hooks/use-histogram-filter";
 import { useToggleSet } from "@/hooks/use-toggle-set";
-import { FEEDERS, GUST_BANDS, RISK_TIERS, STORM_HOURS, SUBSTATIONS } from "@/lib/constants/grid-storm-response";
-import { assessFeeders, buildFeeder, formatClock, getExposure, getGustZones } from "@/lib/helpers/grid-storm-response";
-import type { GridLayer, GridLink } from "@/lib/types/grid-storm-response";
+import { RISK_TIERS, STORM_HOURS } from "@/lib/constants/grid-storm-response";
+import { assessLines, formatStormTime, formatTick, getExposure, getGustCells, getStandDownHour } from "@/lib/helpers/grid-storm-response";
+import type { AssessedLine, GridLayer, WorkOrder } from "@/lib/types/grid-storm-response";
 
-const GRID_FEEDERS = FEEDERS.map(buildFeeder);
-const FIRST_HOUR = 8;
-const FIRST_CIRCUITS = ["THO-01", "SEF-01"];
+const FIRST_HOUR = 6;
+const FIRST_ORDER = 58_210;
+const readLine = (line: AssessedLine, property: string) => (property === "kv" ? `${line.kv}` : RISK_TIERS[line.tier].label);
 
 export function GridStormResponse() {
   const playback = useMapPlayback({ min: STORM_HOURS.start, max: STORM_HOURS.end, step: STORM_HOURS.step, initial: FIRST_HOUR });
-  const layers = useToggleSet<GridLayer>(["storm", "feeders", "substations"]);
-  const selection = useToggleSet<string>(FIRST_CIRCUITS);
-  const links = useToggleSet<GridLink>(["spans", "facilities"]);
-  const log = useActivityLog({ prefix: "WO", firstNumber: 58_210 });
-  const [clearedSpanIds, setClearedSpanIds] = useState<ReadonlySet<string>>(new Set());
-  const feeders = useMemo(() => assessFeeders({ feeders: GRID_FEEDERS, clearedSpanIds }), [clearedSpanIds]);
-  const gustZones = useMemo(() => getGustZones(playback.value), [playback.value]);
-  const selected = feeders.filter(({ id }) => selection.values.has(id));
-  const exposure = getExposure(selected.length > 0 ? selected : feeders);
+  const layers = useToggleSet<GridLayer>(["lines", "spans", "substations", "gusts"]);
+  const selection = useToggleSet<string>([]);
+  const [orders, setOrders] = useState<WorkOrder[]>([]);
+  const trimmed = useMemo(() => new Set(orders.flatMap(({ spanIds }) => spanIds)), [orders]);
+  const lines = useMemo(() => assessLines(trimmed), [trimmed]);
+  const histogram = useHistogramFilter({ items: lines, read: readLine });
+  const gustCells = useMemo(() => getGustCells(playback.value), [playback.value]);
+  const selected = lines.filter(({ id }) => selection.values.has(id));
+  const exposure = getExposure(lines);
 
-  const selectInside = (ring: readonly MapCoordinates[]) =>
-    selection.replace(new Set(feeders.filter(({ coordinates }) => isLineInRing(coordinates, ring)).map(({ id }) => id)));
-  const dispatch = ({ spanIds, crews }: { spanIds: readonly string[]; crews: number }) => {
-    setClearedSpanIds((current) => new Set([...current, ...spanIds]));
-    log.record({ title: `${crews} crews to trim ${spanIds.length} spans`, target: "work management" });
-  };
+  const selectInside = useCallback(
+    (ring: readonly MapCoordinates[]) =>
+      selection.replace(new Set(histogram.visible.filter(({ coordinates }) => isLineInRing(coordinates, ring)).map(({ id }) => id))),
+    [histogram.visible, selection],
+  );
+  const dispatch = ({ spanIds, crews }: { spanIds: string[]; crews: number }) =>
+    setOrders((current) => [...current, { reference: `WO-${FIRST_ORDER + current.length}`, spanIds, crews, hour: playback.value }]);
 
   return (
-    <Workspace>
-      <WorkspaceHeader icon={<Zap />} title="Grid storm response" description="Which circuits will trees take out, and can crews trim them first?">
-        <WorkspaceFigures aria-label={selected.length > 0 ? "Selected circuits" : "All circuits"}>
-          <Stat label={selected.length > 0 ? "Circuits selected" : "Circuits"}>{selected.length || feeders.length}</Stat>
-          <Stat label="Customers">{exposure.customers.toLocaleString("en-US")}</Stat>
-          <Stat label="Expected customer minutes">{Math.round(exposure.customerMinutes).toLocaleString("en-US")}</Stat>
-          <Stat label="SAIDI impact">{exposure.saidiMinutes.toFixed(1)} min</Stat>
-        </WorkspaceFigures>
-      </WorkspaceHeader>
-      <WorkspaceBody>
-        <LayerPanel<GridLayer>
-          visible={layers.values}
-          onToggle={layers.toggle}
-          layers={[
-            {
-              id: "storm",
-              label: "Storm forecast",
-              legend: (
-                <MapLegend>
-                  {GUST_BANDS.map(({ id, label, intent }) => (
-                    <MapLegendItem key={id} intent={intent}>
-                      {label}
-                    </MapLegendItem>
-                  ))}
-                </MapLegend>
-              ),
-            },
-            {
-              id: "feeders",
-              label: "Circuits by risk",
-              count: feeders.length,
-              legend: (
-                <MapLegend>
-                  {Object.values(RISK_TIERS).map(({ label, intent, range }) => (
-                    <MapLegendItem key={label} intent={intent} shape="line">
-                      {label}, {range}
-                    </MapLegendItem>
-                  ))}
-                </MapLegend>
-              ),
-            },
-            { id: "substations", label: "Substations", count: SUBSTATIONS.length },
-          ]}
-        >
-          <WorkspaceSection title="Circuits">
-            <ObjectList>
-            {feeders.map(({ id, score, tier, customers }) => (
-              <ObjectRow
-                key={id}
-                icon={<StatusDot intent={RISK_TIERS[tier].intent} />}
-                title={id}
-                detail={`${customers.toLocaleString("en-US")} customers`}
-                trailing={score}
-                selected={selection.values.has(id)}
-                onClick={() => selection.toggle(id)}
-              />
-            ))}
-            </ObjectList>
-          </WorkspaceSection>
-        </LayerPanel>
-        <StormMap
-          feeders={feeders}
+    <Console>
+      <ConsoleHeader icon={<Zap />} title="Transmission storm readiness">
+        <ConsoleFigure label="Lines at risk">{lines.filter(({ tier }) => tier !== "normal").length}</ConsoleFigure>
+        <ConsoleFigure label="Customers behind them">{exposure.customers.toLocaleString("en-US")}</ConsoleFigure>
+        <ConsoleFigure label="SAIDI if they trip">{exposure.saidiMinutes.toFixed(1)} min</ConsoleFigure>
+        <ConsoleFigure label="Crews stand down">{formatStormTime(getStandDownHour(lines) ?? STORM_HOURS.end)}</ConsoleFigure>
+      </ConsoleHeader>
+      <ConsoleMap>
+        <GridMap
+          lines={histogram.visible}
           selected={selected}
-          clearedSpanIds={clearedSpanIds}
-          gustZones={gustZones}
+          trimmed={trimmed}
+          gustCells={gustCells}
           layers={layers.values}
-          links={links.values}
-          onToggleFeeder={selection.toggle}
+          onToggleLine={selection.toggle}
           onSelectInside={selectInside}
           onClear={() => selection.replace(new Set())}
+          onSelectMany={(ids) => selection.replace(new Set(ids))}
         />
-        <DispatchPanel
+        <GridLeftPanel lines={lines} visible={histogram.visible.length} layers={layers} histogram={histogram} onSelectPicks={(ids) => selection.replace(new Set(ids))} />
+        <GridSelectionPanel
           selected={selected}
+          orders={orders}
           hour={playback.value}
-          links={links.values}
-          entries={log.entries}
-          onToggleLink={links.toggle}
           onDispatch={dispatch}
+          onClear={() => selection.replace(new Set())}
+          onSelect={(id) => selection.replace(new Set([id]))}
         />
-      </WorkspaceBody>
-      <WorkspaceFooter>
+      </ConsoleMap>
+      <ConsoleTimeline>
         <MapTimeline
           value={playback.value}
           min={STORM_HOURS.start}
           max={STORM_HOURS.end}
           step={STORM_HOURS.step}
+          tickEvery={STORM_HOURS.tickEvery}
           onValueChange={playback.setValue}
-          formatValue={formatClock}
+          formatValue={formatStormTime}
+          formatTick={formatTick}
           isPlaying={playback.isPlaying}
           onPlayToggle={playback.toggle}
+          events={orders.map(({ reference, hour }) => ({ time: hour, label: reference, intent: "primary" }))}
         />
-      </WorkspaceFooter>
-    </Workspace>
+      </ConsoleTimeline>
+    </Console>
   );
 }

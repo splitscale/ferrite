@@ -3,8 +3,8 @@ export const BLOCK_CATEGORIES = ['Control plane', 'Analytics', 'Visualization', 
 export const BLOCKS = [
   {
     name: 'grid-storm-response',
-    title: 'Grid storm response',
-    description: 'Draw over the storm path, see which circuits trees threaten, and send crews before the wind stops work.',
+    title: 'Transmission storm readiness',
+    description: 'Real transmission lines and tree cover east of Tampa under a forecast storm. Find the spans to trim before crews stand down.',
     category: 'Control plane',
   },
   {
