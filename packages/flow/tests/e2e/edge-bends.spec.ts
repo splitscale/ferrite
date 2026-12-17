@@ -5,8 +5,9 @@ const PATH = 'flow-connections';
 const EDGE = 'orders-filter';
 const SAMPLE_STEP_PX = 2;
 const MIN_RADIUS_PX = 12;
+const STRAIGHT_BELOW = { right: 60, down: 90 } as const;
 const STEEP_DROPS = [
-  { right: 10, down: 60 },
+  { right: 60, down: 90 },
   { right: 40, down: 100 },
   { right: 120, down: 90 },
 ] as const;
@@ -35,7 +36,7 @@ test.describe('edge bends', () => {
       const start = await centerOf(canvas.handle({ node: 'orders', type: 'source' }));
 
       await canvas.dragLocator({
-        from: canvas.updater({ edge: EDGE, end: 'target' }),
+        from: await canvas.edgeEnd({ edge: EDGE, end: 'target' }),
         to: { x: start.x + right, y: start.y + down },
       });
       await expect(canvas.anchors).toHaveCount(1);
@@ -47,11 +48,36 @@ test.describe('edge bends', () => {
 });
 
 test.describe('cursor', () => {
-  test('line ends and the canvas use the default cursor', async ({ page }) => {
+  test('edge handles and the canvas use the default cursor', async ({ page }) => {
     const canvas = await Canvas.open({ page, path: PATH });
 
-    await expect(canvas.updater({ edge: EDGE, end: 'source' })).toHaveCSS('cursor', 'default');
+    const handle = await canvas.edgeEnd({ edge: EDGE, end: 'source' });
+    await expect(handle.locator('circle').first()).toHaveCSS('cursor', 'default');
     const pane = await canvas.pane.evaluate((element) => getComputedStyle(element, '::before').cursor);
     expect(pane).toBe('default');
+  });
+});
+
+test.describe('edge routing', () => {
+  test('an end dropped straight below its source comes in from above', async ({ page }) => {
+    const canvas = await Canvas.open({ page, path: PATH });
+    const start = await centerOf(canvas.handle({ node: 'orders', type: 'source' }));
+
+    await canvas.dragLocator({
+      from: await canvas.edgeEnd({ edge: EDGE, end: 'target' }),
+      to: { x: start.x + STRAIGHT_BELOW.right, y: start.y + STRAIGHT_BELOW.down },
+    });
+    await expect(canvas.anchors).toHaveCount(1);
+
+    const { dx, dy } = await canvas
+      .edge(EDGE)
+      .locator('.react-flow__edge-path')
+      .evaluate((path: SVGPathElement) => {
+        const length = path.getTotalLength();
+        const [before, tip] = [path.getPointAtLength(length - 1), path.getPointAtLength(length)];
+        return { dx: tip.x - before.x, dy: tip.y - before.y };
+      });
+    expect(dy).toBeCloseTo(1, 1);
+    expect(dx).toBeCloseTo(0, 1);
   });
 });

@@ -41,7 +41,7 @@ export function createParkedEdge({
     fromHandle.type === "source"
       ? { source: fromNode.id, sourceHandle: handle, target: anchorId, targetHandle: null }
       : { source: anchorId, sourceHandle: null, target: fromNode.id, targetHandle: handle };
-  return { ...newEdge, id: `${PARKED_EDGE_PREFIX}${crypto.randomUUID()}`, ...ends };
+  return { ...newEdge, id: `${PARKED_EDGE_PREFIX}${crypto.randomUUID()}`, ...ends, selected: true };
 }
 
 export function parkEdgeEnd<EdgeType extends Edge>({
@@ -66,12 +66,11 @@ export function isParkedEdge(edge: Edge): boolean {
 }
 
 export function getLooseEnds({ source, target }: Pick<Edge, "source" | "target">): FlowLooseEnds {
-  return { start: isAnchorId(source), end: isAnchorId(target) };
+  return { source: isAnchorId(source), target: isAnchorId(target) };
 }
 
-export function getHeldLooseEnds({ fixedNode, fixedEnd }: { fixedNode: string; fixedEnd: HandleType }): FlowLooseEnds {
-  const fixed = isAnchorId(fixedNode);
-  return fixedEnd === "source" ? { start: fixed, end: true } : { start: true, end: fixed };
+export function selectOnly<Item extends { id: string; selected?: boolean }>({ items, id }: { items: Item[]; id?: string }): Item[] {
+  return items.map((item) => (Boolean(item.selected) === (item.id === id) ? item : { ...item, selected: item.id === id }));
 }
 
 export function isGhostEdgeId(id: string): boolean {

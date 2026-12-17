@@ -79,8 +79,15 @@ export class Canvas {
     );
   }
 
-  updater({ edge, end }: { edge: string; end: EdgeEnd }) {
-    return this.edge(edge).locator(`.react-flow__edgeupdater-${end}`);
+  grip({ edge, end }: { edge: string; end: EdgeEnd }) {
+    return this.edge(edge).locator(`[data-slot="flow-edge-grip"][data-end="${end}"]`);
+  }
+
+  async edgeEnd({ edge, end }: { edge: string; end: EdgeEnd }) {
+    const grip = this.grip({ edge, end });
+    if ((await grip.count()) === 0) await this.clickEdge(this.edge(edge));
+    await expect(grip).toHaveCount(1);
+    return grip;
   }
 
   async emptyPoint(side: 'bottom' | 'right' = 'bottom'): Promise<Point> {
@@ -126,6 +133,18 @@ export class Canvas {
       const point = new DOMPoint(mid.x, mid.y).matrixTransform(matrix);
       return { x: point.x, y: point.y };
     });
+  }
+
+  async edgeTip({ edge, end }: { edge: string; end: EdgeEnd }): Promise<Point> {
+    return this.edge(edge)
+      .locator('.react-flow__edge-path')
+      .evaluate((path: SVGPathElement, atEnd) => {
+        const tip = path.getPointAtLength(atEnd ? path.getTotalLength() : 0);
+        const matrix = path.getScreenCTM();
+        if (!matrix) throw new Error('edge is not rendered');
+        const point = new DOMPoint(tip.x, tip.y).matrixTransform(matrix);
+        return { x: point.x, y: point.y };
+      }, end === 'target');
   }
 
   async clickEdge(edge: Locator) {

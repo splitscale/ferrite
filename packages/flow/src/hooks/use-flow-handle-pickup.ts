@@ -14,7 +14,7 @@ export function useFlowHandlePickup({ type, id, enabled }: { type: HandleType; i
       if (!enabled || type !== "target" || !nodeId) return;
       const connections = excludeGhostConnections(getNodeConnections({ nodeId, type, handleId: id }));
       const edgeId = connections.at(-1)?.edgeId;
-      if (edgeId && pickUpEdgeEnd({ event, edgeId })) event.stopPropagation();
+      if (edgeId && pickUpEdgeEnd({ event, edgeId, end: type })) event.stopPropagation();
     },
     [enabled, type, id, nodeId, getNodeConnections],
   );

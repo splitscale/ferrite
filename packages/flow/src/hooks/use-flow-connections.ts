@@ -14,7 +14,6 @@ import { createElement, useCallback, useMemo, useRef, useState } from "react";
 import { FlowConnectionLine, type FlowEdgeStyle } from "@/components/flow-edge";
 import { useFlowEdges } from "@/hooks/use-flow-edges";
 import { useFlowHistory } from "@/hooks/use-flow-history";
-import { RECONNECT_RADIUS_PX } from "@/lib/constants/flow";
 import {
   createAnchor,
   createParkedEdge,
@@ -24,6 +23,7 @@ import {
   getReleasedAnchors,
   isAnchorId,
   parkEdgeEnd,
+  selectOnly,
   createGhostEdge,
   excludeGhostEdges,
   isGhostEdgeId,
@@ -69,9 +69,13 @@ export function useFlowConnections<EdgeType extends Edge = Edge>(
     (_event: unknown, edge: EdgeType) => {
       reconnecting.current = true;
       setLineStyle(edge.data as FlowEdgeStyle | undefined);
-      if (!isParkedEdge(edge)) setEdges((current) => [...current, createGhostEdge(edge)]);
+      setNodes((current) => selectOnly({ items: current }));
+      setEdges((current) => {
+        const selected = selectOnly({ items: current, id: edge.id });
+        return isParkedEdge(edge) ? selected : [...selected, createGhostEdge(edge)];
+      });
     },
-    [setEdges],
+    [setNodes, setEdges],
   );
   const removeGhosts = useCallback(
     () => setEdges((current) => excludeGhostEdges(current)),
@@ -113,9 +117,10 @@ export function useFlowConnections<EdgeType extends Edge = Edge>(
       if (isNearPoint({ point: position, origin: state.from })) return;
       const anchorId = placeAnchor(position);
       const edge = createParkedEdge({ fromNode, fromHandle, anchorId, newEdge });
-      setEdges((current) => [...current, edge as EdgeType]);
+      setNodes((current) => selectOnly({ items: current }));
+      setEdges((current) => [...selectOnly({ items: current, id: edge.id }), edge as EdgeType]);
     },
-    [placeAnchor, newEdge, setEdges, screenToFlowPosition],
+    [placeAnchor, newEdge, setNodes, setEdges, screenToFlowPosition],
   );
 
   const onReconnect = useCallback(
@@ -167,7 +172,6 @@ export function useFlowConnections<EdgeType extends Edge = Edge>(
       onBeforeDelete,
       onDelete,
       onPointerDownCapture,
-      reconnectRadius: RECONNECT_RADIUS_PX,
       connectionLineComponent,
     },
     { undo, redo },

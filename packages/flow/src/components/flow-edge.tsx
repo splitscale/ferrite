@@ -7,6 +7,8 @@ import {
   type BaseEdgeProps,
   type ConnectionLineComponentProps,
   type EdgeProps,
+  type HandleType,
+  type XYPosition,
 } from "@xyflow/react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { useId, type ComponentProps, type ReactNode } from "react";
@@ -22,23 +24,24 @@ import {
   DOT_DURATION_S,
   DOT_RADIUS_PX,
   FLOW_EDGE_DEFAULTS,
-  LOOSE_DOT_RADIUS_PX,
-  LOOSE_DOT_TIP_X,
+  GRIP_HIT_RADIUS_PX,
+  GRIP_RADIUS_PX,
   NO_INTERACTION_WIDTH,
   UNIT_VIEW_BOX,
 } from "@/lib/constants/flow";
-import { EDGE_FILL_CLASS, MOVING_STROKE_CLASS } from "@/lib/constants/flow-styles";
+import { EDGE_FILL_CLASS, GRIP_CLASS, MOVING_STROKE_CLASS } from "@/lib/constants/flow-styles";
 import {
   getConnectionLinePoints,
   getEdgeGeometry,
   getEndLabelPoint,
   getFloatingEdgePoints,
   getFloatingNode,
-  getLooseLook,
   getMarkerId,
+  getRouteEnd,
 } from "@/lib/helpers/flow-edge";
-import { getHeldLooseEnds, getLooseEnds } from "@/lib/helpers/flow-parking";
-import type { FlowAnimation, FlowDirection, FlowLine, FlowLooseEnds, FlowLooseLook, FlowPath } from "@/lib/types/flow";
+import { pickUpEdgeEnd } from "@/lib/helpers/flow-handle";
+import { getLooseEnds } from "@/lib/helpers/flow-parking";
+import type { FlowAnimation, FlowDirection, FlowFloatingPoints, FlowLine, FlowLooseEnds, FlowPath } from "@/lib/types/flow";
 
 export const flowEdgeVariants = cva("", {
   variants: {
@@ -117,39 +120,20 @@ function FlowEdgeArrow({ id }: { id: string }) {
   );
 }
 
-function FlowLooseDot({ id, look }: { id: string; look: FlowLooseLook }) {
-  const size = 2 * LOOSE_DOT_RADIUS_PX;
+function FlowEdgeGrip({ edgeId, end, x, y, visible }: XYPosition & { edgeId?: string; end: HandleType; visible: boolean }) {
   return (
-    <marker
-      id={id}
-      data-slot="flow-loose-dot"
-      refX={LOOSE_DOT_TIP_X[look]}
-      refY={LOOSE_DOT_RADIUS_PX}
-      markerWidth={size}
-      markerHeight={size}
-      markerUnits="userSpaceOnUse"
-      orient="auto-start-reverse"
-    >
-      <circle cx={LOOSE_DOT_RADIUS_PX} cy={LOOSE_DOT_RADIUS_PX} r={LOOSE_DOT_RADIUS_PX} className={EDGE_FILL_CLASS} />
-    </marker>
-  );
-}
-
-function FlowLooseDots({ d, start, end }: { d: string; start?: FlowLooseLook; end?: FlowLooseLook }) {
-  const id = getMarkerId(useId());
-  return (
-    <>
-      <defs>
-        {start ? <FlowLooseDot id={`${id}-start`} look={start} /> : null}
-        {end ? <FlowLooseDot id={`${id}-end`} look={end} /> : null}
-      </defs>
-      <path
-        d={d}
-        className="pointer-events-none fill-none stroke-none"
-        markerStart={start ? `url(#${id}-start)` : undefined}
-        markerEnd={end ? `url(#${id}-end)` : undefined}
+    <g data-slot="flow-edge-grip" data-end={end} data-visible={visible ? "" : undefined} className={GRIP_CLASS}>
+      <circle
+        cx={x}
+        cy={y}
+        r={GRIP_HIT_RADIUS_PX}
+        className="pointer-events-auto cursor-default fill-transparent"
+        onMouseDown={(event) => {
+          if (edgeId) pickUpEdgeEnd({ event, edgeId, end });
+        }}
       />
-    </>
+      {visible ? <circle cx={x} cy={y} r={GRIP_RADIUS_PX} className="pointer-events-none fill-primary stroke-surface" /> : null}
+    </g>
   );
 }
 
@@ -191,7 +175,9 @@ type FlowEdgeShapeProps = Omit<FlowEdgeStyle, "path"> &
   Pick<BaseEdgeProps, "id" | "style" | "markerStart" | "markerEnd" | "interactionWidth"> & {
     slot: string;
     d: string;
-    looseEnds: FlowLooseEnds;
+    points: FlowFloatingPoints;
+    selected?: boolean;
+    loose?: FlowLooseEnds;
     className?: string;
     children?: ReactNode;
   };
@@ -199,7 +185,9 @@ type FlowEdgeShapeProps = Omit<FlowEdgeStyle, "path"> &
 function FlowEdgeShape({
   slot,
   d,
-  looseEnds,
+  points,
+  selected = false,
+  loose,
   direction = FLOW_EDGE_DEFAULTS.direction,
   animation = FLOW_EDGE_DEFAULTS.animation,
   line,
@@ -213,34 +201,33 @@ function FlowEdgeShape({
   const markerId = getMarkerId(useId());
   const arrows = DIRECTION_MARKERS[direction];
   const arrowUrl = `url(#${markerId})`;
-  const start = arrows.start ? arrowUrl : markerStart;
-  const end = arrows.end ? arrowUrl : markerEnd;
-  const looseStart = getLooseLook({ loose: looseEnds.start, marker: start });
-  const looseEnd = getLooseLook({ loose: looseEnds.end, marker: end });
   return (
     <g
       data-slot={slot}
       data-direction={direction}
       data-animation={animation}
-      data-loose-start={looseStart}
-      data-loose-end={looseEnd}
-      className={flowEdgeVariants({ intent })}
+      className={cn(flowEdgeVariants({ intent }), selected && "[--xy-edge-stroke:var(--xy-edge-stroke-selected)]")}
     >
       {arrows.start || arrows.end ? (
         <defs>
           <FlowEdgeArrow id={markerId} />
         </defs>
       ) : null}
-      {looseStart || looseEnd ? <FlowLooseDots d={d} start={looseStart} end={looseEnd} /> : null}
       <BaseEdge
         {...base}
         path={d}
-        markerStart={start}
-        markerEnd={end}
+        markerStart={arrows.start ? arrowUrl : markerStart}
+        markerEnd={arrows.end ? arrowUrl : markerEnd}
         className={cn(flowEdgeVariants({ line }), animation !== "none" && "motion-safe:[stroke-opacity:0.35]", className)}
       />
       {animation === "dash" ? <FlowEdgeDash path={d} /> : null}
       {animation === "dot" ? <FlowEdgeDots path={d} /> : null}
+      {selected || loose?.source ? (
+        <FlowEdgeGrip edgeId={base.id} end="source" x={points.sourceX} y={points.sourceY} visible={selected} />
+      ) : null}
+      {selected || loose?.target ? (
+        <FlowEdgeGrip edgeId={base.id} end="target" x={points.targetX} y={points.targetY} visible={selected} />
+      ) : null}
       {children}
     </g>
   );
@@ -258,14 +245,24 @@ export function FlowEdge({
   endLabel,
   ...edge
 }: FlowEdgeProps) {
-  const { id, style, markerStart, markerEnd, interactionWidth, sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition } =
+  const { id, style, selected, markerStart, markerEnd, interactionWidth, sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition } =
     edge;
-  const geometry = getEdgeGeometry({ path, points: edge });
+  const sourceNode = useInternalNode(edge.source);
+  const targetNode = useInternalNode(edge.target);
+  const arrows = DIRECTION_MARKERS[direction ?? FLOW_EDGE_DEFAULTS.direction];
+  const geometry = getEdgeGeometry({
+    path,
+    arrows: { start: arrows.start || Boolean(markerStart), end: arrows.end || Boolean(markerEnd) },
+    source: getRouteEnd({ point: { x: sourceX, y: sourceY }, side: sourcePosition, node: sourceNode }),
+    target: getRouteEnd({ point: { x: targetX, y: targetY }, side: targetPosition, node: targetNode }),
+  });
   return (
     <FlowEdgeShape
       slot="flow-edge"
       d={geometry.path}
-      looseEnds={getLooseEnds(edge)}
+      points={edge}
+      selected={selected}
+      loose={getLooseEnds(edge)}
       direction={direction}
       animation={animation}
       line={line}
@@ -319,22 +316,30 @@ export function FlowConnectionLine({
   toPosition,
   fromNode,
   fromHandle,
+  toNode,
+  toHandle,
   edgeStyle = {},
 }: FlowConnectionLineProps) {
   const { path = FLOW_EDGE_DEFAULTS.path, ...style } = edgeStyle;
+  const points = getConnectionLinePoints({
+    from: { x: fromX, y: fromY, position: fromPosition },
+    to: { x: toX, y: toY, position: toPosition },
+    fromType: fromHandle.type,
+  });
+  const isForward = fromHandle.type === "source";
+  const overNode = toHandle ? toNode : null;
   const geometry = getEdgeGeometry({
     path,
-    points: getConnectionLinePoints({
-      from: { x: fromX, y: fromY, position: fromPosition },
-      to: { x: toX, y: toY, position: toPosition },
-      fromType: fromHandle.type,
-    }),
+    arrows: DIRECTION_MARKERS[style.direction ?? FLOW_EDGE_DEFAULTS.direction],
+    source: getRouteEnd({ point: { x: points.sourceX, y: points.sourceY }, side: points.sourcePosition, node: isForward ? fromNode : overNode }),
+    target: getRouteEnd({ point: { x: points.targetX, y: points.targetY }, side: points.targetPosition, node: isForward ? overNode : fromNode }),
   });
   return (
     <FlowEdgeShape
       slot="flow-connection-line"
       d={geometry.path}
-      looseEnds={getHeldLooseEnds({ fixedNode: fromNode.id, fixedEnd: fromHandle.type })}
+      points={points}
+      selected
       interactionWidth={NO_INTERACTION_WIDTH}
       {...style}
     />

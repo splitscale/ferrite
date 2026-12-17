@@ -1,6 +1,6 @@
 import { ConnectionMode, type Connection, type ConnectionState, type HandleBounds, type HandleType, type IsValidConnection } from "@xyflow/react";
 import type { MouseEvent as ReactMouseEvent } from "react";
-import { EDGE_UPDATER_TARGET_SELECTOR, PRIMARY_BUTTON, PRIMARY_BUTTONS } from "@/lib/constants/flow";
+import { EDGE_UPDATER_SELECTOR, PRIMARY_BUTTON, PRIMARY_BUTTONS } from "@/lib/constants/flow";
 import type { FlowConnectIntent } from "@/lib/types/flow";
 
 type HandleEnd = Pick<HandleBounds, "nodeId" | "id" | "type">;
@@ -60,10 +60,18 @@ export function getMeterSegments({ count, max }: { count: number; max: number })
   return { filled, step };
 }
 
-export function pickUpEdgeEnd({ event, edgeId }: { event: ReactMouseEvent<HTMLElement>; edgeId: string }): boolean {
+export function pickUpEdgeEnd({
+  event,
+  edgeId,
+  end,
+}: {
+  event: ReactMouseEvent<Element>;
+  edgeId: string;
+  end: HandleType;
+}): boolean {
   if (event.button !== PRIMARY_BUTTON) return false;
   const flow = event.currentTarget.closest(".react-flow");
-  const updater = flow?.querySelector(`.react-flow__edge[data-id="${CSS.escape(edgeId)}"] ${EDGE_UPDATER_TARGET_SELECTOR}`);
+  const updater = flow?.querySelector(`.react-flow__edge[data-id="${CSS.escape(edgeId)}"] ${EDGE_UPDATER_SELECTOR[end]}`);
   if (!updater) return false;
   event.preventDefault();
   updater.dispatchEvent(
