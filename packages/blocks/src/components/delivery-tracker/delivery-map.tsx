@@ -1,8 +1,7 @@
 "use client";
 
 import { House, Store, Truck } from "lucide-react";
-import { Map, MapControls, MapRoute, MarkerContent, MarkerLabel, RouteMarker, RouteProgress } from "@splitscale/ferrite-map";
-import { MapPin } from "@/components/shared/map-pin";
+import { Map, MapControls, MapPin, MapRoute, MarkerContent, MarkerLabel, RouteMarker, RouteProgress } from "@splitscale/ferrite-map";
 import { DELIVERY_PADDING_PX, DELIVERY_PROGRESS, DELIVERY_ROUTE } from "@/lib/constants/delivery-tracker";
 import { getBounds } from "@/lib/helpers/map-bounds";
 

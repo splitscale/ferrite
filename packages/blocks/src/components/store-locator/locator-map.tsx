@@ -2,8 +2,7 @@
 
 import { Store as StoreIcon } from "lucide-react";
 import { SidebarTrigger } from "@splitscale/ferrite";
-import { Map, MapControls, MapMarker, MarkerContent, MarkerTooltip } from "@splitscale/ferrite-map";
-import { MapPin } from "@/components/shared/map-pin";
+import { Map, MapControls, MapMarker, MapPin, MarkerContent, MarkerTooltip } from "@splitscale/ferrite-map";
 import { SelectedStorePopup } from "@/components/store-locator/selected-store-popup";
 import { STORE_VIEW } from "@/lib/constants/store-locator";
 import type { Store } from "@/lib/types/store-locator";

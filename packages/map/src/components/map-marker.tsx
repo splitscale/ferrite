@@ -9,7 +9,7 @@ import { MapPopupContent } from "@/components/map-popup";
 import { useMap, useMapMarker } from "@/hooks/use-map";
 import { useMapPopup } from "@/hooks/use-map-popup";
 import { useMarkerInstance, type MarkerHandlers } from "@/hooks/use-marker-instance";
-import { TOOLTIP_CLASS } from "@/lib/constants/map-styles";
+import { INTENT_BACKGROUND, TOOLTIP_CLASS } from "@/lib/constants/map-styles";
 import { MarkerContext } from "@/lib/contexts/map";
 
 export type MapMarkerProps = Omit<MarkerOptions, "element"> &
@@ -44,13 +44,7 @@ export function MapMarker({
 
 export const markerDotVariants = cva("block size-3.5 rounded-full border-2 border-surface-raised", {
   variants: {
-    intent: {
-      none: "bg-fg-muted",
-      primary: "bg-primary",
-      success: "bg-success",
-      warning: "bg-warning",
-      danger: "bg-danger",
-    },
+    intent: INTENT_BACKGROUND,
   },
   defaultVariants: { intent: "primary" },
 });
