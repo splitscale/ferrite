@@ -32,3 +32,9 @@ export function rotate(rotation: number): number {
 export function formatZoom(scale: number): string {
   return `${Math.round(scale * 100)}%`;
 }
+
+export function getImageTransform({ state: { x, y, scale, rotation }, content }: { state: ZoomState; content: Size | null }): string {
+  const halfWidth = (content?.width ?? 0) / 2;
+  const halfHeight = (content?.height ?? 0) / 2;
+  return `translate(${x}px, ${y}px) scale(${scale}) translate(${halfWidth}px, ${halfHeight}px) rotate(${rotation}deg) translate(${-halfWidth}px, ${-halfHeight}px)`;
+}

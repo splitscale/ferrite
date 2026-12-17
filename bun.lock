@@ -173,6 +173,7 @@
         "lucide-react": "^1.93.0",
       },
       "devDependencies": {
+        "@playwright/test": "^1.66.0",
         "@types/react": "^19.1.0",
         "@types/react-dom": "^19.1.0",
         "react": "^19.1.0",

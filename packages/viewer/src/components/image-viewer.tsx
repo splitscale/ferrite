@@ -6,6 +6,7 @@ import { FileViewerFallback } from "@/components/file-viewer";
 import { ViewerFullscreenButton, ViewerRotateButton, ViewerToolbar, ViewerToolbarSeparator, ViewerZoomControls } from "@/components/viewer-toolbar";
 import { useFileViewer } from "@/hooks/use-file-viewer";
 import { useZoomPan } from "@/hooks/use-zoom-pan";
+import { getImageTransform } from "@/lib/helpers/zoom";
 import type { Size } from "@/lib/types/viewer";
 
 type LoadState = "loading" | "ready" | "failed";
@@ -30,7 +31,7 @@ export function ImageViewer({ alt, className, ...props }: ImageViewerProps) {
     const image = imageRef.current;
     if (image?.complete) readImage(image);
   }, [readImage, file.url]);
-  const { scale, x, y, rotation } = view.state;
+  const { scale } = view.state;
 
   if (load === "failed") return <FileViewerFallback title="This image could not be loaded" />;
 
@@ -77,8 +78,7 @@ export function ImageViewer({ alt, className, ...props }: ImageViewerProps) {
           style={{
             width: content?.width,
             height: content?.height,
-            transform: `translate(${x}px, ${y}px) scale(${scale}) rotate(${rotation}deg)`,
-            transformOrigin: content ? `${content.width / 2}px ${content.height / 2}px` : undefined,
+            transform: getImageTransform({ state: view.state, content }),
           }}
         />
       </div>
