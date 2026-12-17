@@ -3,14 +3,14 @@ title: Overview
 description: Show files people share in your app, with the right viewer for each type.
 ---
 
-import { ViewerImage } from '@/demos/viewer-image';
+import { ViewerGallery } from '@/demos/viewer-gallery';
 import { ViewerFallback } from '@/demos/viewer-fallback';
 
-<ComponentPreview name="viewer-image" className="p-0">
-  <ViewerImage />
+<ComponentPreview name="viewer-gallery" className="p-0">
+  <ViewerGallery />
 </ComponentPreview>
 
-`FileViewer` works out what kind of file it has from its type or name, then `FileViewerPreview` shows the viewer you give it for that kind. A file with no viewer gets a download screen.
+`FileViewer` works out what kind of file it has from its type or name, then `FileViewerPreview` shows the viewer you give it for that kind. A file with no viewer gets a download screen. Pick a file on the left to try it. The CSV gets a download screen until its viewer exists.
 
 ## Parts
 

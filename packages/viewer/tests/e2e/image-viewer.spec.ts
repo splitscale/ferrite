@@ -53,6 +53,25 @@ test.describe("image viewer", () => {
     await expect(fallback.locator("a[data-slot=file-viewer-download]")).toHaveAttribute("download", "survey-export.zip");
   });
 
+  test("the gallery shows each file with the right viewer", async ({ page }) => {
+    await open({ page, theme: "light" });
+    const files = page.getByRole("list", { name: "Files" });
+    await files.getByRole("button", { name: /pump-readings\.csv/ }).click();
+    await expect(page.locator("[data-slot=file-viewer-fallback]").first()).toContainText(".csv files can't be shown here");
+    await files.getByRole("button", { name: /6000 px/ }).click();
+    await expect(page.locator("[data-slot=image-viewer]").first()).toContainText("6000 x 4241 px");
+  });
+
+  test("large sheets open fitted and zoom in to full detail", async ({ page }) => {
+    await page.goto("/docs/file-viewer/image-viewer/");
+    const sheet = page.locator("[data-slot=image-viewer]").filter({ hasText: "6000 x 4241 px" });
+    await expect(sheet.locator("img")).toBeVisible();
+    const fitted = Number.parseInt(await zoomLevel(sheet).innerText(), 10);
+    expect(fitted).toBeLessThan(20);
+    await zoomLevel(sheet).click();
+    await expect(zoomLevel(sheet)).toHaveText("100%");
+  });
+
   for (const theme of THEMES) {
     test(`looks right in ${theme}`, async ({ page }, testInfo) => {
       await open({ page, theme });

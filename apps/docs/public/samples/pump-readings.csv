@@ -1,0 +1,4 @@
+timestamp,pump,flow_l_s,pressure_kpa,status
+2026-12-17T06:00:00Z,P-101,182.4,412,running
+2026-12-17T06:00:00Z,P-102,0,398,standby
+2026-12-17T06:15:00Z,P-101,184.1,415,running

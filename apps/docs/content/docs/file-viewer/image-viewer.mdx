@@ -4,9 +4,12 @@ description: Zoom, pan and rotate images.
 ---
 
 import { ViewerImage } from '@/demos/viewer-image';
+import { ViewerDrawing } from '@/demos/viewer-drawing';
+import { ViewerSheet } from '@/demos/viewer-sheet';
+import { ViewerTransparent } from '@/demos/viewer-transparent';
 
-<ComponentPreview name="viewer-image" className="p-0">
-  <ViewerImage />
+<ComponentPreview name="viewer-drawing" className="p-0">
+  <ViewerDrawing />
 </ComponentPreview>
 
 ## Installation
@@ -30,3 +33,28 @@ The image opens fitted to the frame and is never enlarged past its own size unti
 | Prop | Type | Default |
 | --- | --- | --- |
 | `alt` | `string` | the file name |
+
+## Examples
+
+### Large drawing sheet
+
+A 6,000 pixel scan of the same sheet. It opens fitted, and you can zoom in to read the title block.
+
+<ComponentPreview name="viewer-sheet" className="p-0">
+  <ViewerSheet />
+</ComponentPreview>
+
+### Screenshot
+
+<ComponentPreview name="viewer-image" className="p-0">
+  <ViewerImage />
+</ComponentPreview>
+
+### Transparent image
+
+The checkerboard shows which parts of the image are transparent.
+
+<ComponentPreview name="viewer-transparent" className="p-0">
+  <ViewerTransparent />
+</ComponentPreview>
+
