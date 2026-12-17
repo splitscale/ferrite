@@ -1,6 +1,4 @@
 import {
-  getBezierPath,
-  getSmoothStepPath,
   getStraightPath,
   Position,
   type HandleType,
@@ -11,13 +9,13 @@ import {
   CENTER_RATIO,
   END_LABEL_DISTANCE_PX,
   END_LABEL_SHIFT_PX,
+  FLOW_ANCHOR_TYPE,
   MARKER_ID_UNSAFE,
   OPPOSITE_POSITION,
   POSITION_DIRECTION,
 } from "@/lib/constants/flow";
-import type { FlowFloatingPoints, FlowLooseLook, FlowPath } from "@/lib/types/flow";
-
-type EdgePoints = FlowFloatingPoints;
+import { getCurveLabelPoint, getRoute, getRouteLabelPoint, toCurvedPath, toRoundedPath } from "@/lib/helpers/flow-route";
+import type { FlowArrows, FlowFloatingPoints, FlowPath, FlowRect, FlowRouteEnd } from "@/lib/types/flow";
 
 interface EdgeGeometry {
   readonly path: string;
@@ -25,16 +23,35 @@ interface EdgeGeometry {
   readonly labelY: number;
 }
 
-const PATH_BUILDERS = {
-  curve: getBezierPath,
-  straight: getStraightPath,
-  step: (points: EdgePoints) => getSmoothStepPath({ ...points, borderRadius: 0 }),
-  smooth: getSmoothStepPath,
-} satisfies Record<FlowPath, (points: EdgePoints) => readonly [string, number, number, ...number[]]>;
+interface EdgeEnds {
+  readonly source: FlowRouteEnd;
+  readonly target: FlowRouteEnd;
+}
 
-export function getEdgeGeometry({ path, points }: { path: FlowPath; points: EdgePoints }): EdgeGeometry {
-  const [edgePath, labelX, labelY] = PATH_BUILDERS[path](points);
-  return { path: edgePath, labelX, labelY };
+function toRoutePath({ path, route, arrows }: { path: FlowPath; route: readonly XYPosition[]; arrows: FlowArrows }): string {
+  if (path === "curve") return toCurvedPath({ route, arrows });
+  return path === "step" ? toRoundedPath({ route, radius: 0 }) : toRoundedPath({ route });
+}
+
+export function getRouteEnd({ point, side, node }: { point: XYPosition; side: Position; node: InternalNode | null | undefined }): FlowRouteEnd {
+  const rect = getFloatingNode(node ?? undefined);
+  if (!node || !rect || node.type === FLOW_ANCHOR_TYPE) return { point, rect: { ...point, width: 0, height: 0 }, side: null };
+  return { point, rect, side };
+}
+
+export function getEdgeGeometry({ path, arrows, source, target }: EdgeEnds & { path: FlowPath; arrows: FlowArrows }): EdgeGeometry {
+  if (path === "straight") {
+    const [line, labelX, labelY] = getStraightPath({
+      sourceX: source.point.x,
+      sourceY: source.point.y,
+      targetX: target.point.x,
+      targetY: target.point.y,
+    });
+    return { path: line, labelX, labelY };
+  }
+  const route = getRoute({ source, target });
+  const label = path === "curve" ? getCurveLabelPoint(route) : getRouteLabelPoint(route);
+  return { path: toRoutePath({ path, route, arrows }), labelX: label.x, labelY: label.y };
 }
 
 interface EdgeEnd {
@@ -55,29 +72,22 @@ export function getMarkerId(base: string): string {
   return `flow-arrow-${base.replace(MARKER_ID_UNSAFE, "")}`;
 }
 
-interface FloatingNode {
-  readonly x: number;
-  readonly y: number;
-  readonly width: number;
-  readonly height: number;
-}
-
-export function getFloatingNode(node: InternalNode | undefined): FloatingNode | null {
+export function getFloatingNode(node: InternalNode | undefined): FlowRect | null {
   const { width, height } = node?.measured ?? {};
   if (!node || !width || !height) return null;
   return { ...node.internals.positionAbsolute, width, height };
 }
 
 interface FloatingEdgeNodes {
-  readonly source: FloatingNode;
-  readonly target: FloatingNode;
+  readonly source: FlowRect;
+  readonly target: FlowRect;
 }
 
-function getNodeCenter(node: FloatingNode): XYPosition {
+function getNodeCenter(node: FlowRect): XYPosition {
   return { x: node.x + node.width * CENTER_RATIO, y: node.y + node.height * CENTER_RATIO };
 }
 
-function getSidePoint({ node, position }: { node: FloatingNode; position: Position }): XYPosition {
+function getSidePoint({ node, position }: { node: FlowRect; position: Position }): XYPosition {
   const [dx, dy] = POSITION_DIRECTION[position];
   return {
     x: node.x + node.width * (CENTER_RATIO + dx * CENTER_RATIO),
@@ -128,9 +138,4 @@ export function getConnectionLinePoints({
     targetY: target.y,
     targetPosition: target.position,
   };
-}
-
-export function getLooseLook({ loose, marker }: { loose: boolean; marker?: string }): FlowLooseLook | undefined {
-  if (!loose) return undefined;
-  return marker ? "arrow" : "dot";
 }

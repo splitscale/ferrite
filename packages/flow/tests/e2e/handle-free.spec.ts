@@ -37,7 +37,7 @@ test.describe('handle-free nodes', () => {
     const canvas = await open(page);
 
     await canvas.dragLocator({
-      from: canvas.updater({ edge: EDGE, end: 'target' }),
+      from: await canvas.edgeEnd({ edge: EDGE, end: 'target' }),
       to: await canvas.emptyPoint('right'),
     });
 
@@ -49,13 +49,13 @@ test.describe('handle-free nodes', () => {
   test('attaches a parked end by dropping it on the node body', async ({ page }) => {
     const canvas = await open(page);
     await canvas.dragLocator({
-      from: canvas.updater({ edge: EDGE, end: 'target' }),
+      from: await canvas.edgeEnd({ edge: EDGE, end: 'target' }),
       to: await canvas.emptyPoint('right'),
     });
     await expect(canvas.anchors).toHaveCount(1);
 
     await canvas.dragLocator({
-      from: canvas.updater({ edge: EDGE, end: 'target' }),
+      from: await canvas.edgeEnd({ edge: EDGE, end: 'target' }),
       to: await bodyPoint({ canvas, id: OTHER, fraction: BODY_QUARTER }),
     });
 
@@ -69,7 +69,7 @@ test.describe('handle-free nodes', () => {
     const canvas = await open(page);
 
     await canvas.dragLocator({
-      from: canvas.updater({ edge: EDGE, end: 'target' }),
+      from: await canvas.edgeEnd({ edge: EDGE, end: 'target' }),
       to: await bodyPoint({ canvas, id: OTHER, fraction: BODY_QUARTER }),
     });
 
@@ -83,7 +83,7 @@ test.describe('handle-free nodes', () => {
     await expect(body).not.toHaveAttribute('data-connecting', '');
 
     await canvas.holdLocator({
-      from: canvas.updater({ edge: EDGE, end: 'target' }),
+      from: await canvas.edgeEnd({ edge: EDGE, end: 'target' }),
       to: await canvas.emptyPoint('right'),
     });
     await expect(body).toHaveAttribute('data-connecting', '');
@@ -115,7 +115,7 @@ test.describe('handle-free nodes', () => {
   test('the drop zone covers the whole node body', async ({ page }) => {
     const canvas = await open(page);
     await canvas.holdLocator({
-      from: canvas.updater({ edge: EDGE, end: 'target' }),
+      from: await canvas.edgeEnd({ edge: EDGE, end: 'target' }),
       to: await canvas.emptyPoint('right'),
     });
     const offset = await canvas.node(OTHER).evaluate((node, selector) => {
@@ -133,7 +133,7 @@ test.describe('handle-free nodes', () => {
     const canvas = await open(page);
 
     await canvas.dragLocator({
-      from: canvas.updater({ edge: EDGE, end: 'target' }),
+      from: await canvas.edgeEnd({ edge: EDGE, end: 'target' }),
       to: await bodyPoint({ canvas, id: OTHER, fraction: BODY_THREE_QUARTERS }),
     });
 

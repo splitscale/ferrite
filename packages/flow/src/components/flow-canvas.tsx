@@ -13,7 +13,7 @@ import {
 import { Maximize, Minus, Plus } from "lucide-react";
 import { Button, ButtonGroup, cn } from "@splitscale/ferrite";
 import { GRID_DOT_SIZE_PX, GRID_GAP_PX, SNAP_GRID, ZOOM_DURATION_MS } from "@/lib/constants/flow";
-import { CANVAS_THEME_CLASS, EDGE_GRAB_CLASS } from "@/lib/constants/flow-styles";
+import { CANVAS_THEME_CLASS, CURSOR_CLASS, EDGE_UPDATER_CLASS } from "@/lib/constants/flow-styles";
 import "@xyflow/react/dist/base.css";
 
 export function FlowControls({ className }: { className?: string }) {
@@ -41,7 +41,7 @@ export function FlowCanvas<NodeType extends Node = Node, EdgeType extends Edge =
   ...props
 }: ReactFlowProps<NodeType, EdgeType>) {
   return (
-    <div data-slot="flow-canvas" className={cn("h-full w-full", CANVAS_THEME_CLASS, EDGE_GRAB_CLASS, className)}>
+    <div data-slot="flow-canvas" className={cn("h-full w-full", CANVAS_THEME_CLASS, CURSOR_CLASS, EDGE_UPDATER_CLASS, className)}>
       <ReactFlow<NodeType, EdgeType> fitView snapToGrid snapGrid={SNAP_GRID} {...props}>
         <Background variant={BackgroundVariant.Dots} gap={GRID_GAP_PX} size={GRID_DOT_SIZE_PX} />
         <FlowControls />

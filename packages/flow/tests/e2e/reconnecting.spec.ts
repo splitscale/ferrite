@@ -9,7 +9,7 @@ const FROM_ANCHOR = /^Edge from flow-anchor-.* to filter$/;
 
 async function parkTarget(canvas: Canvas) {
   await canvas.dragLocator({
-    from: canvas.updater({ edge: ORIGINAL, end: 'target' }),
+    from: await canvas.edgeEnd({ edge: ORIGINAL, end: 'target' }),
     to: await canvas.emptyPoint(),
   });
   await expect(canvas.anchors).toHaveCount(1);
@@ -20,7 +20,7 @@ test.describe('reconnecting', () => {
     const canvas = await Canvas.open({ page, path: PATH });
 
     await canvas.dragLocator({
-      from: canvas.updater({ edge: ORIGINAL, end: 'target' }),
+      from: await canvas.edgeEnd({ edge: ORIGINAL, end: 'target' }),
       to: canvas.handle({ node: 'export', type: 'target' }),
     });
 
@@ -34,7 +34,7 @@ test.describe('reconnecting', () => {
     const canvas = await Canvas.open({ page, path: PATH });
 
     await canvas.dragLocator({
-      from: canvas.updater({ edge: ORIGINAL, end: 'target' }),
+      from: await canvas.edgeEnd({ edge: ORIGINAL, end: 'target' }),
       to: canvas.handle({ node: 'filter', type: 'target' }),
     });
 
@@ -72,7 +72,7 @@ test.describe('parking a reconnected edge', () => {
     const canvas = await Canvas.open({ page, path: PATH });
 
     await canvas.dragLocator({
-      from: canvas.updater({ edge: ORIGINAL, end: 'source' }),
+      from: await canvas.edgeEnd({ edge: ORIGINAL, end: 'source' }),
       to: await canvas.emptyPoint(),
     });
 
@@ -85,7 +85,7 @@ test.describe('parking a reconnected edge', () => {
     const canvas = await Canvas.open({ page, path: PATH });
     const incompatible = canvas.handle({ node: 'filter', type: 'source' });
 
-    await canvas.holdLocator({ from: canvas.updater({ edge: ORIGINAL, end: 'target' }), to: incompatible });
+    await canvas.holdLocator({ from: await canvas.edgeEnd({ edge: ORIGINAL, end: 'target' }), to: incompatible });
     await expect(incompatible).toHaveAttribute('data-connect', 'incompatible');
     await canvas.release();
 
@@ -99,7 +99,7 @@ test.describe('parking a reconnected edge', () => {
     await parkTarget(canvas);
 
     await canvas.dragLocator({
-      from: canvas.updater({ edge: ORIGINAL, end: 'target' }),
+      from: await canvas.edgeEnd({ edge: ORIGINAL, end: 'target' }),
       to: canvas.handle({ node: 'export', type: 'target' }),
     });
 
@@ -114,7 +114,7 @@ test.describe('parking a reconnected edge', () => {
     await parkTarget(canvas);
 
     await canvas.dragLocator({
-      from: canvas.updater({ edge: ORIGINAL, end: 'target' }),
+      from: await canvas.edgeEnd({ edge: ORIGINAL, end: 'target' }),
       to: await canvas.emptyPoint(),
     });
 
@@ -149,7 +149,7 @@ test.describe('ghost edge', () => {
     await expect(canvas.ghosts).toHaveCount(0);
 
     await canvas.holdLocator({
-      from: canvas.updater({ edge: ORIGINAL, end: 'target' }),
+      from: await canvas.edgeEnd({ edge: ORIGINAL, end: 'target' }),
       to: canvas.handle({ node: 'export', type: 'target' }),
     });
     await expect(canvas.edge(GHOST)).toHaveCount(1);
@@ -194,7 +194,7 @@ test.describe('ghost edge', () => {
     await parkTarget(canvas);
 
     await canvas.holdLocator({
-      from: canvas.updater({ edge: ORIGINAL, end: 'target' }),
+      from: await canvas.edgeEnd({ edge: ORIGINAL, end: 'target' }),
       to: canvas.handle({ node: 'export', type: 'target' }),
     });
 
@@ -208,7 +208,7 @@ test.describe('ghost edge', () => {
     const canvas = await Canvas.open({ page, path: PATH });
 
     await canvas.holdLocator({
-      from: canvas.updater({ edge: ORIGINAL, end: 'target' }),
+      from: await canvas.edgeEnd({ edge: ORIGINAL, end: 'target' }),
       to: await canvas.emptyPoint(),
     });
 

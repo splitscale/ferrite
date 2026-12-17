@@ -55,7 +55,7 @@ test.describe('undo and redo', () => {
   test('undoes a reconnect and restores the original end', async ({ page }) => {
     const canvas = await Canvas.open({ page, path: PATH });
     await canvas.dragLocator({
-      from: canvas.updater({ edge: 'orders-filter', end: 'target' }),
+      from: await canvas.edgeEnd({ edge: 'orders-filter', end: 'target' }),
       to: canvas.handle({ node: 'export', type: 'target' }),
     });
     await expect(canvas.edge('orders-filter')).toHaveAttribute('aria-label', 'Edge from orders to export');

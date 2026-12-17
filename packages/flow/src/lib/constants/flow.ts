@@ -1,7 +1,7 @@
 import { Position } from "@xyflow/react";
 import type { Intent } from "@splitscale/ferrite";
 import { CircleCheck, CircleDashed, CircleX, TriangleAlert, type LucideIcon } from "lucide-react";
-import type { FlowDirection, FlowSide, FlowStatus } from "@/lib/types/flow";
+import type { FlowArrows, FlowDirection, FlowSide, FlowStatus } from "@/lib/types/flow";
 
 export const CENTER_RATIO = 0.5;
 
@@ -75,7 +75,7 @@ export const ARROW_TIP = { x: VIEW_BOX_SIZE, y: VIEW_BOX_SIZE * CENTER_RATIO } a
 export const ARROW_PATH = `M 0 0 L ${ARROW_TIP.x} ${ARROW_TIP.y} L 0 ${VIEW_BOX_SIZE} z`;
 export const NO_INTERACTION_WIDTH = 0;
 
-export const DIRECTION_MARKERS: Readonly<Record<FlowDirection, { readonly start: boolean; readonly end: boolean }>> = {
+export const DIRECTION_MARKERS: Readonly<Record<FlowDirection, FlowArrows>> = {
   none: { start: false, end: false },
   forward: { start: false, end: true },
   backward: { start: true, end: false },
@@ -97,8 +97,8 @@ export const ANCHOR_HANDLES = [
   { type: "source", position: Position.Right },
 ] as const;
 export const RECONNECT_RADIUS_PX = 10;
-export const LOOSE_DOT_RADIUS_PX = 5;
-export const LOOSE_DOT_TIP_X = { dot: LOOSE_DOT_RADIUS_PX, arrow: 2 * LOOSE_DOT_RADIUS_PX + ARROW_SIZE_PX } as const;
+export const GRIP_RADIUS_PX = 5;
+export const GRIP_HIT_RADIUS_PX = 10;
 export const GHOST_EDGE_PREFIX = "ghost-";
 export const PARKED_EDGE_PREFIX = "parked-";
 export const GHOST_EDGE_CLASS = "pointer-events-none opacity-50";
@@ -110,7 +110,10 @@ export const EDITABLE_TAGS: readonly string[] = ["INPUT", "TEXTAREA", "SELECT"];
 
 export const PRIMARY_BUTTON = 0;
 export const PRIMARY_BUTTONS = 1;
-export const EDGE_UPDATER_TARGET_SELECTOR = ".react-flow__edgeupdater-target";
+export const EDGE_UPDATER_SELECTOR = {
+  source: ".react-flow__edgeupdater-source",
+  target: ".react-flow__edgeupdater-target",
+} as const;
 
 export const MARKER_ID_UNSAFE = /[^a-zA-Z0-9-]/g;
 
